@@ -1,0 +1,6 @@
+{
+  "name": "Concepts Fabric",
+  "description": "Единый репозиторий, каталог 29 типажей психологов и конвейер промптов для концептов сайтов Greendiz Psy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

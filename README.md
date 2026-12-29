@@ -1,11 +1,13 @@
-<div align="center">
+# Concepts Fabric — кураторский репозиторий Greendiz Psy
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Единый репозиторий конвейера разработки концептов сайтов для психологов (`psy.greendiz.ru`) + встроенная веб-панель Куратора.
 
-  <h1>Built with AI Studio</h2>
+## Папки конвейера
+- `AGENTS.md`, `STATUS.md`, `docs/workflow.md`, `docs/retrospective.md` — правила, 7-этапный цикл и журнал отладки.
+- `catalog/` — 29 типажей (`archetypes.json/md`), реестр концептов (`registry.json/md`), 34 персоны (`personas.json/md`), матрица покрытия (`matrix.md`).
+- `prompts/` — 13 промптов: `00-curator.md` + промпты на все 7 этапов (`01–12`).
+- `shared/` — 12 семейств локальных шрифтов OFL (`fonts/`), библиотека дизайн-осей v1.2 (`style-library/`), фото персонажей (`photos/`), скрипты автопроверки (`tools/`).
+- `mini/`, `medium/`, `publish/`, `archive/` — черновики, конструктор Mini, чистовые хостинг-пакеты (`<slug>.html` + `assets/` + `page-copy.md`) и архив ранних проб.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Веб-панель Куратора (`src/`)
+Интерактивная панель для анализа пробелов каталога, генерации готовых промптов для GPT со ссылками на GitHub, просмотра реестра концептов, типажей, персон и журнала отладки.

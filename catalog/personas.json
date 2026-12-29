@@ -1,0 +1,308 @@
+[
+  {
+    "id": "per-01",
+    "name": "Вера Миронова",
+    "gender": "f",
+    "status": "used_live",
+    "concept": "menshe-nedoskazannogo",
+    "photo": "psy/case/menshe-nedoskazannogo/photo.webp",
+    "note": "На сайте psy.greendiz.ru (имя Вера больше не использовать)"
+  },
+  {
+    "id": "per-02",
+    "name": "Вера Сомова",
+    "gender": "f",
+    "status": "used_live",
+    "concept": "na-storone-otnoshenij",
+    "photo": "psy/case/na-storone-otnoshenij/photo.webp",
+    "note": "На сайте psy.greendiz.ru"
+  },
+  {
+    "id": "per-03",
+    "name": "Вера Климова",
+    "gender": "f",
+    "status": "used_live",
+    "concept": "perevod-s-detskogo-na-vzroslyj",
+    "photo": "psy/case/perevod-s-detskogo-na-vzroslyj/assets/photo.webp",
+    "note": "На сайте psy.greendiz.ru"
+  },
+  {
+    "id": "per-04",
+    "name": "Алексей Громов",
+    "gender": "m",
+    "status": "used_live",
+    "concept": "svoj-kurs-vmesto-chuzhoj-karty",
+    "photo": "psy/case/svoj-kurs-vmesto-chuzhoj-karty/photo.webp",
+    "note": "На сайте psy.greendiz.ru"
+  },
+  {
+    "id": "per-05",
+    "name": "Елена Соколова",
+    "gender": "f",
+    "status": "used_draft",
+    "concept": "mini/experiments/bench-01",
+    "photo": "bench-01",
+    "note": "Эталонный бриф бенчмарка"
+  },
+  {
+    "id": "per-06",
+    "name": "Антон Вересов",
+    "gender": "m",
+    "status": "used_draft",
+    "concept": "archive/early-drafts/ponyatny-put.html",
+    "photo": "—",
+    "note": "Ранний черновик"
+  },
+  {
+    "id": "per-07",
+    "name": "Илья Ставров",
+    "gender": "m",
+    "status": "used_draft",
+    "concept": "archive/early-drafts/psychologist-landing (2).html",
+    "photo": "—",
+    "note": "Ранний черновик (психодинамика)"
+  },
+  {
+    "id": "per-08",
+    "name": "Дарья Ковалёва",
+    "gender": "f",
+    "status": "used_draft",
+    "concept": "archive/early-drafts/psychologist-landing (5).html",
+    "photo": "—",
+    "note": "Ранний черновик (гештальт)"
+  },
+  {
+    "id": "per-09",
+    "name": "Алина Северцева",
+    "gender": "f",
+    "status": "used_draft",
+    "concept": "archive/early-drafts/psychologist-landing (6).html",
+    "photo": "—",
+    "note": "Ранний черновик"
+  },
+  {
+    "id": "per-10",
+    "name": "Ева Ракитина",
+    "gender": "f",
+    "status": "used_draft",
+    "concept": "archive/early-drafts/psychologist-landing (7).html",
+    "photo": "—",
+    "note": "Ранний черновик"
+  },
+  {
+    "id": "per-11",
+    "name": "Илья Северин",
+    "gender": "m",
+    "status": "used_draft",
+    "concept": "archive/early-drafts/psychologist-landing (8).html",
+    "photo": "—",
+    "note": "Ранний черновик (КПТ)"
+  },
+  {
+    "id": "per-12",
+    "name": "Елена Орлова",
+    "gender": "f",
+    "status": "used_draft",
+    "concept": "archive/early-drafts/site/index.html",
+    "photo": "—",
+    "note": "Ранний черновик (врач-психиатр)"
+  },
+  {
+    "id": "per-f01",
+    "name": "Марина Савина",
+    "gender": "f",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-f01/",
+    "note": "Свободно · подходит под КПТ / доказательный (33–38)"
+  },
+  {
+    "id": "per-f02",
+    "name": "Наталья Белова",
+    "gender": "f",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-f02/",
+    "note": "Свободно · подходит под тёплый гештальт / интегративный (34–41)"
+  },
+  {
+    "id": "per-f03",
+    "name": "Ольга Доронина",
+    "gender": "f",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-f03/",
+    "note": "Свободно · подходит под бизнес-психолога / карьеру (34–43)"
+  },
+  {
+    "id": "per-f04",
+    "name": "Ирина Мельникова",
+    "gender": "f",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-f04/",
+    "note": "Свободно · подходит под врача-психотерапевта (34–46)"
+  },
+  {
+    "id": "per-f05",
+    "name": "Ксения Тихонова",
+    "gender": "f",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-f05/",
+    "note": "Свободно · подходит под клинического / EMDR (35–45)"
+  },
+  {
+    "id": "per-f06",
+    "name": "Анна Руднева",
+    "gender": "f",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-f06/",
+    "note": "Свободно · подходит под схема-терапевта (34–44)"
+  },
+  {
+    "id": "per-f07",
+    "name": "Полина Захарова",
+    "gender": "f",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-f07/",
+    "note": "Свободно · подходит под СДВГ / нейрофрендли (27–35)"
+  },
+  {
+    "id": "per-f08",
+    "name": "Татьяна Крылова",
+    "gender": "f",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-f08/",
+    "note": "Свободно · подходит под семейного / ЭФТ (38–47)"
+  },
+  {
+    "id": "per-f09",
+    "name": "Светлана Воронцова",
+    "gender": "f",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-f09/",
+    "note": "Свободно · подходит под холодный люкс / премиум (38–44)"
+  },
+  {
+    "id": "per-f10",
+    "name": "Юлия Назарова",
+    "gender": "f",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-f10/",
+    "note": "Свободно · подходит под лайфстайл / медиа-бренд (30–37)"
+  },
+  {
+    "id": "per-f11",
+    "name": "Екатерина Власова",
+    "gender": "f",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-f11/",
+    "note": "Свободно · подходит под ОРКТ / краткосрочного (30–40)"
+  },
+  {
+    "id": "per-f12",
+    "name": "Лариса Демидова",
+    "gender": "f",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-f12/",
+    "note": "Свободно · подходит под психоаналитика (40–52)"
+  },
+  {
+    "id": "per-f13",
+    "name": "Валерия Костина",
+    "gender": "f",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-f13/",
+    "note": "Свободно · подходит под перинатального / РПП (29–40)"
+  },
+  {
+    "id": "per-f14",
+    "name": "Маргарита Лебедева",
+    "gender": "f",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-f14/",
+    "note": "Свободно · подходит под арт / соматику / сексолога (32–44)"
+  },
+  {
+    "id": "per-m01",
+    "name": "Дмитрий Карпов",
+    "gender": "m",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-m01/",
+    "note": "Свободно · подходит под КПТ / ACT (32–39)"
+  },
+  {
+    "id": "per-m02",
+    "name": "Сергей Романов",
+    "gender": "m",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-m02/",
+    "note": "Свободно · подходит под бизнес-психолога / коуча (38–46)"
+  },
+  {
+    "id": "per-m03",
+    "name": "Андрей Макаров",
+    "gender": "m",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-m03/",
+    "note": "Свободно · подходит под мужчину для мужчин (44–49)"
+  },
+  {
+    "id": "per-m04",
+    "name": "Михаил Фролов",
+    "gender": "m",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-m04/",
+    "note": "Свободно · подходит под врача-психотерапевта (36–49)"
+  },
+  {
+    "id": "per-m05",
+    "name": "Павел Ефимов",
+    "gender": "m",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-m05/",
+    "note": "Свободно · подходит под спокойный гештальт (35–43)"
+  },
+  {
+    "id": "per-m06",
+    "name": "Виктор Поляков",
+    "gender": "m",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-m06/",
+    "note": "Свободно · подходит под психоаналитика / экзистенциального (44–56)"
+  },
+  {
+    "id": "per-m07",
+    "name": "Артём Калинин",
+    "gender": "m",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-m07/",
+    "note": "Свободно · подходит под СДВГ / ОРКТ / спорт (28–42)"
+  },
+  {
+    "id": "per-m08",
+    "name": "Олег Соболев",
+    "gender": "m",
+    "status": "free",
+    "concept": "",
+    "photo": "shared/photos/per-m08/",
+    "note": "Свободно · подходит под семейного / клинического (38–50)"
+  }
+]
