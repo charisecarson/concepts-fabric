@@ -6,6 +6,8 @@ import {
   buildStagePromptForGpt,
   suggestSlugFromArchetype,
   type GapRecommendation,
+  type PhotoMode,
+  type ReferenceMode,
 } from '../lib/curatorUtils';
 
 interface CuratorHomeViewProps {
@@ -43,6 +45,9 @@ export function CuratorHomeView({
   const [conceptSlug, setConceptSlug] = useState<string>(
     defaultRec ? suggestSlugFromArchetype(defaultRec.archetype) : 'mini-new'
   );
+  const [referenceMode, setReferenceMode] = useState<ReferenceMode>('none');
+  const [referenceNote, setReferenceNote] = useState<string>('');
+  const [photoMode, setPhotoMode] = useState<PhotoMode>('slot');
   const [extraContext, setExtraContext] = useState<string>('');
   const [copiedPrompt, setCopiedPrompt] = useState(false);
 
@@ -70,6 +75,9 @@ export function CuratorHomeView({
       archetype: selectedArchetype,
       persona: selectedPersona,
       prompts: data.prompts,
+      referenceMode,
+      referenceNote,
+      photoMode,
       extraContext,
     });
   }, [
@@ -80,6 +88,9 @@ export function CuratorHomeView({
     selectedArchetype,
     selectedPersona,
     data.prompts,
+    referenceMode,
+    referenceNote,
+    photoMode,
     extraContext,
   ]);
 
@@ -144,7 +155,7 @@ export function CuratorHomeView({
             type="text"
             value={repoSlug}
             onChange={(e) => onRepoSlugChange(e.target.value)}
-            placeholder="reshetovan-sing2/concepts-fabric"
+            placeholder="charisecarson/concepts-fabric"
             className="w-full px-3 py-2 text-sm font-mono bg-[#faf9f7] border border-[#d8d5cd] rounded-lg text-[#191918] focus:outline-none focus:border-[#254b3b]"
           />
           <p className="text-xs text-[#5e5c56] leading-relaxed">
@@ -404,13 +415,92 @@ export function CuratorHomeView({
               </select>
             </div>
 
+            <div className="space-y-2 pt-1 border-t border-[#eeece7]">
+              <span className="block text-xs font-medium text-[#5e5c56]">
+                Референс к промпту
+              </span>
+              <div
+                className="grid grid-cols-3 p-1 bg-[#eceae4] rounded-lg gap-0.5"
+                role="group"
+                aria-label="Наличие и тип референса"
+              >
+                {(
+                  [
+                    ['none', 'Без рефа'],
+                    ['site', 'Сайт'],
+                    ['mood', 'Картинка / арт'],
+                  ] as const
+                ).map(([mode, label]) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => setReferenceMode(mode)}
+                    aria-pressed={referenceMode === mode}
+                    className={`py-1.5 px-2 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                      referenceMode === mode
+                        ? 'bg-white text-[#191918] shadow-xs'
+                        : 'text-[#5e5c56] hover:text-[#191918]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              {referenceMode !== 'none' && (
+                <input
+                  id="reference-note-input"
+                  type="text"
+                  value={referenceNote}
+                  onChange={(e) => setReferenceNote(e.target.value)}
+                  placeholder={
+                    referenceMode === 'site'
+                      ? 'Что взять: напр., ритм первого экрана и сетку, цвета свои'
+                      : 'Что перенести: напр., свет, палитру и характер графики'
+                  }
+                  className="w-full px-3 py-2 text-xs bg-[#faf9f7] border border-[#d8d5cd] rounded-lg text-[#191918] placeholder:text-[#8b8880] focus:outline-none focus:border-[#254b3b]"
+                />
+              )}
+            </div>
+
+            <div className="space-y-1.5">
+              <span className="block text-xs font-medium text-[#5e5c56]">
+                Фото персонажа
+              </span>
+              <div
+                className="inline-flex w-full p-1 bg-[#eceae4] rounded-lg gap-0.5"
+                role="group"
+                aria-label="Наличие фото персонажа"
+              >
+                {(
+                  [
+                    ['attach', 'Приложу фото'],
+                    ['slot', 'Без фото (нейтральный слот)'],
+                  ] as const
+                ).map(([mode, label]) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => setPhotoMode(mode)}
+                    aria-pressed={photoMode === mode}
+                    className={`flex-1 py-1.5 px-2 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                      photoMode === mode
+                        ? 'bg-white text-[#191918] shadow-xs'
+                        : 'text-[#5e5c56] hover:text-[#191918]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div className="space-y-1.5">
               <label htmlFor="extra-context" className="block text-xs font-medium text-[#5e5c56]">
                 Доп. пожелания или правки с прошлого этапа (необязательно)
               </label>
               <textarea
                 id="extra-context"
-                rows={3}
+                rows={2}
                 value={extraContext}
                 onChange={(e) => setExtraContext(e.target.value)}
                 placeholder="Например: светлая графитово-песочная палитра, без тёмных полос..."

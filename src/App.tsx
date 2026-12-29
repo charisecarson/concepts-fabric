@@ -23,7 +23,11 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('curator');
   const [repoSlug, setRepoSlug] = useState<string>(() => {
     try {
-      return window.localStorage.getItem(REPO_SLUG_STORAGE_KEY) || data.repoName;
+      const saved = window.localStorage.getItem(REPO_SLUG_STORAGE_KEY);
+      if (!saved || saved === 'reshetovan-sing2/concepts-fabric') {
+        return data.repoName;
+      }
+      return saved;
     } catch {
       return data.repoName;
     }

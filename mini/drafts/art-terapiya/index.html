@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вера Ланская — психолог, арт-терапевт в Санкт-Петербурге и онлайн</title>
+<style>
+@font-face{font-family:Manrope;src:url("assets/Manrope_400Regular.woff") format("woff");font-display:swap}
+@font-face{font-family:Cormorant;src:url("assets/CormorantGaramond_400Regular.woff") format("woff");font-display:swap}
+@font-face{font-family:Cormorant;src:url("assets/CormorantGaramond_400Regular_Italic.woff") format("woff");font-style:italic;font-display:swap}
+:root{
+ --ink:#28241f;--paper:#f8f5ec;--white:#fffdf8;--red:#b9371b;--accent:#c83e1e;
+ --line:#cdc6b9;--muted:#60594f;--serif:Cormorant,"Times New Roman",serif;
+ --wrap:min(86%,1216px);--space:clamp(64px,6.8vw,104px)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;color:var(--ink);font:17px/1.55 Manrope,Arial,sans-serif;background:var(--white);-webkit-font-smoothing:antialiased}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:url("assets/grain.svg") repeat;background-size:150px;opacity:.085;mix-blend-mode:multiply;z-index:5}
+button,a,summary{font:inherit;color:inherit;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background-color .22s,color .22s,border-color .22s,opacity .22s}
+button{border:0;margin:0;padding:0;background:none;text-align:left}
+:focus-visible{outline:3px solid #8e411d;outline-offset:5px}
+button:active,a:active,summary:active{opacity:.72}
+::selection{color:#241e17;background:#ffcca9}
+h1,h2,h3,p,dl,dd,figure,ol{margin:0}
+h1,h2,h3{font:400 1em/1.03 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:clamp(54px,4.65vw,70px)}
+h3{font-size:clamp(31px,2.55vw,42px);line-height:1.06;letter-spacing:-.03em}
+p{max-width:64ch;text-wrap:pretty}
+img{display:block;width:100%;height:auto}
+.wrap{width:var(--wrap);margin-inline:auto}
+.surface,header,.hero{background:var(--paper)}
+.split{display:grid;grid-template-columns:46% 46%;justify-content:space-between;align-items:center}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.link{display:inline-flex;gap:12px;align-items:center;border-bottom:1px solid;padding:4px 0;color:var(--red)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:26px;white-space:nowrap;border:1px solid var(--ink);border-radius:100px;line-height:1.2;font-size:16px;padding:12px 24px}
+.solid{background:var(--accent);border-color:var(--accent);color:white;font-size:18px;padding:19px 31px;gap:32px}
+.solid .icon{width:24px;height:24px}
+header{position:relative;z-index:3}
+.bar{height:96px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.wordmark{display:inline-flex;align-items:center;gap:12px;flex:none}
+.wordmark img{width:52px}
+.wordmark span{font:31px/.96 var(--serif);letter-spacing:-.04em;-webkit-text-stroke:.35px}
+.wordmark small{display:block;font:14px/1.25 Manrope,Arial,sans-serif;letter-spacing:.03em;margin-top:4px;-webkit-text-stroke:0}
+nav{display:flex;gap:clamp(22px,2.8vw,46px);font-size:16px;align-items:center}
+nav a{padding-block:10px}
+.menu{display:none}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero .wrap{min-height:clamp(586px,45.5vw,714px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:48px 0 77px}
+.portrait{position:absolute;inset:0 0 0 48%;z-index:-2;mask:linear-gradient(white 0 0) right / calc(100% - 44px) 100% no-repeat,url("assets/edge.svg") left / 46px 100% no-repeat}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 9%}
+.hero:after,.rip:after,.rip:before{content:"";position:absolute;bottom:-1px;left:0;right:0;height:26px;background:var(--white);mask:url("assets/deckle.svg") 0 0/42% 100% repeat-x;pointer-events:none}
+.poppy{position:absolute;width:clamp(155px,15.3vw,248px);bottom:-2.8%;left:calc(49% - min(6.6vw,116px));mix-blend-mode:multiply;transform:rotate(-8deg);pointer-events:none;z-index:-1}
+.location{display:flex;align-items:center;gap:10px;font-size:16px}
+.location .icon{color:var(--red);width:21px}
+.location i{width:4px;height:4px;border-radius:50%;background:currentColor}
+h1{font-size:clamp(66px,6.36vw,94px);line-height:.95;letter-spacing:-.051em;margin:30px 0 40px;-webkit-text-stroke:.45px}
+h1 em{display:block;white-space:nowrap;letter-spacing:-.054em}
+h1 span{position:relative}
+h1 span:after{content:"";background:url("assets/stroke.svg") 50%/100% 100% no-repeat;position:absolute;height:.23em;bottom:-.08em;left:-2%;width:106%;animation:draw .62s ease-out both}
+@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.intro{font-size:clamp(18px,1.4vw,21px);line-height:1.53;max-width:min(35.5vw,460px);text-wrap:balance;letter-spacing:-.015em}
+.book{display:flex;align-items:center;gap:28px;margin-top:37px}
+.book span{font-size:17px;white-space:nowrap}
+.book b{font-weight:400;color:#6c6255;margin:0 5px}
+.requests{padding:calc(var(--space)*.72) 0 var(--space)}
+.cases{position:relative;display:grid;grid-template-columns:46% 46%;justify-content:space-between;align-items:start}
+.choices{grid-column:1;padding-top:35px}
+.choice{width:100%;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:22px 0;border-top:1px solid var(--line);font-size:clamp(18px,1.49vw,23px);letter-spacing:-.02em}
+.choice .icon{transition:transform .23s}
+.choice[aria-expanded="true"]{color:var(--red)}
+.choice[aria-expanded="false"] .icon{transform:rotate(-45deg)}
+.item:last-child{border-bottom:1px solid var(--line)}
+.answer{position:absolute;top:0;right:0;width:46%;animation:show .28s ease-out}
+.answer img{margin:-18px 0 18px}
+.answer p{margin-top:9px}
+.answer h3{font-size:32px}
+.answer p+h3{margin-top:26px}
+@keyframes show{from{opacity:.3}to{opacity:1}}
+details{border-block:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 0;font-size:19px}
+summary::-webkit-details-marker{display:none}
+summary:after,.menu:before,.menu:after{content:"";width:21px;height:21px;flex:none;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;transition:transform .22s}
+details[open] summary:after{transform:rotate(45deg)}
+details[open]>*:not(summary){animation:show .22s ease-out}
+.limit{margin-top:36px}
+.medical{font-size:16px;display:flex;align-items:flex-start;gap:12px;color:var(--muted);margin-top:20px;max-width:65ch}
+.medical svg{flex:none;color:var(--red);margin-top:2px}
+.limit p{padding-bottom:22px}
+.limit p+p{padding-top:0}
+.rip{position:relative}
+.rip:before{bottom:auto;top:-1px;transform:rotate(180deg)}
+.practice{padding:calc(var(--space) + 12px) 0}
+.photo{height:100%;min-height:390px;position:relative}
+.photo>img:first-child{position:absolute;height:100%;object-fit:cover}
+.practice .photo{max-height:590px;align-self:start;position:sticky;top:26px}
+.practice p{margin-top:18px}
+.practice details{margin:30px 0 17px}
+dt{color:var(--red);margin-bottom:5px}
+dd{padding-bottom:20px}
+.proof{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.55;color:var(--muted)}
+.proof .icon{width:24px;height:24px;color:var(--red)}
+.work{padding:var(--space) 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;gap:5%;padding:0;margin-top:42px}
+.steps li{position:relative}
+.steps span{display:flex;gap:20px;align-items:center;font:italic 42px/1 var(--serif);color:var(--red);margin-bottom:20px}
+.steps span:after{content:"";flex:1;height:1px;background:var(--line)}
+.steps p{margin-top:13px}
+.price{margin-top:60px;display:grid;grid-template-columns:1fr auto auto;gap:6%;align-items:center;padding:33px 0;border-block:1px solid var(--line)}
+.price p{margin-top:9px;font-size:16px;max-width:55ch;color:var(--muted)}
+.cost{display:flex;flex-direction:column;gap:5px;font-size:16px}
+.cost span{font:46px/1 var(--serif);letter-spacing:-.04em}
+.group{padding:0 0 var(--space);align-items:stretch}
+.group .photo{order:2}
+.group .photo img{object-position:40% 50%}
+.group h2+p{margin:15px 0 30px;color:var(--muted)}
+.event{border-top:1px solid var(--line);padding:20px 0 24px}
+.event time{font-size:16px;color:var(--red)}
+.event h3{margin:9px 0}
+.event p{font-size:16px}
+footer{padding-top:var(--space);background:var(--paper)}
+footer.rip:after{display:none}
+.contact-info{position:relative}
+.contact-info p{margin:17px 0 0;max-width:74%}
+.contact-info img{position:absolute;width:100px;right:4%;top:-19px;mix-blend-mode:multiply;transform:rotate(11deg)}
+.contact{display:flex;align-items:center;gap:18px;font-size:21px;border-top:1px solid #bdb5a6;padding:21px 0}
+.contact:last-child{border-bottom:1px solid #bdb5a6}
+.contact .icon:first-child{width:26px;height:26px}
+.contact .icon:last-child{margin-left:auto}
+.baseline{display:flex;align-items:center;justify-content:space-between;gap:15px;color:var(--muted);font-size:14px;padding:65px 0 28px}
+.baseline a{display:flex;align-items:center;gap:7px;padding:6px 0}
+.baseline svg{transform:rotate(-90deg)}
+@media(hover:hover){
+ nav a:hover,summary:hover,.choice:hover,.contact:hover,.baseline a:hover{color:var(--red)}
+ .pill:hover{background:var(--ink);color:var(--white)}
+ .solid:hover{background:#a63117;border-color:#a63117}
+ .link:hover{color:var(--ink)}
+}
+@media(min-width:1781px){
+ .hero{max-width:1780px;margin:auto}
+ .hero:before{content:"";position:absolute;right:-1px;z-index:0;top:0;bottom:0;width:40px;background:var(--paper);mask:url("assets/edge.svg") center/100% 100%}
+}
+
+@media(max-width:1150px){
+ :root{--wrap:90%}
+ nav{gap:19px;font-size:15px}
+ .hero .wrap{min-height:550px}
+ .book{gap:17px}
+ .solid{padding:17px 25px;gap:19px}
+ .book span{font-size:16px}
+ .intro{max-width:39vw}
+ .poppy{width:13.5vw;left:44%}
+ .answer img{margin:0 0 14px}
+ .contact-info img{width:68px;right:0}
+}
+@media(max-width:1020px){
+ .bar{height:82px;gap:18px}
+ .bar .pill{margin-left:auto;padding:10px 19px;gap:14px}
+ .menu{display:grid;align-content:center;justify-content:end;gap:7px;width:40px;height:44px}
+ .menu:before,.menu:after{width:28px;height:1.5px;background:currentColor}
+ .menu[aria-expanded=true]:before{transform:translateY(4.25px) rotate(45deg)}
+ .menu[aria-expanded=true]:after{transform:translateY(-4.25px) rotate(-45deg)}
+ nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);padding:8px 5% 26px;box-shadow:0 14px 18px #4124100c}
+ nav.open{display:grid;gap:0;animation:show .23s ease}
+ nav a{border-top:1px solid var(--line);padding:13px 0;font-size:18px}
+ h1{font-size:6.7vw}
+ .hero .wrap{min-height:510px;padding-block:30px 57px}
+ .portrait{left:49%}
+ .portrait img{object-position:55% 10%}
+ .poppy{width:12vw;left:45.3%;bottom:-2%}
+ .book{gap:14px}
+ .book .pill{font-size:16px;padding:16px 21px;gap:12px}
+ .book>span{display:grid;gap:1px;font-size:15px}
+ .book b{display:none}
+ .intro{max-width:40vw;font-size:17px}
+ .split,.cases{grid-template-columns:47% 48%}
+ .answer{width:48%}
+ .contact-info img{display:none}
+ .price{gap:3.5%}
+ .steps{gap:3%}
+ .steps p,.answer p{font-size:16px}
+}
+@media(max-width:760px){
+ :root{--wrap:calc(100% - 44px);--space:55px}
+ body{font-size:16px}
+ h2{font-size:clamp(43px,10.8vw,55px)}
+ h3{font-size:31px}
+ .split,.cases,.steps,.price{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .bar{height:76px;gap:12px}
+ .wordmark{gap:7px}
+ .wordmark img{width:37px}
+ .wordmark span{font-size:24px}
+ .wordmark small{margin-top:2px;letter-spacing:0}
+ .bar .pill{font-size:14px;gap:7px;padding:10px 12px}
+ .bar .icon{width:17px;height:17px}
+ .menu{width:32px}
+ .menu:before,.menu:after{width:24px}
+ .hero .wrap{min-height:0;padding:18px 0 46px}
+ .location{font-size:14px;gap:8px}
+ .location .icon{width:18px}
+ h1{font-size:min(14.1vw,82px);margin:17px 0 28px}
+ .portrait{position:relative;inset:auto;width:100vw;height:min(76vw,410px);align-self:center;mask:none}
+ .portrait img{object-position:51% 3%}
+ .portrait:before,.portrait:after{content:"";position:absolute;inset:-1px 0 auto;height:22px;background:var(--paper);mask:url("assets/deckle.svg") center/100% 100%;transform:rotate(180deg)}
+ .portrait:after{top:auto;bottom:-1px;transform:none}
+ .poppy{width:min(29vw,145px);position:relative;left:-4%;bottom:auto;margin-top:max(-43.5vw,-217.5px);margin-bottom:0;transform:rotate(-10deg);align-self:flex-start}
+ .intro{text-wrap:pretty;font-size:17px;line-height:1.48;max-width:43ch;margin-top:15px}
+ .book{gap:19px;margin-top:22px;width:100%}
+ .book .pill{font-size:16px;padding:16px 23px;gap:19px}
+ .book span{font-size:16px;gap:0}
+ .hero:after,.rip:after,.rip:before{height:18px;mask-size:100% 100%}
+ .requests{padding-top:36px}
+ .choices{padding-top:24px}
+ .choice{font-size:18px;padding:18px 0;gap:8px}
+ .choice[aria-expanded=true] .icon{transform:rotate(-90deg)}
+ .choice[aria-expanded=false] .icon{transform:rotate(90deg)}
+ .answer{width:auto;position:static;padding-bottom:26px}
+ .answer img{margin:-3px 0 9px}
+ .answer h3{font-size:28px}
+ .answer p+h3{margin-top:17px}
+ .answer p{margin-top:7px}
+ .limit{border-top:none;margin-top:0}
+ summary{font-size:18px;padding:18px 0}
+ .photo,.practice .photo{width:100%;height:auto;min-height:0;aspect-ratio:1.42;margin-bottom:28px;position:relative;top:auto}
+ .practice p{margin-top:15px}
+ .practice details{margin:22px 0 16px}
+ .proof{font-size:14px}
+ .steps{margin-top:24px;gap:24px}
+ .steps li{padding-left:55px}
+ .steps span{position:absolute;left:0;top:-3px;font-size:33px}
+ .steps span:after{display:none}
+ .steps p{margin-top:7px}
+ .price{margin-top:35px;display:grid;grid-template-columns:1fr auto;gap:21px 10px;padding-block:25px}
+ .price div:first-child{grid-column:span 2}
+ .cost{font-size:15px}
+ .cost span{font-size:35px}
+ .price .solid{align-self:center;font-size:16px;padding:16px 21px;gap:12px}
+ .group .photo{order:-1}
+ .group h2+p{margin:10px 0 19px}
+ .group .link{align-self:flex-start}
+ .contact-info img{display:block;width:60px;right:1%;top:-12px}
+ .contact-info p{margin:10px 0 27px;max-width:80%}
+ .contact{font-size:18px;padding:17px 0;gap:13px}
+ .baseline{padding:39px 0 22px;gap:10px}
+ .baseline a{gap:3px}
+}
+@media(max-width:385px){
+ :root{--wrap:calc(100% - 32px)}
+ .bar{gap:7px}
+ .menu{width:29px}
+ .wordmark img{width:33px}
+ .wordmark span{font-size:22px}
+ .bar .pill{padding:9px 11px}
+ .bar .pill svg{display:none}
+ .book{gap:14px}
+ .book .pill,.price .solid{padding:15px 16px;gap:10px}
+ .contact{font-size:16px}
+}
+</style>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a class="wordmark" href="#top"><img src="assets/mark.svg" width="52" height="52" alt=""><span>Вера Ланская<small>Психолог</small></span></a>
+  <nav id="nav" aria-label="По странице">
+   <a href="#requests">С чем приходят</a>
+   <a href="#about">Обо мне</a>
+   <a href="#work">Как работаю</a>
+   <a href="#price">Стоимость</a>
+   <a href="#groups">Группы</a>
+  </nav>
+  <a class="pill" href="#contacts">Написать <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+  <button type="button" class="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"></button>
+ </div>
+</header>
+<main>
+ <div class="surface">
+  <section class="hero" aria-labelledby="title">
+   <div class="wrap">
+    <div class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Санкт-Петербург <i></i> онлайн</div>
+    <h1 id="title">Арт-терапия <em>и работа <span>с телом</span></em></h1>
+    <div class="portrait"><img src="assets/vera.webp" width="1254" height="1254" alt="Вера Ланская в петербургской студии" fetchpriority="high"></div>
+    <img class="poppy" src="assets/poppy.webp" width="1024" height="1536" alt="">
+    <p class="intro">Помогаю справляться со&nbsp;стрессом, когда тело всё время напряжено, а&nbsp;говорить о&nbsp;чувствах трудно.</p>
+    <div class="book">
+     <a href="#contacts" class="pill solid">Записаться <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+     <span><span>5&nbsp;500&nbsp;₽</span> <b>/</b> <span>60&nbsp;минут</span></span>
+    </div>
+   </div>
+  </section>
+ </div>
+ <section class="wrap requests" id="requests" aria-labelledby="question">
+  <div class="cases">
+   <h2 id="question">С чем приходят</h2>
+   <div class="choices">
+    <div class="item">
+     <button class="choice" type="button" aria-expanded="true" aria-controls="tension">Тело никак не&nbsp;расслабляется<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+     <div class="answer" id="tension">
+      <img src="assets/tangle.svg" width="620" height="166" alt="">
+      <h3>Что держит в напряжении</h3>
+      <p>Разговор закончился, а&nbsp;вы всё ещё подбираете ответ. Стоит вспомнить интонацию собеседника — и&nbsp;челюсти снова сжимаются, плечи тянутся к&nbsp;ушам.</p>
+      <h3>Что мы пробуем</h3>
+      <p>Замечаем, в&nbsp;какой момент поднимаются плечи. Переводим внимание на&nbsp;опору под&nbsp;спиной и&nbsp;смотрим, как меняется дыхание. Ищем способ прервать этот круг ещё во&nbsp;время разговора.</p>
+     </div>
+    </div>
+    <div class="item">
+     <button class="choice" type="button" aria-expanded="false" aria-controls="tired">Отдыхаю, но&nbsp;сил всё равно нет<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+     <div class="answer" id="tired" hidden>
+      <img src="assets/tide.svg" width="620" height="166" alt="">
+      <h3>Куда уходят силы</h3>
+      <p>Иногда даже выходной занят чужими делами. Вы соглашаетесь помочь раньше, чем успеваете заметить, что уже устали.</p>
+      <h3>Что мы пробуем</h3>
+      <p>Рисуем день как линию. Где рука начинает сильнее давить на&nbsp;бумагу? Ищем ранний сигнал усталости и&nbsp;репетируем короткую паузу перед привычным согласием.</p>
+     </div>
+    </div>
+    <div class="item">
+     <button class="choice" type="button" aria-expanded="false" aria-controls="numb">Чувства будто замерли<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+     <div class="answer" id="numb" hidden>
+      <img src="assets/thaw.svg" width="620" height="166" alt="">
+      <h3>Почему внутри тихо</h3>
+      <p>Когда долго приходится держаться, можно привыкнуть сразу отвлекаться от&nbsp;любого сильного чувства. Со&nbsp;временем даже радость бывает трудно различить.</p>
+      <h3>Что мы пробуем</h3>
+      <p>Начинаем с&nbsp;простого. Какой цвет сейчас приятно видеть? Как на&nbsp;ощупь бумага? К&nbsp;чувствам подходим понемногу. Можно остановиться в&nbsp;любой момент.</p>
+     </div>
+    </div>
+    <div class="item">
+     <button class="choice" type="button" aria-expanded="false" aria-controls="words">Трудно об&nbsp;этом говорить<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+     <div class="answer" id="words" hidden>
+      <img src="assets/voice.svg" width="620" height="166" alt="">
+      <h3>Что мешает начать</h3>
+      <p>Пока стараетесь рассказать всё по&nbsp;порядку и&nbsp;найти точные слова, самое важное теряется. В&nbsp;следующий раз начать разговор ещё труднее.</p>
+      <h3>Что мы пробуем</h3>
+      <p>Вы выбираете мелок и&nbsp;оставляете на&nbsp;листе след. Можно показать, где хочется добавить места или&nbsp;цвета. Разговор начнём с&nbsp;этого, когда вы будете готовы.</p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <details class="limit">
+   <summary>С чем не работаю</summary>
+   <p>Я психолог без медицинской лицензии. Не&nbsp;ставлю диагнозы, не&nbsp;назначаю лекарства и&nbsp;не&nbsp;оказываю экстренную помощь. Не&nbsp;веду детские и&nbsp;парные консультации.</p>
+  </details>
+  <p class="medical">
+   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M11 11h1v6m-1.5 0h3M12 7v.5"/></svg>
+   Прежде чем связывать боль, постоянную усталость или&nbsp;другие телесные симптомы со&nbsp;стрессом, важно исключить медицинские причины у&nbsp;врача.
+  </p>
+ </section>
+ <section class="practice surface rip" id="about" aria-labelledby="about-title">
+  <div class="wrap split">
+   <figure class="photo"><img src="assets/pastel.webp" width="1536" height="1024" alt="Линия красной пастелью поверх акварельного пятна на фактурной бумаге" loading="lazy"></figure>
+   <div>
+    <h2 id="about-title">Я — Вера Ланская</h2>
+    <p>Я психолог и&nbsp;арт-терапевт. С&nbsp;2015&nbsp;года работаю со&nbsp;взрослыми. В&nbsp;Петербурге веду приём в&nbsp;студии у&nbsp;метро «Петроградская», онлайн встречаюсь по&nbsp;видеосвязи.</p>
+    <p>Уметь рисовать не&nbsp;нужно. Иногда достаточно провести одну линию и&nbsp;заметить, как сильно вы сжимаете мелок. Я&nbsp;не&nbsp;оцениваю рисунок и&nbsp;не&nbsp;угадываю по&nbsp;нему, что вы чувствуете.</p>
+    <details>
+     <summary>Образование и опыт</summary>
+     <dl>
+      <dt>Высшее образование</dt>
+      <dd>Санкт-Петербургский государственный университет, факультет психологии. Диплом специалиста, квалификация «Психолог. Преподаватель психологии», 2010&nbsp;год.</dd>
+      <dt>Арт-терапия</dt>
+      <dd>Институт практической психологии «Иматон». Переподготовка по&nbsp;программе «Арт-терапия в&nbsp;образовании, медицине и&nbsp;бизнесе». С&nbsp;2019&nbsp;года веду очные группы.</dd>
+      <dt>Телесный подход</dt>
+      <dd>Somatic Experiencing International, программа SE™ Professional Training. В&nbsp;практике использую техники Somatic Experiencing® для&nbsp;работы с&nbsp;реакциями на&nbsp;стресс.</dd>
+      <dt>Супервизия и личная терапия</dt>
+      <dd>Дважды в&nbsp;месяц обсуждаю сложные моменты работы на&nbsp;супервизии без&nbsp;имён и&nbsp;узнаваемых подробностей. Регулярно прохожу личную терапию.</dd>
+     </dl>
+    </details>
+    <div class="proof">
+     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5v6c0 5.6 4 9.3 8.5 11 4.5-1.7 8.5-5.4 8.5-11V5Z"/><path d="m8 12 2.5 2.5 5.5-6"/></svg>
+     <span>Диплом можно проверить в&nbsp;ФИС ФРДО на&nbsp;сайте Рособрнадзора. Напишите мне — пришлю данные для&nbsp;поиска.</span>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="wrap work" id="work" aria-labelledby="work-title">
+  <h2 id="work-title">Как проходят встречи</h2>
+  <ol class="steps">
+   <li>
+    <span aria-hidden="true">01</span>
+    <h3>Выбираем ориентир</h3>
+    <p>На первой встрече разбираем одну ситуацию из&nbsp;жизни. Договариваемся, как вы заметите перемены. Например, после трудного звонка сможете вернуться к&nbsp;делам за&nbsp;десять минут вместо часа.</p>
+   </li>
+   <li>
+    <span aria-hidden="true">02</span>
+    <h3>Замечаем реакции</h3>
+    <p>В&nbsp;студии и&nbsp;онлайн работаем без&nbsp;прикосновений. Я&nbsp;предлагаю почувствовать стопы, заметить ритм дыхания и&nbsp;перевести внимание на&nbsp;окружающие предметы. Так мы тренируем регуляцию нервной системы. Это не&nbsp;массаж и&nbsp;не&nbsp;эзотерика.</p>
+   </li>
+   <li>
+    <span aria-hidden="true">03</span>
+    <h3>Сверяемся с жизнью</h3>
+    <p>Каждые четыре встречи возвращаемся к&nbsp;нашему ориентиру. Сколько времени заняло восстановление после звонка? Что помогло? Решаем, что продолжить, что поменять и&nbsp;когда завершить работу.</p>
+   </li>
+  </ol>
+  <div class="price" id="price">
+   <div><h3>Индивидуальная встреча</h3>
+    <p>В&nbsp;студии и&nbsp;онлайн. Отменить или перенести встречу можно бесплатно за&nbsp;24&nbsp;часа или раньше. Если осталось меньше суток, встреча оплачивается полностью.</p>
+   </div>
+   <div class="cost"><span>5&nbsp;500&nbsp;₽</span>60 минут</div>
+   <a href="#contacts" class="pill solid">Записаться <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+  </div>
+ </section>
+ <section class="wrap split group" id="groups" aria-labelledby="group-title">
+  <figure class="photo"><img src="assets/studio.webp" width="1536" height="1024" alt="Общий стол с пастелью и листами бумаги в студии у метро «Петроградская»" loading="lazy"></figure>
+  <div>
+   <h2 id="group-title">Группы в студии</h2>
+   <p>Санкт-Петербург, м.&nbsp;«Петроградская» · до&nbsp;6&nbsp;человек</p>
+   <article class="event">
+    <time datetime="2027-01-23T12:00:00+03:00">23 января 2027 · 12:00–14:00</time>
+    <h3>Мой ритм</h3>
+    <p>Мастер-класс · 3&nbsp;000&nbsp;₽<br>Рисуем подолгу и&nbsp;короткими штрихами. Замечаем, в&nbsp;каком темпе дышится свободнее.</p>
+   </article>
+   <article class="event">
+    <time datetime="2027-02-03T19:00:00+03:00">3, 10, 17 и 24 февраля 2027 · 19:00–21:00</time>
+    <h3>Сколько места мне нужно</h3>
+    <p>Терапевтическая группа · 14&nbsp;000&nbsp;₽ за&nbsp;4&nbsp;встречи<br>Рисуем на&nbsp;общем листе, учимся замечать свои границы и&nbsp;просить о&nbsp;пространстве. Состав группы постоянный.</p>
+   </article>
+   <!-- Здесь можно разместить добровольные отклики участниц групп и мастер-классов с их согласия. -->
+   <a href="#contacts" class="link">Записаться в группу <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+  </div>
+ </section>
+</main>
+<footer class="rip" id="contacts">
+ <div class="wrap">
+  <div class="split">
+   <div class="contact-info">
+    <h2>Напишите мне</h2>
+    <p>Можно написать без звонка. Укажите, что вам удобнее — студия, онлайн или группа.</p>
+    <img src="assets/poppy.webp" width="1024" height="1536" alt="">
+   </div>
+   <div>
+    <a class="contact" role="link" tabindex="0" aria-disabled="true">
+     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10.8 21.5 3l-3.4 18-7.4-6-3.2 3.4-.4-5.7Z M7.1 12.7 17 7l-6.3 8"/></svg>
+     Telegram <svg class="icon" aria-hidden="true"><use href="#out"/></svg>
+    </a>
+    <a class="contact" role="link" tabindex="0" aria-disabled="true">
+     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+     vera@lanskaya.art <svg class="icon" aria-hidden="true"><use href="#out"/></svg>
+    </a>
+    <a class="contact" role="link" tabindex="0" aria-disabled="true">
+     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3 21c0-9.2 18-9.2 18 0"/></svg>
+     Профиль на b17.ru <svg class="icon" aria-hidden="true"><use href="#out"/></svg>
+    </a>
+   </div>
+  </div>
+  <div class="baseline"><span>© Вера Ланская · Самозанятая</span><a href="#top">Наверх <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+ </div>
+</footer>
+<script>
+const menu = document.querySelector('.menu');
+const nav = document.getElementById('nav');
+function toggleNav(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+}
+menu.addEventListener('click', () => toggleNav(!nav.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) toggleNav(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    toggleNav(false);
+    menu.focus();
+  }
+});
+const compact = matchMedia('(max-width:760px)');
+const cases = document.querySelector('.cases');
+const choices = Array.from(cases.querySelectorAll('.choice'));
+const panels = choices.map(button => document.getElementById(button.getAttribute('aria-controls')));
+function fitCases() {
+  const panel = panels.find(item => !item.hidden);
+  cases.style.minHeight = !compact.matches && panel ? panel.offsetHeight + 'px' : '';
+}
+function selectCase(index) {
+  choices.forEach((button, n) => {
+    button.setAttribute('aria-expanded', String(n === index));
+    panels[n].hidden = n !== index;
+  });
+  fitCases();
+}
+choices.forEach((button, n) => button.addEventListener('click', () => {
+  selectCase(compact.matches && !panels[n].hidden ? -1 : n);
+  if (button.getBoundingClientRect().top < 0) button.scrollIntoView({block:'start'});
+}));
+compact.addEventListener('change', () => {
+  if (!compact.matches && panels.every(panel => panel.hidden)) selectCase(0);
+  fitCases();
+});
+if ('ResizeObserver' in window) {
+  const observer = new ResizeObserver(fitCases);
+  panels.forEach(panel => observer.observe(panel));
+} else {
+  window.addEventListener('resize', fitCases);
+  window.addEventListener('load', fitCases);
+}
+fitCases();
+</script>
+</body>
+</html>

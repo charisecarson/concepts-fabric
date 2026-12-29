@@ -183,7 +183,7 @@ describe('buildStagePromptForGpt', () => {
 
   it('includes publish-prep instructions on stage 07', () => {
     const text = buildStagePromptForGpt({
-      repoSlug: 'reshetovan-sing2/concepts-fabric',
+      repoSlug: 'charisecarson/concepts-fabric',
       stageStep: '07',
       tier: 'mini',
       conceptSlug: 'tochka-opory',
@@ -193,5 +193,39 @@ describe('buildStagePromptForGpt', () => {
     });
     assert.match(text, /Этап 7 · Подготовка к публикации/);
     assert.match(text, /Разложи на <slug>\.html/);
+  });
+
+  it('adds site reference rules, mood reference rules, and no-photo slot instructions', () => {
+    const sitePrompt = buildStagePromptForGpt({
+      repoSlug: 'charisecarson/concepts-fabric',
+      stageStep: '02',
+      tier: 'mini',
+      conceptSlug: 'mini-kpt02',
+      archetype: sampleArchetypes[1],
+      persona: samplePersonas[1],
+      prompts: samplePrompts,
+      referenceMode: 'site',
+      referenceNote: 'Взять только композицию первого экрана и типографику',
+      photoMode: 'slot',
+    });
+    assert.match(sitePrompt, /скриншот сайта/);
+    assert.match(sitePrompt, /Взять только композицию первого экрана/);
+    assert.match(sitePrompt, /нейтральный слот под портрет/);
+    assert.match(sitePrompt, /2–4 проверенных читаемых кириллических пар/);
+    assert.match(sitePrompt, /иллюстрации\/мелкую графику/);
+
+    const moodPrompt = buildStagePromptForGpt({
+      repoSlug: 'charisecarson/concepts-fabric',
+      stageStep: '02',
+      tier: 'mini',
+      conceptSlug: 'mini-kpt02',
+      archetype: sampleArchetypes[1],
+      persona: samplePersonas[1],
+      prompts: samplePrompts,
+      referenceMode: 'mood',
+      referenceNote: 'Тёплая акварельная фактура и мягкий свет',
+    });
+    assert.match(moodPrompt, /картинка \/ арт \/ деталь интерфейса/);
+    assert.match(moodPrompt, /Тёплая акварельная фактура/);
   });
 });

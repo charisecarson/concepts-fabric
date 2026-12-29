@@ -1,10 +1,10 @@
 {
-  "repoName": "reshetovan-sing2/concepts-fabric",
+  "repoName": "charisecarson/concepts-fabric",
   "zipUrl": "/concepts-fabric.zip",
   "zipFileName": "concepts-fabric.zip",
   "stats": {
-    "totalFiles": 215,
-    "uncompressedBytes": 7002222,
+    "totalFiles": 459,
+    "uncompressedBytes": 28974948,
     "zipBytes": 4125558,
     "archetypesCount": 29,
     "promptsCount": 13,
@@ -14,43 +14,43 @@
   "folders": [
     {
       "folder": "(корень)",
-      "description": "Правила Куратора и агентов (AGENTS.md, CLAUDE.md, GEMINI.md, STATUS.md)",
-      "files": 5,
-      "bytes": 8256
+      "description": "Карта репо (MAP.md) и правила Куратора (AGENTS.md, STATUS.md)",
+      "files": 6,
+      "bytes": 13330
     },
     {
       "folder": "docs",
-      "description": "7-этапный цикл разработки (workflow.md) и журнал отладки (retrospective.md)",
-      "files": 3,
-      "bytes": 10002
+      "description": "7-этапный цикл (workflow.md), журнал отладки (retrospective.md) и Deep Research",
+      "files": 4,
+      "bytes": 23216
     },
     {
       "folder": "catalog",
-      "description": "29 типажей, реестр концептов (registry), 34 персоны (ФИО и фото) и матрица",
+      "description": "29 типажей, реестр концептов (registry), 37 записей ФИО/фото и матрица",
       "files": 7,
-      "bytes": 201881
+      "bytes": 207665
     },
     {
       "folder": "prompts",
-      "description": "13 промптов: инструкция Куратора + все этапы (черновик, дизайн, фото, обложка, публикация)",
+      "description": "13 промптов: инструкция Куратора + все этапы (01–12)",
       "files": 14,
-      "bytes": 61865
+      "bytes": 61704
     },
     {
       "folder": "shared",
-      "description": "12 семейств шрифтов OFL, style-library v1.2, фото персонажей (pool/used) и автопроверки",
-      "files": 83,
-      "bytes": 1616731
+      "description": "Локальные шрифты, дизайн-оси v1.2, фото персонажей (9 в unsorted/) и автопроверки",
+      "files": 92,
+      "bytes": 3113209
     },
     {
       "folder": "mini",
-      "description": "Конструктор, эталонные референсы, 3 демо и черновики Mini",
-      "files": 65,
-      "bytes": 1091122
+      "description": "Топ-5 в mini/drafts/, первичные прогоны в experiments/, 3 демо и конструктор",
+      "files": 291,
+      "bytes": 17633966
     },
     {
       "folder": "medium",
-      "description": "Исследования и 3 черновика Medium",
+      "description": "Исследования и 3 черновика тарифа Medium",
       "files": 12,
       "bytes": 1246115
     },
@@ -62,16 +62,21 @@
     },
     {
       "folder": "archive",
-      "description": "14 ранних экспериментов и прежний октябрьский каталог",
-      "files": 25,
-      "bytes": 2764822
+      "description": "Старые пробы прошлого поколения (оставлены про запас, работе не мешают)",
+      "files": 32,
+      "bytes": 6674315
     }
   ],
   "files": [
     {
+      "path": "MAP.md",
+      "folder": "(корень)",
+      "size": 4170
+    },
+    {
       "path": "AGENTS.md",
       "folder": "(корень)",
-      "size": 4401
+      "size": 5305
     },
     {
       "path": "CLAUDE.md",
@@ -94,14 +99,19 @@
       "size": 2092
     },
     {
+      "path": "docs/research-01-prompting-2026.md",
+      "folder": "docs",
+      "size": 8836
+    },
+    {
       "path": "docs/retrospective.json",
       "folder": "docs",
-      "size": 1013
+      "size": 3341
     },
     {
       "path": "docs/retrospective.md",
       "folder": "docs",
-      "size": 1759
+      "size": 3809
     },
     {
       "path": "docs/workflow.md",
@@ -126,22 +136,22 @@
     {
       "path": "catalog/personas.json",
       "folder": "catalog",
-      "size": 9359
+      "size": 10510
     },
     {
       "path": "catalog/personas.md",
       "folder": "catalog",
-      "size": 7218
+      "size": 8212
     },
     {
       "path": "catalog/registry.json",
       "folder": "catalog",
-      "size": 8032
+      "size": 10797
     },
     {
       "path": "catalog/registry.md",
       "folder": "catalog",
-      "size": 3505
+      "size": 4379
     },
     {
       "path": "prompts/00-curator.md",
@@ -151,17 +161,17 @@
     {
       "path": "prompts/01-mini-vizitka.md",
       "folder": "prompts",
-      "size": 9207
+      "size": 9177
     },
     {
       "path": "prompts/02-medium-base.md",
       "folder": "prompts",
-      "size": 15055
+      "size": 15005
     },
     {
       "path": "prompts/03-improve-polish.md",
       "folder": "prompts",
-      "size": 5053
+      "size": 5034
     },
     {
       "path": "prompts/04-medium-path-addon.md",
@@ -171,32 +181,32 @@
     {
       "path": "prompts/05-photo-portrait.md",
       "folder": "prompts",
-      "size": 4530
+      "size": 4513
     },
     {
       "path": "prompts/06-photo-second-frame.md",
       "folder": "prompts",
-      "size": 1270
+      "size": 1268
     },
     {
       "path": "prompts/07-photo-cabinet.md",
       "folder": "prompts",
-      "size": 1138
+      "size": 1136
     },
     {
       "path": "prompts/08-photo-palette-addon.md",
       "folder": "prompts",
-      "size": 1090
+      "size": 1086
     },
     {
       "path": "prompts/09-photo-retouch.md",
       "folder": "prompts",
-      "size": 1723
+      "size": 1713
     },
     {
       "path": "prompts/10-naming.md",
       "folder": "prompts",
-      "size": 3931
+      "size": 3904
     },
     {
       "path": "prompts/11-cover.md",
@@ -469,6 +479,51 @@
       "size": 1064
     },
     {
+      "path": "shared/photos/unsorted/watermarked_img_14429097207294533963.webp",
+      "folder": "shared",
+      "size": 182564
+    },
+    {
+      "path": "shared/photos/unsorted/watermarked_img_14880464025837962922.webp",
+      "folder": "shared",
+      "size": 184008
+    },
+    {
+      "path": "shared/photos/unsorted/watermarked_img_15013985792277271069.webp",
+      "folder": "shared",
+      "size": 159062
+    },
+    {
+      "path": "shared/photos/unsorted/watermarked_img_15272877506478555608.webp",
+      "folder": "shared",
+      "size": 189136
+    },
+    {
+      "path": "shared/photos/unsorted/watermarked_img_16583251073332579130.webp",
+      "folder": "shared",
+      "size": 155792
+    },
+    {
+      "path": "shared/photos/unsorted/watermarked_img_17167623258378704455.webp",
+      "folder": "shared",
+      "size": 140150
+    },
+    {
+      "path": "shared/photos/unsorted/watermarked_img_17563652983150058349.webp",
+      "folder": "shared",
+      "size": 172156
+    },
+    {
+      "path": "shared/photos/unsorted/watermarked_img_3055319883973516719.webp",
+      "folder": "shared",
+      "size": 160498
+    },
+    {
+      "path": "shared/photos/unsorted/watermarked_img_8410214683090123132.webp",
+      "folder": "shared",
+      "size": 153112
+    },
+    {
       "path": "shared/style-library/README.md",
       "folder": "shared",
       "size": 6878
@@ -662,6 +717,1136 @@
       "path": "mini/drafts/README.md",
       "folder": "mini",
       "size": 575
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/CormorantGaramond_400Regular.woff",
+      "folder": "mini",
+      "size": 106144
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/CormorantGaramond_400Regular_Italic.woff",
+      "folder": "mini",
+      "size": 74188
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/Manrope_400Regular.woff",
+      "folder": "mini",
+      "size": 23976
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/cormorant-garamond-OFL.txt",
+      "folder": "mini",
+      "size": 4387
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/deckle.svg",
+      "folder": "mini",
+      "size": 10220
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/edge.svg",
+      "folder": "mini",
+      "size": 10220
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/grain.svg",
+      "folder": "mini",
+      "size": 304
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/manrope-OFL.txt",
+      "folder": "mini",
+      "size": 4387
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/mark.svg",
+      "folder": "mini",
+      "size": 15864
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/pastel.webp",
+      "folder": "mini",
+      "size": 305570
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/poppy.webp",
+      "folder": "mini",
+      "size": 192204
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/stroke.svg",
+      "folder": "mini",
+      "size": 15491
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/studio.webp",
+      "folder": "mini",
+      "size": 239288
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/tangle.svg",
+      "folder": "mini",
+      "size": 87413
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/thaw.svg",
+      "folder": "mini",
+      "size": 80027
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/tide.svg",
+      "folder": "mini",
+      "size": 47049
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/vera.webp",
+      "folder": "mini",
+      "size": 227642
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/voice.svg",
+      "folder": "mini",
+      "size": 51804
+    },
+    {
+      "path": "mini/drafts/art-terapiya/index.html",
+      "folder": "mini",
+      "size": 32502
+    },
+    {
+      "path": "mini/drafts/kpt-arhitektura/assets/Caveat-Regular.woff",
+      "folder": "mini",
+      "size": 134460
+    },
+    {
+      "path": "mini/drafts/kpt-arhitektura/assets/Manrope-Bold.woff",
+      "folder": "mini",
+      "size": 42516
+    },
+    {
+      "path": "mini/drafts/kpt-arhitektura/assets/Manrope-Regular.woff",
+      "folder": "mini",
+      "size": 42476
+    },
+    {
+      "path": "mini/drafts/kpt-arhitektura/assets/OFL.txt",
+      "folder": "mini",
+      "size": 4557
+    },
+    {
+      "path": "mini/drafts/kpt-arhitektura/assets/Oswald-Regular.woff",
+      "folder": "mini",
+      "size": 43888
+    },
+    {
+      "path": "mini/drafts/kpt-arhitektura/assets/anna.jpg",
+      "folder": "mini",
+      "size": 317708
+    },
+    {
+      "path": "mini/drafts/kpt-arhitektura/assets/initials.svg",
+      "folder": "mini",
+      "size": 359
+    },
+    {
+      "path": "mini/drafts/kpt-arhitektura/assets/return.svg",
+      "folder": "mini",
+      "size": 237
+    },
+    {
+      "path": "mini/drafts/kpt-arhitektura/assets/studio.webp",
+      "folder": "mini",
+      "size": 117148
+    },
+    {
+      "path": "mini/drafts/kpt-arhitektura/index.html",
+      "folder": "mini",
+      "size": 35447
+    },
+    {
+      "path": "mini/drafts/krasnaya-nit/index.html",
+      "folder": "mini",
+      "size": 1104659
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/OFL.txt",
+      "folder": "mini",
+      "size": 4459
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/arrow.svg",
+      "folder": "mini",
+      "size": 255
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/battery.svg",
+      "folder": "mini",
+      "size": 341
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/caveat.woff",
+      "folder": "mini",
+      "size": 97848
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/chat.svg",
+      "folder": "mini",
+      "size": 358
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/check.svg",
+      "folder": "mini",
+      "size": 281
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/clock.svg",
+      "folder": "mini",
+      "size": 343
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/folders.svg",
+      "folder": "mini",
+      "size": 347
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/hello.svg",
+      "folder": "mini",
+      "size": 237
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/inter.woff2",
+      "folder": "mini",
+      "size": 344964
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/klubok.webp",
+      "folder": "mini",
+      "size": 265492
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/knot.svg",
+      "folder": "mini",
+      "size": 350
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/list.svg",
+      "folder": "mini",
+      "size": 339
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/liza.webp",
+      "folder": "mini",
+      "size": 227224
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/mail.svg",
+      "folder": "mini",
+      "size": 452
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/moon.svg",
+      "folder": "mini",
+      "size": 312
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/next.svg",
+      "folder": "mini",
+      "size": 207
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/noise.svg",
+      "folder": "mini",
+      "size": 333
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/phone.svg",
+      "folder": "mini",
+      "size": 399
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/rays.svg",
+      "folder": "mini",
+      "size": 253
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/spark.svg",
+      "folder": "mini",
+      "size": 271
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/sun.svg",
+      "folder": "mini",
+      "size": 336
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/tape.svg",
+      "folder": "mini",
+      "size": 433
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/target.svg",
+      "folder": "mini",
+      "size": 365
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/thread.svg",
+      "folder": "mini",
+      "size": 315
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/trail.svg",
+      "folder": "mini",
+      "size": 306
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/assets/underline.svg",
+      "folder": "mini",
+      "size": 250
+    },
+    {
+      "path": "mini/drafts/sdvg-liza/index.html",
+      "folder": "mini",
+      "size": 32304
+    },
+    {
+      "path": "mini/drafts/vybrat-sebya/index.html",
+      "folder": "mini",
+      "size": 792091
+    },
+    {
+      "path": "mini/experiments/1/1.1/assets/Caveat-Regular.woff",
+      "folder": "mini",
+      "size": 134460
+    },
+    {
+      "path": "mini/experiments/1/1.1/assets/Manrope-Bold.woff",
+      "folder": "mini",
+      "size": 42516
+    },
+    {
+      "path": "mini/experiments/1/1.1/assets/Manrope-Regular.woff",
+      "folder": "mini",
+      "size": 42476
+    },
+    {
+      "path": "mini/experiments/1/1.1/assets/OFL.txt",
+      "folder": "mini",
+      "size": 4557
+    },
+    {
+      "path": "mini/experiments/1/1.1/assets/Oswald-Regular.woff",
+      "folder": "mini",
+      "size": 43888
+    },
+    {
+      "path": "mini/experiments/1/1.1/assets/anna.jpg",
+      "folder": "mini",
+      "size": 317708
+    },
+    {
+      "path": "mini/experiments/1/1.1/assets/initials.svg",
+      "folder": "mini",
+      "size": 359
+    },
+    {
+      "path": "mini/experiments/1/1.1/assets/return.svg",
+      "folder": "mini",
+      "size": 237
+    },
+    {
+      "path": "mini/experiments/1/1.1/assets/studio.webp",
+      "folder": "mini",
+      "size": 117148
+    },
+    {
+      "path": "mini/experiments/1/1.1/index.html",
+      "folder": "mini",
+      "size": 35447
+    },
+    {
+      "path": "mini/experiments/1/1.2/assets/cormorant-italic.woff2",
+      "folder": "mini",
+      "size": 34516
+    },
+    {
+      "path": "mini/experiments/1/1.2/assets/cormorant.woff2",
+      "folder": "mini",
+      "size": 33632
+    },
+    {
+      "path": "mini/experiments/1/1.2/assets/cycle.svg",
+      "folder": "mini",
+      "size": 296
+    },
+    {
+      "path": "mini/experiments/1/1.2/assets/dialog.webp",
+      "folder": "mini",
+      "size": 355578
+    },
+    {
+      "path": "mini/experiments/1/1.2/assets/fonts-license.txt",
+      "folder": "mini",
+      "size": 8774
+    },
+    {
+      "path": "mini/experiments/1/1.2/assets/irina.webp",
+      "folder": "mini",
+      "size": 147984
+    },
+    {
+      "path": "mini/experiments/1/1.2/assets/kabinet.webp",
+      "folder": "mini",
+      "size": 326912
+    },
+    {
+      "path": "mini/experiments/1/1.2/assets/manrope-semibold.woff2",
+      "folder": "mini",
+      "size": 18044
+    },
+    {
+      "path": "mini/experiments/1/1.2/assets/manrope.woff2",
+      "folder": "mini",
+      "size": 17916
+    },
+    {
+      "path": "mini/experiments/1/1.2/assets/mark.svg",
+      "folder": "mini",
+      "size": 377
+    },
+    {
+      "path": "mini/experiments/1/1.2/assets/stroke.svg",
+      "folder": "mini",
+      "size": 195
+    },
+    {
+      "path": "mini/experiments/1/1.2/assets/thread.svg",
+      "folder": "mini",
+      "size": 289
+    },
+    {
+      "path": "mini/experiments/1/1.2/index.html",
+      "folder": "mini",
+      "size": 38343
+    },
+    {
+      "path": "mini/experiments/10/10.1/10. выбрать себя КПТ-психолог-блогер.html",
+      "folder": "mini",
+      "size": 792091
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/Caveat_400Regular.woff",
+      "folder": "mini",
+      "size": 114780
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/CormorantGaramond_400Regular.woff",
+      "folder": "mini",
+      "size": 85332
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/CormorantGaramond_400Regular_Italic.woff",
+      "folder": "mini",
+      "size": 61416
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/Manrope_400Regular.woff",
+      "folder": "mini",
+      "size": 24132
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/Manrope_700Bold.woff",
+      "folder": "mini",
+      "size": 24104
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/arrow.svg",
+      "folder": "mini",
+      "size": 255
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/burnout.svg",
+      "folder": "mini",
+      "size": 371
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/font-licenses.txt",
+      "folder": "mini",
+      "size": 13159
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/heart.svg",
+      "folder": "mini",
+      "size": 468
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/monogram.svg",
+      "folder": "mini",
+      "size": 521
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/near.svg",
+      "folder": "mini",
+      "size": 520
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/podcast.webp",
+      "folder": "mini",
+      "size": 193698
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/self.svg",
+      "folder": "mini",
+      "size": 341
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/sun.svg",
+      "folder": "mini",
+      "size": 502
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/vera.webp",
+      "folder": "mini",
+      "size": 358804
+    },
+    {
+      "path": "mini/experiments/11/11.1/index.html",
+      "folder": "mini",
+      "size": 30963
+    },
+    {
+      "path": "mini/experiments/12/12.1/assets/anna.webp",
+      "folder": "mini",
+      "size": 163180
+    },
+    {
+      "path": "mini/experiments/12/12.1/assets/bold.woff",
+      "folder": "mini",
+      "size": 23804
+    },
+    {
+      "path": "mini/experiments/12/12.1/assets/cormorant-garamond-OFL.txt",
+      "folder": "mini",
+      "size": 4387
+    },
+    {
+      "path": "mini/experiments/12/12.1/assets/hills.webp",
+      "folder": "mini",
+      "size": 157180
+    },
+    {
+      "path": "mini/experiments/12/12.1/assets/manrope-OFL.txt",
+      "folder": "mini",
+      "size": 4387
+    },
+    {
+      "path": "mini/experiments/12/12.1/assets/mark.svg",
+      "folder": "mini",
+      "size": 379
+    },
+    {
+      "path": "mini/experiments/12/12.1/assets/office.webp",
+      "folder": "mini",
+      "size": 223774
+    },
+    {
+      "path": "mini/experiments/12/12.1/assets/pine.webp",
+      "folder": "mini",
+      "size": 97904
+    },
+    {
+      "path": "mini/experiments/12/12.1/assets/sans.woff",
+      "folder": "mini",
+      "size": 23840
+    },
+    {
+      "path": "mini/experiments/12/12.1/assets/serif.woff",
+      "folder": "mini",
+      "size": 70028
+    },
+    {
+      "path": "mini/experiments/12/12.1/index.html",
+      "folder": "mini",
+      "size": 33470
+    },
+    {
+      "path": "mini/experiments/14/14.1/assets/anna.webp",
+      "folder": "mini",
+      "size": 119034
+    },
+    {
+      "path": "mini/experiments/14/14.1/assets/fonts/CormorantGaramond_400Italic.woff",
+      "folder": "mini",
+      "size": 34264
+    },
+    {
+      "path": "mini/experiments/14/14.1/assets/fonts/CormorantGaramond_400Regular.woff",
+      "folder": "mini",
+      "size": 33216
+    },
+    {
+      "path": "mini/experiments/14/14.1/assets/fonts/Manrope_400Regular.woff",
+      "folder": "mini",
+      "size": 23272
+    },
+    {
+      "path": "mini/experiments/14/14.1/assets/fonts/Manrope_700Bold.woff",
+      "folder": "mini",
+      "size": 23252
+    },
+    {
+      "path": "mini/experiments/14/14.1/assets/fonts/cormorant-garamond.txt",
+      "folder": "mini",
+      "size": 4387
+    },
+    {
+      "path": "mini/experiments/14/14.1/assets/fonts/manrope.txt",
+      "folder": "mini",
+      "size": 4387
+    },
+    {
+      "path": "mini/experiments/14/14.1/assets/mark.svg",
+      "folder": "mini",
+      "size": 382
+    },
+    {
+      "path": "mini/experiments/14/14.1/assets/practice.webp",
+      "folder": "mini",
+      "size": 95410
+    },
+    {
+      "path": "mini/experiments/14/14.1/assets/signs.webp",
+      "folder": "mini",
+      "size": 43886
+    },
+    {
+      "path": "mini/experiments/14/14.1/assets/steps.svg",
+      "folder": "mini",
+      "size": 296
+    },
+    {
+      "path": "mini/experiments/14/14.1/assets/thread.svg",
+      "folder": "mini",
+      "size": 591
+    },
+    {
+      "path": "mini/experiments/14/14.1/assets/turn.svg",
+      "folder": "mini",
+      "size": 227
+    },
+    {
+      "path": "mini/experiments/14/14.1/index.html",
+      "folder": "mini",
+      "size": 42382
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/Caveat_400Regular.woff",
+      "folder": "mini",
+      "size": 98188
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/Lora_400Regular.woff",
+      "folder": "mini",
+      "size": 34800
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/Manrope_400Regular.woff",
+      "folder": "mini",
+      "size": 23840
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/Manrope_700Bold.woff",
+      "folder": "mini",
+      "size": 23804
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/OFL.txt",
+      "folder": "mini",
+      "size": 13195
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/anna.webp",
+      "folder": "mini",
+      "size": 224864
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/cabinet.webp",
+      "folder": "mini",
+      "size": 263458
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/flight.svg",
+      "folder": "mini",
+      "size": 428
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/meadow.webp",
+      "folder": "mini",
+      "size": 168492
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/sign.svg",
+      "folder": "mini",
+      "size": 393
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/stories.webp",
+      "folder": "mini",
+      "size": 214212
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/sun.svg",
+      "folder": "mini",
+      "size": 990
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/swoop.svg",
+      "folder": "mini",
+      "size": 464
+    },
+    {
+      "path": "mini/experiments/21/21.1/index.html",
+      "folder": "mini",
+      "size": 32634
+    },
+    {
+      "path": "mini/experiments/22/22.1/assets/OFL.txt",
+      "folder": "mini",
+      "size": 4387
+    },
+    {
+      "path": "mini/experiments/22/22.1/assets/cabinet.webp",
+      "folder": "mini",
+      "size": 154776
+    },
+    {
+      "path": "mini/experiments/22/22.1/assets/crayons.webp",
+      "folder": "mini",
+      "size": 239822
+    },
+    {
+      "path": "mini/experiments/22/22.1/assets/flower.svg",
+      "folder": "mini",
+      "size": 470
+    },
+    {
+      "path": "mini/experiments/22/22.1/assets/loop.svg",
+      "folder": "mini",
+      "size": 500
+    },
+    {
+      "path": "mini/experiments/22/22.1/assets/manrope-400.woff",
+      "folder": "mini",
+      "size": 23568
+    },
+    {
+      "path": "mini/experiments/22/22.1/assets/manrope-700.woff",
+      "folder": "mini",
+      "size": 23548
+    },
+    {
+      "path": "mini/experiments/22/22.1/assets/portrait.webp",
+      "folder": "mini",
+      "size": 249636
+    },
+    {
+      "path": "mini/experiments/22/22.1/assets/rays.svg",
+      "folder": "mini",
+      "size": 440
+    },
+    {
+      "path": "mini/experiments/22/22.1/assets/stroke.svg",
+      "folder": "mini",
+      "size": 464
+    },
+    {
+      "path": "mini/experiments/22/22.1/assets/sunshine.svg",
+      "folder": "mini",
+      "size": 859
+    },
+    {
+      "path": "mini/experiments/22/22.1/index.html",
+      "folder": "mini",
+      "size": 32565
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/CormorantGaramond_400Regular.woff",
+      "folder": "mini",
+      "size": 106144
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/CormorantGaramond_400Regular_Italic.woff",
+      "folder": "mini",
+      "size": 74188
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/Manrope_400Regular.woff",
+      "folder": "mini",
+      "size": 23976
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/cormorant-garamond-OFL.txt",
+      "folder": "mini",
+      "size": 4387
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/deckle.svg",
+      "folder": "mini",
+      "size": 10220
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/edge.svg",
+      "folder": "mini",
+      "size": 10220
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/grain.svg",
+      "folder": "mini",
+      "size": 304
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/manrope-OFL.txt",
+      "folder": "mini",
+      "size": 4387
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/mark.svg",
+      "folder": "mini",
+      "size": 15864
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/pastel.webp",
+      "folder": "mini",
+      "size": 305570
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/poppy.webp",
+      "folder": "mini",
+      "size": 192204
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/stroke.svg",
+      "folder": "mini",
+      "size": 15491
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/studio.webp",
+      "folder": "mini",
+      "size": 239288
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/tangle.svg",
+      "folder": "mini",
+      "size": 87413
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/thaw.svg",
+      "folder": "mini",
+      "size": 80027
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/tide.svg",
+      "folder": "mini",
+      "size": 47049
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/vera.webp",
+      "folder": "mini",
+      "size": 227642
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/voice.svg",
+      "folder": "mini",
+      "size": 51804
+    },
+    {
+      "path": "mini/experiments/23/23.1/index.html",
+      "folder": "mini",
+      "size": 32502
+    },
+    {
+      "path": "mini/experiments/26/assets/OFL.txt",
+      "folder": "mini",
+      "size": 4459
+    },
+    {
+      "path": "mini/experiments/26/assets/arrow.svg",
+      "folder": "mini",
+      "size": 255
+    },
+    {
+      "path": "mini/experiments/26/assets/battery.svg",
+      "folder": "mini",
+      "size": 341
+    },
+    {
+      "path": "mini/experiments/26/assets/caveat.woff",
+      "folder": "mini",
+      "size": 97848
+    },
+    {
+      "path": "mini/experiments/26/assets/chat.svg",
+      "folder": "mini",
+      "size": 358
+    },
+    {
+      "path": "mini/experiments/26/assets/check.svg",
+      "folder": "mini",
+      "size": 281
+    },
+    {
+      "path": "mini/experiments/26/assets/clock.svg",
+      "folder": "mini",
+      "size": 343
+    },
+    {
+      "path": "mini/experiments/26/assets/folders.svg",
+      "folder": "mini",
+      "size": 347
+    },
+    {
+      "path": "mini/experiments/26/assets/hello.svg",
+      "folder": "mini",
+      "size": 237
+    },
+    {
+      "path": "mini/experiments/26/assets/inter.woff2",
+      "folder": "mini",
+      "size": 344964
+    },
+    {
+      "path": "mini/experiments/26/assets/klubok.webp",
+      "folder": "mini",
+      "size": 265492
+    },
+    {
+      "path": "mini/experiments/26/assets/knot.svg",
+      "folder": "mini",
+      "size": 350
+    },
+    {
+      "path": "mini/experiments/26/assets/list.svg",
+      "folder": "mini",
+      "size": 339
+    },
+    {
+      "path": "mini/experiments/26/assets/liza.webp",
+      "folder": "mini",
+      "size": 227224
+    },
+    {
+      "path": "mini/experiments/26/assets/mail.svg",
+      "folder": "mini",
+      "size": 452
+    },
+    {
+      "path": "mini/experiments/26/assets/moon.svg",
+      "folder": "mini",
+      "size": 312
+    },
+    {
+      "path": "mini/experiments/26/assets/next.svg",
+      "folder": "mini",
+      "size": 207
+    },
+    {
+      "path": "mini/experiments/26/assets/noise.svg",
+      "folder": "mini",
+      "size": 333
+    },
+    {
+      "path": "mini/experiments/26/assets/phone.svg",
+      "folder": "mini",
+      "size": 399
+    },
+    {
+      "path": "mini/experiments/26/assets/rays.svg",
+      "folder": "mini",
+      "size": 253
+    },
+    {
+      "path": "mini/experiments/26/assets/spark.svg",
+      "folder": "mini",
+      "size": 271
+    },
+    {
+      "path": "mini/experiments/26/assets/sun.svg",
+      "folder": "mini",
+      "size": 336
+    },
+    {
+      "path": "mini/experiments/26/assets/tape.svg",
+      "folder": "mini",
+      "size": 433
+    },
+    {
+      "path": "mini/experiments/26/assets/target.svg",
+      "folder": "mini",
+      "size": 365
+    },
+    {
+      "path": "mini/experiments/26/assets/thread.svg",
+      "folder": "mini",
+      "size": 315
+    },
+    {
+      "path": "mini/experiments/26/assets/trail.svg",
+      "folder": "mini",
+      "size": 306
+    },
+    {
+      "path": "mini/experiments/26/assets/underline.svg",
+      "folder": "mini",
+      "size": 250
+    },
+    {
+      "path": "mini/experiments/26/index.html",
+      "folder": "mini",
+      "size": 32304
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/caveat-license.txt",
+      "folder": "mini",
+      "size": 4385
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/caveat.woff",
+      "folder": "mini",
+      "size": 114760
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/chair.webp",
+      "folder": "mini",
+      "size": 27132
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/circle.svg",
+      "folder": "mini",
+      "size": 222
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/cormorant-garamond-license.txt",
+      "folder": "mini",
+      "size": 4387
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/cormorant-garamond.woff",
+      "folder": "mini",
+      "size": 83932
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/cosmos.webp",
+      "folder": "mini",
+      "size": 41756
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/flower.svg",
+      "folder": "mini",
+      "size": 370
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/hand.webp",
+      "folder": "mini",
+      "size": 10396
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/heart.svg",
+      "folder": "mini",
+      "size": 251
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/loop.svg",
+      "folder": "mini",
+      "size": 249
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/manrope-bold.woff",
+      "folder": "mini",
+      "size": 23936
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/manrope-license.txt",
+      "folder": "mini",
+      "size": 4387
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/manrope.woff",
+      "folder": "mini",
+      "size": 23968
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/maria.webp",
+      "folder": "mini",
+      "size": 242756
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/office.webp",
+      "folder": "mini",
+      "size": 153270
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/rays.svg",
+      "folder": "mini",
+      "size": 201
+    },
+    {
+      "path": "mini/experiments/3/3.1/assets/wave.svg",
+      "folder": "mini",
+      "size": 174
+    },
+    {
+      "path": "mini/experiments/3/3.1/index.html",
+      "folder": "mini",
+      "size": 33243
+    },
+    {
+      "path": "mini/experiments/5/5.1/Красная нить — психолог для пар в кризисе отношений.html",
+      "folder": "mini",
+      "size": 1104659
+    },
+    {
+      "path": "mini/experiments/8/8.1/assets/OFL.txt",
+      "folder": "mini",
+      "size": 8770
+    },
+    {
+      "path": "mini/experiments/8/8.1/assets/anna.webp",
+      "folder": "mini",
+      "size": 98944
+    },
+    {
+      "path": "mini/experiments/8/8.1/assets/drawings.webp",
+      "folder": "mini",
+      "size": 159904
+    },
+    {
+      "path": "mini/experiments/8/8.1/assets/manrope.woff2",
+      "folder": "mini",
+      "size": 53892
+    },
+    {
+      "path": "mini/experiments/8/8.1/assets/monogram.svg",
+      "folder": "mini",
+      "size": 482
+    },
+    {
+      "path": "mini/experiments/8/8.1/assets/plane.svg",
+      "folder": "mini",
+      "size": 663
+    },
+    {
+      "path": "mini/experiments/8/8.1/assets/prata.woff2",
+      "folder": "mini",
+      "size": 36544
+    },
+    {
+      "path": "mini/experiments/8/8.1/assets/session.webp",
+      "folder": "mini",
+      "size": 146220
+    },
+    {
+      "path": "mini/experiments/8/8.1/index.html",
+      "folder": "mini",
+      "size": 30112
     },
     {
       "path": "mini/experiments/README.md",
@@ -1024,9 +2209,19 @@
       "size": 206661
     },
     {
+      "path": "archive/early-drafts/index(1).html",
+      "folder": "archive",
+      "size": 1517049
+    },
+    {
       "path": "archive/early-drafts/landing-v2.html",
       "folder": "archive",
       "size": 63062
+    },
+    {
+      "path": "archive/early-drafts/olga-danilova.html",
+      "folder": "archive",
+      "size": 1255304
     },
     {
       "path": "archive/early-drafts/ponyatny-put.html",
@@ -1042,6 +2237,11 @@
       "path": "archive/early-drafts/psychologist-landing (2).html",
       "folder": "archive",
       "size": 78706
+    },
+    {
+      "path": "archive/early-drafts/psychologist-landing (3).html",
+      "folder": "archive",
+      "size": 82870
     },
     {
       "path": "archive/early-drafts/psychologist-landing (5).html",
@@ -1064,6 +2264,11 @@
       "size": 117410
     },
     {
+      "path": "archive/early-drafts/psychologist-landing-claude-2.html",
+      "folder": "archive",
+      "size": 203004
+    },
+    {
       "path": "archive/early-drafts/psychologist-landing-claude.html",
       "folder": "archive",
       "size": 281008
@@ -1072,6 +2277,11 @@
       "path": "archive/early-drafts/psychologist-landing.html",
       "folder": "archive",
       "size": 59309
+    },
+    {
+      "path": "archive/early-drafts/scrapbooking.html",
+      "folder": "archive",
+      "size": 561604
     },
     {
       "path": "archive/early-drafts/site/css/main.css",
@@ -1114,6 +2324,11 @@
       "size": 36153
     },
     {
+      "path": "archive/early-drafts/vera-lanina-landing.html",
+      "folder": "archive",
+      "size": 81552
+    },
+    {
       "path": "archive/early-drafts/vera-lanskaya.html",
       "folder": "archive",
       "size": 79796
@@ -1127,6 +2342,11 @@
       "path": "archive/early-drafts/veresova-landing.html",
       "folder": "archive",
       "size": 211548
+    },
+    {
+      "path": "archive/early-drafts/понятный-путь-к-результату-клод2.html",
+      "folder": "archive",
+      "size": 208110
     },
     {
       "path": "archive/legacy-catalog/matrix-october.md",
@@ -2053,10 +3273,10 @@
       "id": "per-f01",
       "name": "Марина Савина",
       "gender": "f",
-      "status": "free",
-      "concept": "",
+      "status": "reserved",
+      "concept": "kpt-arhitektura",
       "photo": "shared/photos/per-f01/",
-      "note": "Свободно · подходит под КПТ / доказательный (33–38)"
+      "note": "Закреплена за mini/drafts/kpt-arhitektura/ (замена повторяющейся «Анны Левиной»)"
     },
     {
       "id": "per-f02",
@@ -2161,10 +3381,10 @@
       "id": "per-f13",
       "name": "Валерия Костина",
       "gender": "f",
-      "status": "free",
-      "concept": "",
+      "status": "reserved",
+      "concept": "art-terapiya",
       "photo": "shared/photos/per-f13/",
-      "note": "Свободно · подходит под перинатального / РПП (29–40)"
+      "note": "Закреплена за mini/drafts/art-terapiya/ (замена имени «Вера Ланская»)"
     },
     {
       "id": "per-f14",
@@ -2179,10 +3399,10 @@
       "id": "per-m01",
       "name": "Дмитрий Карпов",
       "gender": "m",
-      "status": "free",
-      "concept": "",
+      "status": "reserved",
+      "concept": "mini-kpt02",
       "photo": "shared/photos/per-m01/",
-      "note": "Свободно · подходит под КПТ / ACT (32–39)"
+      "note": "Пробный прогон Mini в GPT Astra 6.3 (2. КПТ и ACT, стресс М, пока без фото)"
     },
     {
       "id": "per-m02",
@@ -2246,6 +3466,33 @@
       "concept": "",
       "photo": "shared/photos/per-m08/",
       "note": "Свободно · подходит под семейного / клинического (38–50)"
+    },
+    {
+      "id": "used-draft-09",
+      "name": "Лиза Морозова",
+      "gender": "f",
+      "status": "used_draft",
+      "concept": "sdvg-liza",
+      "photo": "mini/drafts/sdvg-liza/assets/liza.webp",
+      "note": "Топ-5 Mini: СДВГ у взрослых (из mini/experiments/26/)"
+    },
+    {
+      "id": "used-draft-10",
+      "name": "Ася Вельская",
+      "gender": "f",
+      "status": "used_draft",
+      "concept": "krasnaya-nit",
+      "photo": "mini/drafts/krasnaya-nit/ (вынести из base64 на этапе 7)",
+      "note": "Топ-5 Mini: Красная нить — пары в кризисе (из mini/experiments/5/5.1/)"
+    },
+    {
+      "id": "used-draft-11",
+      "name": "Лера Воронцова",
+      "gender": "f",
+      "status": "used_draft",
+      "concept": "vybrat-sebya",
+      "photo": "mini/drafts/vybrat-sebya/ (вынести из base64 на этапе 7)",
+      "note": "Топ-5 Mini: Выбрать себя — люкс/блогер (из mini/experiments/10/10.1/)"
     }
   ],
   "workflowStages": [
@@ -2358,52 +3605,100 @@
       "notes": "На сайте psy.greendiz.ru. Компас самоопределения."
     },
     {
-      "id": "c-mini-exp-01",
-      "slug": "vybrat-sebya",
-      "title": "Выбрать себя — КПТ-психолог-блогер",
+      "id": "c-mini-run-01",
+      "slug": "mini-kpt02",
+      "title": "КПТ и ACT, стресс (М) — пробный прогон",
       "tier": "mini",
       "status": "draft",
-      "archetypeId": "alux01",
-      "personaId": "",
-      "personaName": "Уточнить после переноса файла",
-      "mood": "Глянцевое",
-      "specialty": "Самооценка и самопознание",
-      "stage": "03 · Улучшение дизайна",
-      "updatedAt": "2026-12-12",
-      "location": "Локально → mini/drafts/vybrat-sebya/",
-      "notes": "Эксперимент из онлайн-офиса (12 дек). Перенести HTML в mini/drafts/."
+      "archetypeId": "akpt02",
+      "personaId": "per-m01",
+      "personaName": "Дмитрий Карпов",
+      "mood": "Строгое · Спокойное",
+      "specialty": "Тревога и страхи · Стресс и жизненные трудности",
+      "stage": "02 · Пробный прогон (GPT Astra 6.3, без фото)",
+      "updatedAt": "2026-12-29",
+      "location": "mini/drafts/mini-kpt02/",
+      "notes": "Пробный запуск в GPT Astra 6.3 без фото (нейтральный слот под портрет) для оценки качества генератора промптов."
     },
     {
-      "id": "c-mini-exp-02",
-      "slug": "kpt-psiholog",
-      "title": "КПТ-психолог (рабочий черновик)",
+      "id": "c-mini-top-01",
+      "slug": "sdvg-liza",
+      "title": "Психолог для взрослых с СДВГ (Топ-5 Mini)",
       "tier": "mini",
       "status": "draft",
-      "archetypeId": "akpt01",
-      "personaId": "",
-      "personaName": "Уточнить после переноса файла",
-      "mood": "Строгое",
-      "specialty": "Тревога и страхи",
-      "stage": "03 · Улучшение дизайна",
-      "updatedAt": "2026-12-12",
-      "location": "Локально → mini/drafts/kpt-psiholog/",
-      "notes": "Эксперимент из онлайн-офиса (12 дек). Нужен нейминг и полировка."
+      "archetypeId": "asdvg01",
+      "personaId": "used-draft-09",
+      "personaName": "Лиза Морозова",
+      "mood": "Игривое · Динамичное",
+      "specialty": "Эмоциональная регуляция и нейроотличия",
+      "stage": "03 · Улучшение дизайна + нейминг",
+      "updatedAt": "2026-12-29",
+      "location": "mini/drafts/sdvg-liza/",
+      "notes": "Технически чистый (0 флагов), свежий гротеск и иллюстрация. Нужен нейминг, проверка, обложка и публикация."
     },
     {
-      "id": "c-mini-exp-03",
+      "id": "c-mini-top-02",
       "slug": "krasnaya-nit",
-      "title": "Красная нить — психолог для пар в кризисе отношений",
+      "title": "Красная нить — психолог для пар в кризисе (Топ-5 Mini)",
       "tier": "mini",
       "status": "draft",
       "archetypeId": "afam01",
-      "personaId": "",
-      "personaName": "Уточнить после переноса файла",
-      "mood": "Редакционное",
+      "personaId": "used-draft-10",
+      "personaName": "Ася Вельская",
+      "mood": "Редакционное · Художественное",
       "specialty": "Отношения",
-      "stage": "03 · Улучшение дизайна",
-      "updatedAt": "2026-12-12",
-      "location": "Локально → mini/drafts/krasnaya-nit/",
-      "notes": "Эксперимент из онлайн-офиса (12 дек). Перенести в mini/drafts/."
+      "stage": "03 · Улучшение и полировка",
+      "updatedAt": "2026-12-29",
+      "location": "mini/drafts/krasnaya-nit/",
+      "notes": "Сильный журнально-коллажный арт-дирекшн. Добавить ФИС ФРДО и разобрать 1 МБ монолит на Этапе 7."
+    },
+    {
+      "id": "c-mini-top-03",
+      "slug": "vybrat-sebya",
+      "title": "Выбрать себя — психолог для женщин, люкс (Топ-5 Mini)",
+      "tier": "mini",
+      "status": "draft",
+      "archetypeId": "alux01",
+      "personaId": "used-draft-11",
+      "personaName": "Лера Воронцова",
+      "mood": "Глянцевое",
+      "specialty": "Самооценка и самопознание",
+      "stage": "03 · Улучшение и полировка",
+      "updatedAt": "2026-12-29",
+      "location": "mini/drafts/vybrat-sebya/",
+      "notes": "Сильный глянцевый кадр. Убрать <form> и «пакет», добавить ФИС ФРДО, разобрать base64 на Этапе 7."
+    },
+    {
+      "id": "c-mini-top-04",
+      "slug": "art-terapiya",
+      "title": "Арт-терапия и работа с телом (Топ-5 Mini)",
+      "tier": "mini",
+      "status": "draft",
+      "archetypeId": "aart01",
+      "personaId": "per-f13",
+      "personaName": "Валерия Костина (замена «Веры»)",
+      "mood": "Художественное · Тёплое",
+      "specialty": "Здоровье и тело · Стресс",
+      "stage": "03 · Улучшение дизайна + замена ФИО",
+      "updatedAt": "2026-12-29",
+      "location": "mini/drafts/art-terapiya/",
+      "notes": "Красивая акварельная подача. Заменить «Веру Ланскую» на Валерию Костину, сделать нейминг и при желании обновить портрет."
+    },
+    {
+      "id": "c-mini-top-05",
+      "slug": "kpt-arhitektura",
+      "title": "КПТ-психолог онлайн, строгий ритм (Топ-5 Mini)",
+      "tier": "mini",
+      "status": "draft",
+      "archetypeId": "akpt01",
+      "personaId": "per-f01",
+      "personaName": "Марина Савина (замена «Левиной»)",
+      "mood": "Строгое · Минималистичное",
+      "specialty": "Тревога и страхи",
+      "stage": "03 · Улучшение дизайна + замена ФИО",
+      "updatedAt": "2026-12-29",
+      "location": "mini/drafts/kpt-arhitektura/",
+      "notes": "Удачная архитектурная композиция (портрет слева), 0 техфлагов. Заменить «Анну Левину» на Марину Савину и сделать нейминг."
     },
     {
       "id": "c-mini-exp-04",
@@ -2487,6 +3782,24 @@
     }
   ],
   "retrospective": [
+    {
+      "id": "ret-03",
+      "date": "2026-12-29",
+      "stage": "Разбор первичных прогонов (mini/experiments/)",
+      "concept": "13 первичных Mini-экспериментов",
+      "worked": "Даже на первичном промпте 5 концептов (26, 5.1, 10.1, 23.1, 1.1) дали сильный, разный характер — перенесли их в mini/drafts/ на доработку.",
+      "issue": "Без жёсткого контроля ИИ повторяет одну и ту же внешность (шатенка ~36 лет с каре справа в 8 из 13), одни имена (Левина ×6, Ветрова ×2, Вера ×2) и одну схему первого экрана «текст слева — фото справа».",
+      "action": "Зафиксировали правило: шрифты держим в 2–4 проверенных читаемых кириллических парах (без экзотики), а визуальную уникальность делаем через композицию hero, палитру, иллюстрации/графику и разные типажи внешности + реестр ФИО."
+    },
+    {
+      "id": "ret-02",
+      "date": "2026-12-29",
+      "stage": "Этап 2 · Пробный прогон (GPT Astra 6.3)",
+      "concept": "mini-kpt02 — Дмитрий Карпов (без фото)",
+      "worked": "Запущен первый контрольный прогон Mini по типажу akpt02 (2. КПТ и ACT, стресс М) через генератор промптов. Ждём результат и впечатления владелицы.",
+      "issue": "Гипотеза для проверки: текущий промпт Этапа 2 весит ~10 200 знаков и совмещает сборку визитки + нейминг. Проверим, не перегружает ли это GPT Astra 6.3 и как отрабатывает нейтральный слот под фото.",
+      "action": "После разбора результата и скриншотов зафиксируем плюсы/минусы и при необходимости скорректируем генератор промптов и 01-mini-vizitka.md."
+    },
     {
       "id": "ret-01",
       "date": "2026-12-29",

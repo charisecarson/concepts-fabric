@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лиза Морозова — психолог для взрослых с СДВГ | Онлайн</title>
+<meta name="description" content="Психолог Лиза Морозова, Санкт-Петербург. Онлайн-консультации и тренинг навыков в мини-группах для взрослых с СДВГ. 5 500 ₽ за 50 минут.">
+<link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(assets/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Caveat;src:url(assets/caveat.woff) format('woff');font-display:swap}
+:root{--paper:#fcfaf4;--ink:#192c28;--green:#07655a;--hover:#004c43;--soft:#e4f1eb;--line:#c3d2c9;--muted:#48615b;--yellow:#ffda65;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,ol,ul{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.52 Inter,Arial,sans-serif;letter-spacing:-.022em}
+h1,h2,h3,strong,b{font-weight:610}
+h1,h2,h3{text-wrap:balance}
+h1,h2{line-height:1.06;letter-spacing:-.059em}
+h2{font-size:clamp(42px,3.8vw,56px)}
+h3{font-size:24px;letter-spacing:-.038em;line-height:1.25}
+p{text-wrap:pretty;max-width:68ch}
+button,a,summary{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .18s,background-color .18s,border-color .18s,box-shadow .18s}
+a{text-decoration:none}
+button{border:0;background:none;padding:0;text-align:left}
+img,svg{display:block;max-width:100%}
+svg{flex:none}
+:focus-visible{outline:3px solid #ad4c0a;outline-offset:5px}
+[hidden]{display:none!important}
+.wrap{width:min(86%,1200px);margin-inline:auto}
+.icon{width:1.32em;height:1.32em;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.hand{font:400 28px/1 Caveat,cursive;letter-spacing:0}
+.bar,.brand,nav,.pill,.location,.actions,.price,.row,.title,.verify,.bottom{display:flex;align-items:center}
+.bar,.bottom{justify-content:space-between}
+.bar{height:98px;gap:28px;position:relative}
+.brand{gap:10px;font-size:22px;letter-spacing:-.048em;font-weight:670;white-space:nowrap}
+.brand img{width:51px}
+nav{gap:clamp(24px,3.1vw,48px);font-size:16px;font-weight:485}
+nav a,.up{padding:10px 0}
+nav a:hover,.up:hover,.brand:hover,summary:hover{color:var(--green);text-decoration:underline;text-underline-offset:5px}
+.pill{justify-content:center;gap:24px;min-height:62px;background:var(--green);color:white;border-radius:48px;font-size:18px;font-weight:550;padding:14px 28px}
+.pill:hover{background:var(--hover)}
+.pill:active{background:#103a35}
+.outline{min-height:46px;padding:10px 21px;border:1.4px solid var(--green);background:transparent;color:var(--green);font-size:16px;gap:13px}
+.outline:hover{color:white;background:var(--green)}
+.menu{display:none}
+.hero{display:grid;grid-template-columns:54% 43.5%;justify-content:space-between;align-items:center;padding:44px 0 86px}
+.intro{padding-bottom:3px}
+.location{gap:10px;font-size:16px;font-weight:510;color:var(--green);margin-bottom:26px}
+.location i{height:4px;width:4px;background:currentColor;border-radius:50%;margin:0 2px}
+.location .icon{width:21px;height:21px}
+h1{font-size:clamp(53px,5.12vw,73px);font-weight:630;letter-spacing:-.065em;line-height:1.055}
+.mark{position:relative;white-space:nowrap;color:var(--green)}
+.mark:after{content:"";position:absolute;left:-2%;width:107%;height:.275em;bottom:-.12em;background:url(assets/underline.svg) center/100% 100% no-repeat;animation:draw .65s .15s both}
+@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.lead{margin:32px 0 36px;font-size:clamp(19px,1.51vw,22px);line-height:1.48;max-width:24em;letter-spacing:-.028em;color:#354642}
+.actions{gap:27px}
+.actions .pill{min-height:64px;gap:26px}
+.price{gap:7px;white-space:nowrap;font-size:17px;color:var(--muted)}
+.price b{font-size:21px;letter-spacing:-.04em;color:var(--ink)}
+.portrait{isolation:isolate;position:relative}
+.photo{width:100%;height:auto;border-radius:36px}
+.friend{position:absolute;width:31%;bottom:-7%;left:-12.5%;filter:drop-shadow(0 4px 2px #091d1720);transform:rotate(-8deg);animation:hello .55s ease-out both}
+@keyframes hello{from{transform:rotate(-14deg);opacity:.4}}
+.rays{position:absolute;width:16%;top:13%;left:10%;transform:rotate(8deg)}
+.caption{position:absolute;right:8%;bottom:22%;color:white;transform:rotate(-9deg);font-size:clamp(27px,2.4vw,36px);text-shadow:0 1px 3px #153831}
+.caption img{width:2.04em;position:absolute;bottom:100%;right:19%;transform:rotate(8deg)}
+.area{padding:82px 0}
+.topics{background:var(--soft);padding-top:68px}
+.title{gap:37px;margin-bottom:44px}
+.hint{color:var(--green);display:flex;align-items:center;gap:10px;transform:rotate(-4deg);padding-top:4px}
+.hint img{width:86px;margin-top:12px}
+.choices{display:grid;grid-template-columns:42% 52%;justify-content:space-between;grid-template-rows:repeat(5,minmax(72px,auto));gap:8px 0}
+.option{grid-column:1;display:flex;align-items:center;gap:18px;width:100%;border:1px solid #b9d1c6;border-radius:18px;padding:14px 22px;font-size:clamp(18px,1.46vw,21px);line-height:1.3;letter-spacing:-.032em;font-weight:530}
+.option img{width:37px;flex:none}
+.option .icon{margin-left:auto;width:22px}
+.option:hover{background:#f7fbf6;border-color:#639b88}
+.option[aria-expanded=true]{color:white;background:var(--green);border-color:var(--green)}
+.option:active{box-shadow:inset 0 0 0 2px #729e92}
+.note{grid-column:2;grid-row:1/6;position:relative;align-self:stretch;background:#fffdf6;border-radius:22px;box-shadow:0 4px 14px #204a3610;padding:38px 40px 33px;animation:appear .24s ease-out}
+.note:before{content:"";position:absolute;top:-16px;left:calc(50% - 68px);background:url(assets/tape.svg) center/100% 100%;width:136px;height:32px;transform:rotate(-3deg)}
+@keyframes appear{from{opacity:.6;transform:translateY(4px)}}
+.diagram{list-style:none;padding:0 0 24px;margin:21px 0 23px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-bottom:1px dashed #bfcfc4}
+.diagram li{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;font-size:16px;text-align:center;line-height:1.32;font-weight:510;letter-spacing:-.02em}
+.diagram img{width:54px}
+.diagram li+li:before{content:"";position:absolute;top:18px;right:calc(100% - 16px);width:50px;height:17px;background:url(assets/next.svg) center/contain no-repeat}
+.note p{margin-top:10px;color:#334740}
+.note h3:last-of-type{color:var(--green)}
+.limit{display:grid;grid-template-columns:42% 52%;justify-content:space-between;align-items:start;border-top:1px solid var(--line);padding-top:28px;margin-top:40px}
+.limit h3{margin-top:2px}
+.about{display:grid;grid-template-columns:42% 52%;justify-content:space-between}
+.about p{margin-top:22px;max-width:42ch}
+.about h2{margin-bottom:30px}
+summary{display:flex;align-items:center;gap:20px;list-style:none;font-size:23px;font-weight:580;letter-spacing:-.04em;line-height:1.25;padding:22px 0;border-block:1px solid var(--line)}
+summary::-webkit-details-marker{display:none}
+.plus{margin-left:auto;position:relative;width:25px;flex:none;height:25px}
+.plus:before,.plus:after{position:absolute;content:"";left:1px;right:1px;top:11px;height:2px;border-radius:8px;background:var(--green);transition:transform .2s}
+.plus:after{transform:rotate(90deg)}
+details[open] .plus:after{transform:none}
+details[open] .education{animation:appear .22s ease-out}
+.education{font-size:16px}
+.education strong{display:block;margin-bottom:4px;font-size:18px}
+.verify{gap:18px;padding:22px 24px;margin-top:25px;background:#fff1c3;border-radius:18px;font-size:16px;align-items:flex-start}
+.verify img{width:36px}
+.verify strong{display:block;margin-bottom:4px;font-size:18px}
+.steps{padding-top:74px;border-top:1px solid var(--line)}
+.process{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6%;margin-top:43px}
+.num{display:grid;place-items:center;position:relative;width:54px;height:54px;background:var(--yellow);border-radius:49% 53% 46% 52%;font-size:38px;line-height:1;color:var(--ink);margin-bottom:21px}
+.process li{position:relative}
+.process li:not(:last-child):after{content:"";position:absolute;left:75px;top:6px;width:calc(120% - 95px);height:40px;background:url(assets/trail.svg) center/100% 100% no-repeat}
+.process li:nth-child(2):after{transform:scaleY(-1)}
+.process p{margin-top:12px}
+.rates{background:#f4f0e5}
+.rates h2{margin-bottom:38px}
+.row{gap:24px;justify-content:space-between;padding:26px 0;border-top:1px solid #cccdbf}
+.row p{color:var(--muted);margin-top:6px;font-size:17px}
+.sum{font-size:28px;letter-spacing:-.04em;white-space:nowrap;text-align:right}
+.sum small{font-size:16px;font-weight:440;letter-spacing:-.02em}
+.policy{display:flex;gap:11px;padding-top:22px;font-size:16px;border-top:1px solid #cccdbf;align-items:flex-start}
+.policy p{max-width:72ch}
+.policy svg{color:var(--green);margin-top:1px}
+.contacts{background:#104f47;color:#fffdf6}
+.contactgrid{display:grid;grid-template-columns:49% 42%;justify-content:space-between;align-items:center}
+.contacts h2{display:flex;align-items:center;gap:34px;margin-bottom:18px}
+.contacts h2 img{width:112px}
+.contacts p{font-size:20px;max-width:38ch}
+.contacts .hand{display:block;color:#ffe27b;margin-top:20px;font-size:31px;transform:rotate(-3deg);transform-origin:0 50%}
+.links{display:grid;gap:12px}
+.links a{display:flex;align-items:center;gap:15px;border-radius:17px;border:1px solid #ffffff80;min-height:64px;padding:15px 23px;font-size:19px;font-weight:510}
+.links a .icon:last-child{margin-left:auto}
+.links a:first-child{color:var(--ink);background:var(--yellow);border-color:var(--yellow)}
+.links a:hover{color:var(--ink);background:var(--paper);border-color:var(--paper)}
+.links a:active{background:var(--soft)}
+.links a:focus-visible{outline-color:#fff}
+.bottom{font-size:15px;color:var(--muted);min-height:90px;gap:16px}
+.up{display:flex;align-items:center;gap:8px;color:var(--green);font-weight:560}
+.up svg{transform:rotate(-90deg)}
+@media(max-width:1150px){
+.wrap{width:90%}
+.hero{padding:34px 0 70px}
+.bar{height:86px;gap:15px}
+nav{gap:22px;font-size:15px}
+.brand{font-size:20px;gap:7px}
+.brand img{width:45px}
+.actions{gap:19px}
+.actions .pill{font-size:17px;gap:18px;padding:12px 22px;min-height:57px}
+.price{font-size:16px}
+.price b{font-size:19px}
+.lead{margin:25px 0 30px}
+.area{padding:62px 0}
+.note{padding:31px 26px}
+.option{padding:12px 16px;gap:13px}
+.choices,.limit,.about{grid-template-columns:43% 53%}
+}
+@media(max-width:980px){
+.menu{display:grid;place-items:center;width:44px;height:44px;margin-right:-7px;border-radius:50%}
+.menu:hover,.menu:active{background:var(--soft)}
+.menu line{transform-origin:center;transition:transform .2s}
+.menu[aria-expanded=true] line:first-child{transform:translateY(4px) rotate(45deg)}
+.menu[aria-expanded=true] line:last-child{transform:translateY(-4px) rotate(-45deg)}
+.outline{margin-left:auto}
+nav{display:none;position:absolute;z-index:3;inset:100% 0 auto;background:var(--paper);padding:10px 24px 18px;box-shadow:0 12px 26px #183b3121;border-radius:0 0 20px 20px}
+nav.visible{display:grid;gap:0;font-size:18px;animation:appear .2s}
+nav a{border-top:1px solid var(--line);padding:14px 0}
+h1{font-size:5.42vw}
+.lead{font-size:18px;margin:20px 0 25px}
+.location{font-size:15px;margin-bottom:18px}
+.actions .pill{gap:12px;padding:10px 17px;font-size:16px;min-height:53px}
+.price{flex-direction:column;align-items:flex-start;gap:0;font-size:14px}
+.price span{display:none}
+.price b{font-size:18px}
+.note{padding:32px 22px}
+.option{font-size:17px;gap:10px;padding:12px}
+.option img{width:32px}
+body{font-size:17px}
+.diagram{gap:7px}
+.diagram li{font-size:15px}
+.diagram img{width:45px}
+.diagram li+li:before{width:30px;right:calc(100% - 12px);top:14px}
+h3,summary{font-size:21px}
+.contacts h2{gap:15px}
+.contacts h2 img{width:80px}
+.links a{padding:12px 18px;font-size:17px}
+.contactgrid{grid-template-columns:48% 47%}
+}
+@media(max-width:760px){
+.wrap{width:min(calc(100% - 40px),540px)}
+.bar{height:73px;gap:10px}
+.brand{font-size:18px;gap:6px}
+.brand img{width:38px}
+.outline{font-size:14px;gap:6px;min-height:38px;padding:8px 13px}
+.hero{grid-template-columns:100%;padding:24px 0 47px}
+.intro{display:contents}
+h1{font-size:clamp(32px,10.35vw,61px);line-height:1.065}
+.location{font-size:14px;margin-bottom:15px;gap:8px}
+.location .icon{width:18px;height:18px}
+.portrait{grid-row:3;margin:27px 0 0}
+.photo{aspect-ratio:1.26;object-fit:cover;object-position:50% 27%;border-radius:24px}
+.friend{width:27%;bottom:-6%;left:-3%}
+.rays{top:10%;left:12%;width:14%}
+.caption{font-size:clamp(23px,6.8vw,32px);bottom:15%}
+.caption img{width:1.75em;right:13%}
+.lead{grid-row:4;font-size:18px;line-height:1.44;margin:30px 0 23px;max-width:100%}
+.actions{grid-row:5;gap:19px}
+.actions .pill{padding:12px 16px;min-height:56px;flex:1;gap:15px}
+.price{min-width:86px}
+.price b{font-size:19px}
+.area{padding:47px 0}
+.title{display:block;margin-bottom:26px}
+h2{font-size:clamp(32px,8.75vw,41px)}
+.hint{font-size:24px;gap:2px;padding:0;transform:rotate(-3deg);margin:9px 0 0 6px}
+.hint img{width:50px;margin:6px 5px 0 0}
+.choices{display:flex;flex-direction:column;gap:9px}
+.option{min-height:64px;border-radius:15px;gap:12px;font-size:17px}
+.option .icon{transform:rotate(90deg);transition:transform .2s}
+.option[aria-expanded=true] .icon{transform:rotate(-90deg)}
+.note{border-radius:16px;margin:10px 0 6px;padding:25px 17px 22px}
+.note:before{width:90px;left:calc(50% - 45px);height:21px;top:-10px}
+.diagram{gap:5px;margin:18px 0;padding-bottom:18px}
+.diagram li{font-size:14px;gap:9px}
+.diagram img{width:40px}
+.diagram li+li:before{width:26px;right:calc(100% - 11px);top:13px}
+.note p,.limit p{font-size:16px}
+.limit,.about,.process,.contactgrid{grid-template-columns:100%}
+.limit{margin-top:28px;padding-top:22px;gap:11px}
+.about h2{margin-bottom:0}
+.about p{margin-top:16px}
+summary{margin-top:23px;padding:18px 0;font-size:19px}
+.verify{padding:17px;gap:10px;margin-top:18px}
+.verify img{width:28px}
+.verify strong{font-size:17px}
+.process{margin-top:30px;gap:27px}
+.process li{padding-left:60px}
+.num{position:absolute;left:0;top:0;width:42px;height:42px;font-size:30px}
+.process li:not(:last-child):after{top:51px;left:20px;width:1px;height:calc(100% - 31px);background:none;border-left:2px dashed #94bfb2}
+.process p{margin-top:7px}
+.rates h2{margin-bottom:26px}
+.row{align-items:flex-start;flex-direction:column;gap:10px;padding:20px 0}
+.row p{font-size:16px}
+.sum{font-size:24px}
+.policy{font-size:15px;gap:9px;padding-top:17px}
+.contactgrid{gap:32px}
+.contacts h2{gap:24px;margin-bottom:11px}
+.contacts h2 img{width:74px}
+.contacts p{font-size:17px}
+.contacts .hand{font-size:26px;margin-top:16px}
+.links{gap:10px}
+.links a{min-height:57px}
+.bottom{font-size:14px;min-height:82px}
+.bottom span{display:block}
+}
+@media(max-width:374px){
+.wrap{width:calc(100% - 32px)}
+.bar{gap:5px}
+.brand{font-size:16px;gap:4px}
+.brand img{width:33px}
+.outline{padding-inline:10px}
+.outline .icon{display:none}
+.actions{gap:11px}
+.actions .pill{padding-inline:11px;gap:7px;font-size:15px}
+.actions .pill .icon{width:17px}
+.price{min-width:75px}
+.option{font-size:16px;gap:8px}
+.note{padding-inline:11px}
+.diagram li{font-size:14px;overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+ <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></symbol>
+ <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4 2"/></symbol>
+</svg>
+<header class="wrap bar">
+ <a class="brand" href="#top"><img src="assets/thread.svg" width="51" alt="">Лиза Морозова</a>
+ <nav id="navigation" aria-label="Основная навигация">
+  <a href="#topics">С чем приходят</a><a href="#about">Обо мне</a><a href="#work">Как работаю</a><a href="#rates">Стоимость</a>
+ </nav>
+ <a class="pill outline" href="#contacts">Написать <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+ <button class="menu" type="button" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><line x1="3" y1="10" x2="25" y2="10"/><line x1="3" y1="18" x2="25" y2="18"/></svg></button>
+</header>
+<main>
+ <section class="hero wrap" aria-labelledby="headline">
+  <div class="intro">
+   <div class="location"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>Онлайн <i></i> Санкт-Петербург</div>
+   <h1 id="headline">Психолог для<br>взрослых с <span class="mark">СДВГ</span></h1>
+   <p class="lead">Помогаю начинать дела, переключаться и отдыхать без чувства вины. Без советов «просто возьми себя в руки».</p>
+   <div class="actions">
+    <a class="pill" href="#contacts">Записаться на встречу <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+    <div class="price"><b>5 500 ₽</b> <span>/</span> 50 минут</div>
+   </div>
+  </div>
+  <figure class="portrait">
+   <img class="photo" src="assets/liza.webp" width="1254" height="1254" fetchpriority="high" alt="Лиза Морозова в тёмно-зелёном свитере улыбается, подперев щёку рукой">
+   <img class="friend" src="assets/klubok.webp" alt="" width="162">
+   <img class="rays" src="assets/rays.svg" alt="">
+   <figcaption class="hand caption"><img src="assets/hello.svg" alt="">это я, Лиза!</figcaption>
+  </figure>
+ </section>
+ <section id="topics" class="area topics" aria-labelledby="topic-title">
+  <div class="wrap">
+   <div class="title"><h2 id="topic-title">С чем приходят</h2><span class="hand hint"><img src="assets/arrow.svg" alt="">Выбери, что знакомо</span></div>
+   <div class="choices">
+    <button class="option" type="button" id="case-0" aria-controls="answer-0" aria-expanded="true"><img src="assets/clock.svg" alt="">Откладываю до последнего<svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+    <article class="note" id="answer-0" aria-labelledby="case-0">
+     <h3>Почему так происходит</h3>
+     <ol class="diagram">
+      <li><img src="assets/folders.svg" alt="">Задача кажется огромной</li>
+      <li><img src="assets/phone.svg" alt="">Отвлекаюсь, на миг легче</li>
+      <li><img src="assets/knot.svg" alt="">Стыдно, начать ещё труднее</li>
+     </ol>
+     <h3>Что попробуем</h3>
+     <p>Возьмём дело, которое давно висит. Для задачи «сделать презентацию» запишем первый шаг — открыть файл и дать ему имя. Проверим прямо на встрече, легче ли так начать.</p>
+    </article>
+    <button class="option" type="button" id="case-1" aria-controls="answer-1" aria-expanded="false"><img src="assets/list.svg" alt="">Теряюсь в задачах<svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+    <article class="note" id="answer-1" aria-labelledby="case-1" hidden>
+     <h3>Почему так происходит</h3>
+     <ol class="diagram">
+      <li><img src="assets/chat.svg" alt="">Планы в пяти разных чатах</li>
+      <li><img src="assets/knot.svg" alt="">Держу всё в голове</li>
+      <li><img src="assets/clock.svg" alt="">Забываю и снова спешу</li>
+     </ol>
+     <h3>Что попробуем</h3>
+     <p>Соберём дела в одно место, куда ты и так заглядываешь. Выберем одно главное дело на сегодня и решим, как к нему вернуться, если что-то отвлечёт.</p>
+    </article>
+    <button class="option" type="button" id="case-2" aria-controls="answer-2" aria-expanded="false"><img src="assets/target.svg" alt="">Залипаю на несколько часов<svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+    <article class="note" id="answer-2" aria-labelledby="case-2" hidden>
+     <h3>Почему так происходит</h3>
+     <ol class="diagram">
+      <li><img src="assets/target.svg" alt="">Увлекаюсь задачей</li>
+      <li><img src="assets/moon.svg" alt="">Пропускаю еду и сон</li>
+      <li><img src="assets/battery.svg" alt="">Нет сил переключиться</li>
+     </ol>
+     <h3>Что попробуем</h3>
+     <p>Подыщем сигнал для паузы и заранее решим, что делать, когда он прозвучит. Например, оставить себе записку, с чего продолжить, и пойти обедать.</p>
+    </article>
+    <button class="option" type="button" id="case-3" aria-controls="answer-3" aria-expanded="false"><img src="assets/noise.svg" alt="">Устаю от шума и света<svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+    <article class="note" id="answer-3" aria-labelledby="case-3" hidden>
+     <h3>Почему так происходит</h3>
+     <ol class="diagram">
+      <li><img src="assets/noise.svg" alt="">Вокруг шумно и ярко</li>
+      <li><img src="assets/spark.svg" alt="">Терплю, чтобы успеть</li>
+      <li><img src="assets/knot.svg" alt="">Сложнее думать, сижу дольше</li>
+     </ol>
+     <h3>Что попробуем</h3>
+     <p>Заметим первые признаки перегрузки. Выберем, что можно поменять в рабочем дне, от места за столом до десяти минут тишины после созвона.</p>
+    </article>
+    <button class="option" type="button" id="case-4" aria-controls="answer-4" aria-expanded="false"><img src="assets/battery.svg" alt="">Выгораю, пытаясь быть как все<svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+    <article class="note" id="answer-4" aria-labelledby="case-4" hidden>
+     <h3>Почему так происходит</h3>
+     <ol class="diagram">
+      <li><img src="assets/list.svg" alt="">Планирую без пауз</li>
+      <li><img src="assets/battery.svg" alt="">Сил на всё не хватает</li>
+      <li><img src="assets/clock.svg" alt="">Ругаю себя и работаю дольше</li>
+     </ol>
+     <h3>Что попробуем</h3>
+     <p>Сравним расписание с тем, на что реально хватает сил. Составим короткую версию плана на трудный день и потренируемся отказываться от лишних задач.</p>
+    </article>
+   </div>
+   <div class="limit">
+    <h3>С чем не работаю</h3>
+    <p>Не консультирую детей и пары. Я психолог, не врач. Не ставлю диагноз СДВГ и не назначаю препараты. Если нужна медицинская помощь, с твоего согласия работаю в связке с психиатром.</p>
+   </div>
+  </div>
+ </section>
+ <section class="area wrap about" id="about" aria-labelledby="bio">
+  <div>
+   <h2 id="bio">Обо мне</h2>
+   <p>Я Лиза Морозова. С 2020 года консультирую взрослых, веду мини-группы по самоорганизации. Работаю онлайн из Петербурга.</p>
+   <p>На встрече можно ходить по комнате, крутить что-нибудь в руках и просить паузу. Если трудно запомнить всё, что мы обсудили, я пришлю короткие заметки.</p>
+  </div>
+  <div>
+   <details>
+    <summary>Образование и опыт <span class="plus" aria-hidden="true"></span></summary>
+    <div class="education">
+     <p><strong>Базовый диплом</strong>Санкт-Петербургский государственный университет, бакалавриат «Психология», 2017 год.</p>
+     <p><strong>Подготовка в КПТ и ACT</strong>Ассоциация когнитивно-поведенческой психотерапии. Базовый курс когнитивно-поведенческой терапии и курс «Терапия принятия и ответственности».</p>
+     <p><strong>СДВГ у взрослых</strong>Повышение квалификации в ИППСИ по программе «Психологическая помощь взрослым с СДВГ».</p>
+     <p><strong>Практика и супервизия</strong>Начинала с индивидуальных консультаций, с 2023 года веду и группы. Дважды в месяц обсуждаю работу на супервизии без личных данных клиентов. Прохожу личную терапию.</p>
+    </div>
+   </details>
+   <aside class="verify">
+    <img src="assets/check.svg" alt="">
+    <div><strong>Как проверить диплом</strong>По запросу пришлю реквизиты диплома. На сайте Рособрнадзора открой поиск по ФИС ФРДО, выбери «Высшее образование», укажи вуз, фамилию и данные документа.</div>
+   </aside>
+  </div>
+ </section>
+ <section class="area wrap steps" id="work" aria-labelledby="steps-title">
+  <h2 id="steps-title">Как мы работаем</h2>
+  <ol class="process">
+   <li><span class="num hand" aria-hidden="true">1</span><h3>Договариваемся</h3><p>На первой встрече обсудим конфиденциальность, график и цель. Например, заканчивать работу до семи хотя бы три дня в неделю.</p></li>
+   <li><span class="num hand" aria-hidden="true">2</span><h3>Пробуем в жизни</h3><p>Разберём, что затягивает рабочий день. На неделю выберем один эксперимент — например, в 18:30 переносить оставшиеся дела на завтра.</p></li>
+   <li><span class="num hand" aria-hidden="true">3</span><h3>Сверяемся с целью</h3><p>Раз в четыре встречи смотрим, сколько вечеров удалось освободить и скольких сил это стоило. Решаем, что оставить, изменить или закончить.</p></li>
+  </ol>
+ </section>
+ <section class="area rates" id="rates" aria-labelledby="rates-title">
+  <div class="wrap">
+   <h2 id="rates-title">Форматы и стоимость</h2>
+   <div class="row">
+    <div><h3>Индивидуальная встреча</h3><p>Онлайн · 50 минут · Обычно раз в неделю</p></div>
+    <b class="sum">5 500 ₽ <small>/ встреча</small></b>
+   </div>
+   <div class="row">
+    <div><h3>Тренинг навыков в мини-группе</h3><p>Онлайн · 6 встреч по 90 минут · До 6 человек</p></div>
+    <b class="sum">12 000 ₽ <small>/ весь курс</small></b>
+   </div>
+   <div class="policy"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><p>Перенести или отменить консультацию можно бесплатно за 24 часа или раньше. При более поздней отмене или переносе встреча оплачивается полностью.</p></div>
+  </div>
+ </section>
+ <section class="area contacts" id="contacts" aria-labelledby="contact-title">
+  <div class="wrap contactgrid">
+   <div>
+    <h2 id="contact-title">Напиши мне <img src="assets/mail.svg" alt=""></h2>
+    <p>Скажи, что тебе интересно — личная встреча или группа. Я отвечу, когда есть места, и мы подберём время.</p>
+    <span class="hand">Можно написать без звонка</span>
+   </div>
+   <div class="links">
+    <a role="link" tabindex="0" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M21.9 3.5c.6.4.5 1.3.3 2.4l-2.8 13.5c-.2 1.4-1.1 1.9-2.3 1.2l-6.2-4.5c-1.1-.7-.9-1.2-.2-1.9l6.9-6.4c.3-.4.1-.7-.4-.4L7.8 13.3c-.8.5-1.4.5-2.5.2l-3.8-1.2c-1.2-.4-1.1-1.2.5-1.9L20 3.5c.9-.3 1.4-.3 1.9 0Z"/></svg>Написать в Telegram <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+    <a role="link" tabindex="0" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>liza@morozova.ru <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+    <a role="link" tabindex="0" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7.4 0 0 1 16 0"/></svg>Профиль на b17.ru <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="wrap bottom"><div>© Лиза Морозова <span>· Самозанятая</span></div><a href="#top" class="up">Наверх <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a></footer>
+<script>
+const options = document.querySelectorAll('.option');
+const narrow = matchMedia('(max-width: 760px)');
+function choose(selected) {
+  for (const option of options) {
+    const open = option === selected;
+    option.setAttribute('aria-expanded', String(open));
+    document.getElementById(option.getAttribute('aria-controls')).hidden = !open;
+  }
+}
+options.forEach(option => option.addEventListener('click', () => {
+  const open = option.getAttribute('aria-expanded') === 'true';
+  if (open && !narrow.matches) return;
+  choose(open ? null : option);
+  if (narrow.matches && !open) {
+    const rect = option.getBoundingClientRect();
+    if (rect.top < 0 || option.nextElementSibling.getBoundingClientRect().bottom > innerHeight)
+      option.scrollIntoView({block:'start',behavior:'smooth'});
+  }
+}));
+narrow.addEventListener('change', () => {
+  if (!narrow.matches && !document.querySelector('.option[aria-expanded="true"]')) choose(options[0]);
+});
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('nav');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('visible',open);
+}
+menu.addEventListener('click', () => {
+  const open = !nav.classList.contains('visible');
+  setMenu(open);
+  if (open) nav.querySelector('a').focus({preventScroll:true});
+});
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('visible')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+document.addEventListener('focusin', event => {
+  if (!nav.contains(event.target) && event.target !== menu) setMenu(false);
+});
+</script>
+</body>
+</html>

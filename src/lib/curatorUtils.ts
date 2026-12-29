@@ -5,6 +5,9 @@ import type {
   RegistryConcept,
 } from '../types/fabric';
 
+export type ReferenceMode = 'none' | 'site' | 'mood';
+export type PhotoMode = 'attach' | 'slot';
+
 export interface GapRecommendation {
   archetype: Archetype;
   suggestedPersona: Persona | null;
@@ -34,6 +37,9 @@ export interface StagePromptInput {
   archetype: Archetype;
   persona: Persona | null;
   prompts: PromptItem[];
+  referenceMode?: ReferenceMode;
+  referenceNote?: string;
+  photoMode?: PhotoMode;
   extraContext?: string;
 }
 
@@ -107,7 +113,7 @@ export function makeRawGitHubUrl(
 ): string {
   const cleanSlug = repoSlug.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, '');
   const cleanPath = filePath.replace(/^\/+/, '');
-  return `https://raw.githubusercontent.com/${cleanSlug || 'reshetovan-sing2/concepts-fabric'}/${branch}/${cleanPath}`;
+  return `https://raw.githubusercontent.com/${cleanSlug || 'charisecarson/concepts-fabric'}/${branch}/${cleanPath}`;
 }
 
 export function suggestSlugFromArchetype(archetype: Archetype): string {
@@ -149,7 +155,6 @@ export function analyzeCatalogGaps(
       .map((c) => c.archetypeId)
   );
 
-  // Count gender balance among published concepts
   const archetypeById = new Map(archetypes.map((a) => [a.id, a]));
   const publishedMaleCount = registry.filter((c) => {
     if (c.status !== 'published') return false;
@@ -224,6 +229,41 @@ export function analyzeCatalogGaps(
   };
 }
 
+function buildReferenceSection(mode: ReferenceMode, note?: string): string[] {
+  const trimmedNote = note?.trim();
+
+  if (mode === 'site') {
+    const lines = [
+      '## Работа с приложенным референсом (скриншот сайта)',
+      '- К сообщению приложен скриншот другого сайта (возможно, из другой ниши). Используй его как **нестрогий визуальный ориентир** по композиции, ритму блоков, соотношению пустоты и контента, типографической иерархии и цветовой логике.',
+      '- **Адаптируй, а не копируй:** переложи этот визуальный язык на формат сайта частного психолога и личность специалиста из брифа. Не переноси чужой брендинг, лишние виджеты, формы обратной связи (для Mini) и случайные антипаттерны.',
+      '- Если референс слишком плотный или «тяжёлый» для визитки психолога — упрости композицию, сохранив характерный приём и пропорции.',
+    ];
+    if (trimmedNote) {
+      lines.push(`- **Фокус на референсе:** ${trimmedNote}`);
+    }
+    return lines;
+  }
+
+  if (mode === 'mood') {
+    const lines = [
+      '## Работа с приложенным референсом (картинка / арт / деталь интерфейса)',
+      '- К сообщению приложена картинка-вдохновение (рисунок, фотография, фактура или отдельная деталь интерфейса). Используй её как **ориентир по настроению, свету, палитре, тактильности и характеру графики**.',
+      '- Переведи художественное ощущение в чистый современный веб-дизайн: подбери созвучную палитру (проверив контраст WCAG AA), ритм типографики и уместные мелкие графические детали/иллюстрации.',
+      '- Не превращай страницу в «открытку» в ущерб читаемости: структура, воздух и быстрый путь к записи остаются на первом месте.',
+    ];
+    if (trimmedNote) {
+      lines.push(`- **Что именно перенести из картинки:** ${trimmedNote}`);
+    }
+    return lines;
+  }
+
+  return [
+    '## Визуальное направление (без приложенного референса)',
+    '- Референсы не приложены — выбери цельный визуальный код самостоятельно по `shared/style-library/` (палитра, шрифтовая пара, пластика, графика), избегая шаблонных ИИ-паттернов.',
+  ];
+}
+
 export function buildStagePromptForGpt(input: StagePromptInput): string {
   const {
     repoSlug,
@@ -234,6 +274,9 @@ export function buildStagePromptForGpt(input: StagePromptInput): string {
     archetype,
     persona,
     prompts,
+    referenceMode = 'none',
+    referenceNote,
+    photoMode = 'attach',
     extraContext,
   } = input;
 
@@ -268,6 +311,11 @@ export function buildStagePromptForGpt(input: StagePromptInput): string {
       ].join('\n')
     : '- **ФИО психолога:** выбрать свободное из `catalog/personas.md` (имя «Вера» запрещено)';
 
+  const photoLine =
+    photoMode === 'slot'
+      ? '- **Фото персонажа:** на этом прогоне фото **не приложено** — сделай аккуратный нейтральный слот под портрет нужных пропорций (без нарисованного человека/силуэта) и в конце ответа дай короткий промпт для генерации портрета под этот макет.'
+      : '- **Фото персонажа:** приложено к сообщению (или подключается по относительному пути из `assets/`).';
+
   const sections: string[] = [
     `# Задача для чата-исполнителя — ${meta.label}`,
     '',
@@ -276,6 +324,7 @@ export function buildStagePromptForGpt(input: StagePromptInput): string {
     `- **Рабочий слаг:** \`${conceptSlug || suggestSlugFromArchetype(archetype)}\``,
     `- **Типаж:** ${archetype.name} (\`${archetype.id}\`, ${archetype.tier}) — ${archetype.subtitle}`,
     personaBlock,
+    photoLine,
     '',
     '## Бриф типажа',
     archetype.brief,
@@ -285,6 +334,8 @@ export function buildStagePromptForGpt(input: StagePromptInput): string {
     sections.push('', '## Особенности для Medium', archetype.medium);
   }
 
+  sections.push('', ...buildReferenceSection(referenceMode, referenceNote));
+
   sections.push(
     '',
     '## Обязательные правила Greendiz Psy (коротко)',
@@ -292,6 +343,7 @@ export function buildStagePromptForGpt(input: StagePromptInput): string {
     '- Без медлицензии запрещены слова «лечу», диагнозы как услуги и гарантии результата.',
     '- Образование слоями + видимая подсказка о проверке диплома в ФИС ФРДО.',
     '- Русская типографика: ёлочки «», длинное тире —, `text-wrap: balance` на заголовках, hover без сдвига и scale.',
+    '- Шрифты и визуальное разнообразие: держись в рамках 2–4 проверенных читаемых кириллических пар (`Prata/Cormorant + Manrope`, `Literata/Spectral + Manrope`, `Inter Tight + IBM Plex Sans`, `Golos Text/Geologica`). Уникальность делай через композицию первого экрана (не штамповать «текст слева — фото справа»), палитру, иллюстрации/мелкую графику и другой типаж внешности/ракурс фото (не генерировать стандартную шатенку ~35 лет с каре на диване).',
     '- Без cookie-плашки, контакты — безопасные заглушки без переходов.',
     '- На этапе публикации раскладывать не единым файлом, а в `publish/<slug>/<slug>.html` + `assets/` + `page-copy.md`.'
   );

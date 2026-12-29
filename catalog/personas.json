@@ -111,10 +111,10 @@
     "id": "per-f01",
     "name": "Марина Савина",
     "gender": "f",
-    "status": "free",
-    "concept": "",
+    "status": "reserved",
+    "concept": "kpt-arhitektura",
     "photo": "shared/photos/per-f01/",
-    "note": "Свободно · подходит под КПТ / доказательный (33–38)"
+    "note": "Закреплена за mini/drafts/kpt-arhitektura/ (замена повторяющейся «Анны Левиной»)"
   },
   {
     "id": "per-f02",
@@ -219,10 +219,10 @@
     "id": "per-f13",
     "name": "Валерия Костина",
     "gender": "f",
-    "status": "free",
-    "concept": "",
+    "status": "reserved",
+    "concept": "art-terapiya",
     "photo": "shared/photos/per-f13/",
-    "note": "Свободно · подходит под перинатального / РПП (29–40)"
+    "note": "Закреплена за mini/drafts/art-terapiya/ (замена имени «Вера Ланская»)"
   },
   {
     "id": "per-f14",
@@ -237,10 +237,10 @@
     "id": "per-m01",
     "name": "Дмитрий Карпов",
     "gender": "m",
-    "status": "free",
-    "concept": "",
+    "status": "reserved",
+    "concept": "mini-kpt02",
     "photo": "shared/photos/per-m01/",
-    "note": "Свободно · подходит под КПТ / ACT (32–39)"
+    "note": "Пробный прогон Mini в GPT Astra 6.3 (2. КПТ и ACT, стресс М, пока без фото)"
   },
   {
     "id": "per-m02",
@@ -304,5 +304,32 @@
     "concept": "",
     "photo": "shared/photos/per-m08/",
     "note": "Свободно · подходит под семейного / клинического (38–50)"
+  },
+  {
+    "id": "used-draft-09",
+    "name": "Лиза Морозова",
+    "gender": "f",
+    "status": "used_draft",
+    "concept": "sdvg-liza",
+    "photo": "mini/drafts/sdvg-liza/assets/liza.webp",
+    "note": "Топ-5 Mini: СДВГ у взрослых (из mini/experiments/26/)"
+  },
+  {
+    "id": "used-draft-10",
+    "name": "Ася Вельская",
+    "gender": "f",
+    "status": "used_draft",
+    "concept": "krasnaya-nit",
+    "photo": "mini/drafts/krasnaya-nit/ (вынести из base64 на этапе 7)",
+    "note": "Топ-5 Mini: Красная нить — пары в кризисе (из mini/experiments/5/5.1/)"
+  },
+  {
+    "id": "used-draft-11",
+    "name": "Лера Воронцова",
+    "gender": "f",
+    "status": "used_draft",
+    "concept": "vybrat-sebya",
+    "photo": "mini/drafts/vybrat-sebya/ (вынести из base64 на этапе 7)",
+    "note": "Топ-5 Mini: Выбрать себя — люкс/блогер (из mini/experiments/10/10.1/)"
   }
 ]

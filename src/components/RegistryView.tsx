@@ -221,29 +221,117 @@ export function RegistryView({
         </div>
       </section>
 
-      {/* Repository Structure Summary */}
-      <section className="space-y-4">
-        <h2 className="text-xl font-semibold text-[#191918]">
-          Структура папок репозитория
-        </h2>
-        <div className="bg-white border border-[#e4e2dc] rounded-xl divide-y divide-[#eeece7]">
-          {folders.map((folder) => (
-            <div
-              key={folder.folder}
-              className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-            >
-              <div className="min-w-0">
-                <div className="font-mono text-sm font-medium text-[#191918]">
-                  {folder.folder === '(корень)' ? '/ (корень)' : `${folder.folder}/`}
-                </div>
-                <p className="text-xs text-[#5e5c56] mt-0.5 leading-relaxed">
-                  {folder.description}
-                </p>
-              </div>
-              <div className="text-xs font-mono text-[#5e5c56] tabular-nums whitespace-nowrap shrink-0">
-                {folder.files} ф. · {formatBytes(folder.bytes)}
-              </div>
+      {/* Visual 4-Zone Repo Map */}
+      <section id="repo-map" className="space-y-5 scroll-mt-20">
+        <div>
+          <h2 className="text-xl font-semibold text-[#191918]">
+            Наглядная карта репозитория (MAP.md)
+          </h2>
+          <p className="text-sm text-[#5e5c56] mt-1">
+            Разложили все папки на 4 понятные зоны — чтобы сразу видеть, где активная работа, а что можно вообще не открывать.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-white border border-[#e4e2dc] rounded-xl p-5 space-y-3">
+            <div className="flex items-baseline justify-between gap-2 border-b border-[#eeece7] pb-2">
+              <h3 className="text-sm font-semibold text-[#254b3b]">
+                1. Рабочая зона (заходишь чаще всего)
+              </h3>
+              <span className="font-mono text-[11px] text-[#5e5c56]">активная работа</span>
             </div>
+            <ul className="space-y-2.5 text-xs text-[#3b3935] leading-relaxed">
+              <li>
+                <span className="font-mono font-medium text-[#191918]">mini/drafts/&lt;slug&gt;/</span> — топ-5 Mini в доработке (sdvg-liza, krasnaya-nit, vybrat-sebya, art-terapiya, kpt-arhitektura).
+              </li>
+              <li>
+                <span className="font-mono font-medium text-[#191918]">publish/&lt;slug&gt;/</span> — готовые к выкладке на хостинг (&lt;slug&gt;.html + assets/ + cover + page-copy.md).
+              </li>
+              <li>
+                <span className="font-mono font-medium text-[#191918]">shared/photos/</span> — фото персонажей: unsorted/ (9 загруженных), pool/ (запас), per-*/ (закреплённые), used/ (уже засвеченные).
+              </li>
+              <li>
+                <span className="font-mono font-medium text-[#191918]">mini/experiments/</span> — первичные прогоны Этапа 2 по номерам типажей (1, 3, 5… 26).
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-white border border-[#e4e2dc] rounded-xl p-5 space-y-3">
+            <div className="flex items-baseline justify-between gap-2 border-b border-[#eeece7] pb-2">
+              <h3 className="text-sm font-semibold text-[#191918]">
+                2. Мозг Куратора (реестры и промпты)
+              </h3>
+              <span className="font-mono text-[11px] text-[#5e5c56]">правила и учёт</span>
+            </div>
+            <ul className="space-y-2.5 text-xs text-[#3b3935] leading-relaxed">
+              <li>
+                <span className="font-mono font-medium text-[#191918]">catalog/</span> — 29 типажей (archetypes.md), учёт концептов (registry.md) и ФИО/фото (personas.md).
+              </li>
+              <li>
+                <span className="font-mono font-medium text-[#191918]">prompts/</span> — 13 промптов: инструкция Куратора (00) + этапы 01–12.
+              </li>
+              <li>
+                <span className="font-mono font-medium text-[#191918]">docs/</span> — 7-этапный цикл (workflow.md), журнал отладки (retrospective.md) и промпт Deep Research.
+              </li>
+              <li>
+                <span className="font-mono font-medium text-[#191918]">MAP.md · AGENTS.md · STATUS.md</span> — карта и правила в корне.
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-white border border-[#e4e2dc] rounded-xl p-5 space-y-3">
+            <div className="flex items-baseline justify-between gap-2 border-b border-[#eeece7] pb-2">
+              <h3 className="text-sm font-semibold text-[#191918]">
+                3. Ресурсы для сборки (меняются редко)
+              </h3>
+              <span className="font-mono text-[11px] text-[#5e5c56]">база</span>
+            </div>
+            <ul className="space-y-2.5 text-xs text-[#3b3935] leading-relaxed">
+              <li>
+                <span className="font-mono font-medium text-[#191918]">shared/fonts/</span> — локальные OFL-шрифты (используем 2–4 проверенные пары).
+              </li>
+              <li>
+                <span className="font-mono font-medium text-[#191918]">shared/style-library/</span> — палитры, типографика, графика и анти-ИИ чеклист.
+              </li>
+              <li>
+                <span className="font-mono font-medium text-[#191918]">shared/tools/</span> — скрипты автопроверки (check_site.py).
+              </li>
+              <li>
+                <span className="font-mono font-medium text-[#191918]">medium/</span> и <span className="font-mono font-medium text-[#191918]">mini/demos/</span> — черновики Medium и 3 эталонных демо Mini.
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-[#faf9f7] border border-[#e4e2dc] rounded-xl p-5 space-y-3">
+            <div className="flex items-baseline justify-between gap-2 border-b border-[#e4e2dc] pb-2">
+              <h3 className="text-sm font-semibold text-[#5e5c56]">
+                4. Старый архив и обвязка (можно не открывать)
+              </h3>
+              <span className="font-mono text-[11px] text-[#7a7770]">фон</span>
+            </div>
+            <ul className="space-y-2.5 text-xs text-[#5e5c56] leading-relaxed">
+              <li>
+                <span className="font-mono font-medium text-[#3b3935]">archive/early-drafts/</span> — ранние пробы прошлого поколения (сюда же перенесли 7 уникальных файлов из unsorted/, удалив 6 дублей).
+              </li>
+              <li>
+                <span className="font-mono font-medium text-[#3b3935]">archive/legacy-catalog/</span> — прежний октябрьский каталог (для истории).
+              </li>
+              <li>
+                <span className="font-mono font-medium text-[#3b3935]">src/ · index.html · package.json</span> — код самой веб-панели Куратора в AI Studio.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Compact numeric folder tally */}
+        <div className="bg-white border border-[#e4e2dc] rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-[#5e5c56] font-mono tabular-nums">
+          {folders.map((folder) => (
+            <span key={folder.folder}>
+              <strong className="font-medium text-[#191918]">
+                {folder.folder === '(корень)' ? '/' : `${folder.folder}/`}
+              </strong>{' '}
+              {folder.files} ф. ({formatBytes(folder.bytes)})
+            </span>
           ))}
         </div>
       </section>

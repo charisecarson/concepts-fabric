@@ -19,7 +19,7 @@ const STATUS_FILTER_OPTIONS: Array<{
   { value: 'all', label: 'Все' },
   { value: 'free', label: 'Свободные' },
   { value: 'used_live', label: 'На сайте' },
-  { value: 'used_draft', label: 'В черновиках' },
+  { value: 'used_draft', label: 'В работе' },
 ];
 
 export function PersonasView({ personas }: PersonasViewProps) {
@@ -28,7 +28,11 @@ export function PersonasView({ personas }: PersonasViewProps) {
 
   const filtered = useMemo(() => {
     return personas.filter((p) => {
-      if (statusFilter !== 'all' && p.status !== statusFilter) return false;
+      if (statusFilter === 'used_draft') {
+        if (p.status !== 'used_draft' && p.status !== 'reserved') return false;
+      } else if (statusFilter !== 'all' && p.status !== statusFilter) {
+        return false;
+      }
       if (genderFilter !== 'all' && p.gender !== genderFilter) return false;
       return true;
     });
