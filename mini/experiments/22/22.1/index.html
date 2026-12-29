@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анна Левина — детский нейропсихолог в Москве</title>
+<meta name="description" content="Нейропсихологическая диагностика и занятия для детей 5–12 лет в Москве у м. Сокол. Онлайн-разбор заключений для родителей.">
+<link rel="icon" href="assets/flower.svg">
+<style>
+@font-face{font-family:Manrope;src:url(assets/manrope-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/manrope-700.woff) format("woff");font-weight:700;font-display:swap}
+:root{--paper:#fffdf7;--ink:#19233c;--blue:#2c54dd;--muted:#465069;--line:#daddde;--gap:clamp(20px,5.8vw,86px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.52 Manrope,Arial,sans-serif;letter-spacing:-.015em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3,strong,b{font-weight:700}
+h1,h2,h3{text-wrap:balance}
+h2{font-size:clamp(2.5rem,4vw,3.6rem);line-height:1.09;letter-spacing:-.055em}
+h3{font-size:1.48rem;letter-spacing:-.035em;line-height:1.23}
+p{text-wrap:pretty;max-width:65ch}
+a,button,summary{color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s,opacity .18s}
+a{text-decoration:none}
+button{padding:0;font:inherit;letter-spacing:inherit;background:none;border:0}
+a:active,button:active,summary:active{opacity:.65}
+:focus-visible{outline:3px solid #9a389c;outline-offset:5px}
+img,svg{display:block;max-width:100%}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1216px,100% - var(--gap)*2);margin-inline:auto}
+.row,.btn,.brand,nav,.location,.cta,.price-note,summary,.note,.contact-links{display:flex;align-items:center}
+.row{justify-content:space-between}
+header{position:relative;z-index:2}
+header .row{min-height:100px}
+.brand{gap:11px;font-size:1.44rem;letter-spacing:-.048em;font-weight:700;white-space:nowrap}
+.brand img{width:47px;height:47px}
+nav{gap:clamp(23px,3vw,50px);font-size:1rem}
+nav a{padding-block:12px;-webkit-text-stroke:.24px}
+.btn{justify-content:center;gap:11px;border-radius:40px;min-height:60px;padding:0 31px;font-weight:700;letter-spacing:-.018em;background:var(--blue);color:white}
+.small{min-height:46px;font-size:1rem;padding:0 22px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.small .ico{width:19px}
+.menu{display:none}
+.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding:28px 0 77px}
+.location{gap:9px;font-size:1.02rem;letter-spacing:-.012em;-webkit-text-stroke:.22px}
+.location .ico{color:var(--blue)}
+.dot{width:4px;height:4px;border-radius:50%;margin:0 4px;background:currentColor}
+h1{position:relative;margin:22px 0 37px;font-size:clamp(3.2rem,5.62vw,4.875rem);line-height:1.035;letter-spacing:-.062em}
+h1 span{display:table;position:relative}
+h1 span:after{content:"";position:absolute;left:0;width:99%;height:.34em;top:97%;background:url(assets/stroke.svg) center/100% 100% no-repeat;clip-path:inset(0);animation:stroke .62s ease-out}
+@keyframes stroke{from{clip-path:inset(0 100% 0 0)}}
+.hero p{font-size:clamp(1.125rem,1.5vw,1.33rem);max-width:25em;line-height:1.48;letter-spacing:-.021em}
+.cta{gap:28px;margin-top:34px}
+.rates{font-size:.98rem;line-height:1.6;white-space:nowrap}
+.portrait{position:relative;aspect-ratio:1.055;margin-left:4%;margin-right:1%}
+.face{height:100%;width:100%;object-fit:cover;object-position:50% 14%;clip-path:url(#frame)}
+.sun,.loop,.rays{position:absolute;pointer-events:none}
+.sun{width:26%;right:-3.4%;top:3.5%;transform:rotate(5deg);animation:sun .65s ease-out}
+@keyframes sun{from{transform:rotate(-6deg);opacity:.4}}
+.loop{width:35%;bottom:0;left:-8%;transform:rotate(6deg)}
+.rays{width:15%;top:8%;left:4%;transform:rotate(3deg)}
+.spaced{padding-block:94px}
+.concerns{padding:4px 0 86px}
+.heading{margin-bottom:34px;align-items:baseline;gap:15px}
+.heading p{font-size:1.02rem;color:var(--muted)}
+.cards,.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.topic{background:var(--tint);border-radius:26px;position:relative;min-height:213px;padding:19px 25px 26px;display:flex;align-items:flex-start;flex-direction:column;justify-content:space-between;text-align:left;gap:12px;isolation:isolate}
+.topic b{font-size:clamp(1.22rem,1.7vw,1.48rem);line-height:1.23;letter-spacing:-.031em;max-width:95%;text-wrap:balance}
+.art{width:94px;aspect-ratio:1;display:block;background:url(assets/crayons.webp) var(--pos)/300% 200% no-repeat;mix-blend-mode:multiply;flex:none}
+.topic:nth-child(2) .art{width:88px}
+.plus,.close{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;flex:none;position:relative;transition:background-color .2s,color .2s,transform .22s}
+.topic .plus,.close{position:absolute;right:22px;top:22px;background:#ffffffcf}
+.plus:after,.plus:before,.close:before,.close:after{content:"";grid-area:1/1;width:16px;height:2px;border-radius:1px;background:currentColor}
+.plus:after,.close:after{transform:rotate(90deg)}
+.close{transform:rotate(45deg)}
+.scope{display:grid;grid-template-columns:1fr 2.045fr;gap:18px;border-top:1px solid var(--line);margin-top:34px;padding-top:26px}
+.scope h3{font-size:1.28rem}
+.scope p,.step p,.note,.price-note,.about p{color:var(--muted)}
+dialog{background:var(--tint);color:var(--ink);width:min(540px,100% - 32px);max-height:88dvh;padding:34px 36px 39px;border:0;border-radius:28px;overscroll-behavior:contain}
+dialog::backdrop{background:#111b38a3}
+dialog[open],details[open] dl,nav.open{animation:fade .22s ease-out}
+@keyframes fade{from{opacity:.35;transform:translateY(5px)}}
+html:has(dialog[open]){overflow:hidden}
+dialog .art{width:82px;margin-bottom:12px}
+dialog h2{font-size:2.1rem}
+dialog h3{font-size:1.18rem;margin:21px 0 5px}
+dialog p{font-size:1.04rem}
+dialog .btn{margin-top:25px;font-size:1rem;min-height:50px}
+.about{background:#e9f1ff}
+.bio{display:grid;grid-template-columns:46% 1fr;gap:7%;align-items:center}
+.office{position:relative;align-self:stretch;min-height:420px}
+.office img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%;border-radius:34px}
+.about p{margin-top:18px}
+.about h2{font-size:clamp(2.4rem,3.9vw,3.5rem)}
+details{margin:24px 0 18px;border-block:1px solid #b7c5dc}
+summary{list-style:none;justify-content:space-between;font-weight:700;letter-spacing:-.033em;font-size:1.25rem;padding:15px 0;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary .plus{background:white;color:var(--blue)}
+details[open] .plus{transform:rotate(45deg)}
+dl,.note{font-size:1rem}
+dt{font-weight:bold}
+dd{margin:2px 0 16px}
+.note{gap:12px;align-items:flex-start}
+.note .ico,.price-note .ico{color:var(--blue);margin-top:2px}
+.note b{color:var(--ink)}
+.steps{padding-top:42px;gap:42px}
+.step{position:relative}
+.num{display:grid;place-items:center;position:relative;width:58px;height:58px;font-size:1.7rem;font-weight:bold;color:var(--blue);margin-bottom:23px}
+.num svg{position:absolute;inset:-5%;width:110%;max-width:none;height:110%;stroke:currentColor;stroke-width:3.3;fill:none}
+.step:nth-child(2) svg{transform:rotate(120deg)}
+.step:nth-child(3) svg{transform:rotate(-65deg)}
+.step:not(:last-child):before{content:"";position:absolute;top:29px;left:80px;right:-20px;border-top:2px dashed #98b0ea}
+.step p{margin-top:12px}
+.progress{display:flex;gap:18px;align-items:center;margin-top:38px;padding:24px 30px;background:#fff1c5;border-radius:22px}
+.progress p{max-width:60ch}
+.progress h3{width:32%;flex:none}
+.prices{display:grid;grid-template-columns:.86fr 1.7fr;gap:5%;border-top:1px solid var(--line);padding-block:82px 96px}
+.service{display:grid;grid-template-columns:1fr auto;gap:7px 20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.service:first-child{padding-top:4px}
+.service h3,.service b{font-size:1.35rem;line-height:1.25;letter-spacing:-.025em}
+.service p{color:var(--muted);font-size:1rem}
+.price-note{gap:11px;align-items:flex-start;font-size:1rem;margin-top:22px}
+footer{background:#254ccf;color:white;padding:70px 0 28px}
+footer p{margin-top:19px;max-width:38ch}
+footer :focus-visible{outline-color:#ffdc72}
+.contact-links{gap:12px;flex-wrap:wrap;margin:30px 0 55px}
+.contact-links .btn{min-height:54px;border:1px solid #fff9}
+.contact-links .btn:first-child{background:white;color:#183fbf}
+.foot{font-size:.92rem;padding-top:22px;border-top:1px solid #ffffff69}
+.contact{position:relative}
+.plane{position:absolute;right:3%;width:36%;top:2%;pointer-events:none}
+@media(hover:hover){
+nav a:hover,summary:hover,.brand:hover{color:var(--blue)}
+.btn:hover,.topic:hover .plus,.close:hover,summary:hover .plus{background:#173ba9;color:white}
+.small:hover{border-color:#173ba9}
+.topic:hover{box-shadow:inset 0 0 0 2px #19233c42}
+.contact-links .btn:hover{background:#ffdf81;color:var(--ink);border-color:#ffdf81}
+.foot a:hover{text-decoration:underline}
+}
+@media(max-width:1100px){
+:root{--gap:4.5vw}
+nav{gap:24px}
+.cta{gap:17px}.cta .btn{padding:0 23px}.rates{font-size:.9rem}
+.hero{padding:27px 0 68px}.hero p{max-width:96%}
+.topic{padding-inline:21px}.bio{gap:5%}
+}
+@media(max-width:930px){
+header .row{min-height:82px}
+.menu{display:grid;width:44px;height:44px;place-content:center;gap:5px;margin-left:10px;border-radius:50%;background:#e9efff}
+.menu:before,.menu:after{content:"";display:block;width:21px;height:2px;background:var(--ink);transition:transform .22s}
+.menu[aria-expanded=true]:before{transform:translateY(3.5px) rotate(45deg)}
+.menu[aria-expanded=true]:after{transform:translateY(-3.5px) rotate(-45deg)}
+header .small{margin-left:auto;min-height:44px}
+nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--paper);padding:8px var(--gap) 24px;box-shadow:0 15px 18px #19233c0d}
+nav.open{display:grid;gap:0}
+nav a{border-top:1px solid var(--line)}
+h1{font-size:5.8vw;margin:14px 0 26px}
+.hero p{font-size:1.04rem}.cta{flex-wrap:wrap;gap:13px;margin-top:20px}.cta .btn{min-height:53px}
+.rates{font-size:.875rem}.rates br{display:none}.rates b:first-of-type:after{content:" · ";white-space:pre}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.heading{display:block}.heading p{margin-top:10px}
+.bio{grid-template-columns:40% 1fr}
+.prices{display:block}.prices h2{margin-bottom:28px}
+.steps{gap:23px}.step:not(:last-child):before{right:0}
+.step p,.progress p,.about p{font-size:1rem}
+.plane{width:32%;top:6%}
+}
+@media(max-width:740px){
+:root{--gap:clamp(19px,5.5vw,35px)}
+body{font-size:1rem}
+.wrap{max-width:530px}
+header .row{min-height:72px}
+.brand{font-size:1.16rem;gap:6px}
+.brand img{width:38px;height:38px}
+header .small{font-size:.9rem;padding:0 14px;min-height:40px}
+.small .ico{display:none}
+.menu{height:40px;width:40px;margin-left:8px}
+.hero{grid-template-columns:1fr;padding:12px 0 56px}
+.portrait{grid-row:1;width:min(81%,335px);margin:0 auto 23px;aspect-ratio:1.083}
+.location{font-size:.915rem;gap:6px}
+.location .ico{width:19px;height:19px}
+h1{font-size:clamp(2rem,10.85vw,4rem);line-height:1.04;margin:12px 0 24px;letter-spacing:-.056em}
+.hero p{max-width:100%;font-size:1.05rem;line-height:1.46}
+.cta{gap:16px;margin-top:21px}
+.cta .btn{padding:0 19px;min-height:53px;gap:8px}
+.rates br{display:block}.rates b:first-of-type:after{content:none}
+h2,.about h2{font-size:clamp(2rem,8.75vw,2.7rem)}
+.heading{margin-bottom:20px}.heading p{font-size:.95rem}
+.cards,.bio,.steps,.scope{grid-template-columns:1fr}
+.cards{gap:10px}
+.topic{flex-direction:row;align-items:center;justify-content:flex-start;gap:13px;padding:15px 53px 15px 13px;min-height:102px;border-radius:21px}
+.topic .art,.topic:nth-child(2) .art{width:22%}
+.topic b{font-size:1.08rem;line-height:1.26;letter-spacing:-.025em;text-wrap:pretty}
+.topic .plus{top:calc(50% - 16px);right:13px;width:32px;height:32px}
+.scope{gap:10px;margin-top:24px;padding-top:22px}
+.spaced,.prices{padding-block:54px}
+.concerns{padding-bottom:46px}
+.bio{gap:25px}
+.office{min-height:0;aspect-ratio:1.35}
+.office img{border-radius:23px}
+.about p{margin-top:13px}
+summary{font-size:1.12rem}
+.note,.price-note{font-size:.93rem}
+.steps{padding-top:29px;gap:28px}
+.step{padding-left:62px}
+.step h3,.progress h3{font-size:1.25rem}
+.step p{margin-top:7px}
+.num{position:absolute;left:1px;top:1px;width:42px;height:42px;font-size:1.23rem}
+.step:not(:last-child):before{inset:57px auto -15px 21px;border-left:2px dashed #98b0ea;border-top:none}
+.progress{display:block;margin-top:26px;padding:22px}
+.progress h3{width:auto;margin-bottom:9px}
+.prices h2{margin-bottom:22px}
+.service{gap:8px;padding-block:18px}
+.service h3,.service b{font-size:1.1rem}
+.service p{grid-column:span 2;font-size:.96rem}
+footer{padding:50px 0 24px}
+.plane{width:26%;top:-4px;right:0}footer h2{max-width:70%;text-wrap:balance}
+footer p{margin-top:18px}
+.contact-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 34px}
+.contact-links .btn{padding:0 14px;min-height:50px}
+.contact-links .btn:first-child{grid-column:span 2}
+.foot{font-size:.875rem;gap:10px}
+dialog{padding:24px}
+dialog h2{font-size:1.7rem}
+dialog p{font-size:1rem}
+dialog .art{width:63px}
+}
+@media(max-width:380px){
+.brand{font-size:1rem}.brand img{width:32px;height:32px}
+header .small{padding-inline:10px;font-size:.875rem}
+.cta{gap:10px}.cta .btn{padding:0 16px}
+.cta .ico{display:none}.topic{padding-left:10px;gap:9px}
+.topic b{font-size:1rem}.foot{align-items:flex-start}
+}
+</style>
+</head>
+<body id="top">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="frame" clipPathUnits="objectBoundingBox"><path d="M.464 .004C.68 -.02 .885 .078 .961 .293C1.03 .49 1.012 .739 .878 .868C.743 .998 .519 1.012 .319 .98C.109 .946 -.016 .819 .004 .61C.024 .405 .105 .193 .244 .09C.3 .048 .385 .013 .464 .004Z"/></clipPath>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="message" viewBox="0 0 24 24"><path d="M21 11.4a9.3 8.9 0 01-9.4 9 11 11 0 01-4.1-.9L2.8 21l1.3-4.7A8.7 8.7 0 012.5 11a9.25 8.8 0 0118.5.4Z"/><path d="M8 11.5h.1m3.7 0h.1m3.7 0h.1" stroke-width="2.3"/></symbol>
+<symbol id="tg" viewBox="0 0 24 24"><path d="M2 10.8 21.7 3l-4 18-6.3-5.2L8 19l-.3-5.9L2 10.8Z" stroke-linejoin="round"/><path d="m7.7 13.1 9-6.1-6.5 7.7 1.2 1.1"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6q0 7.5 8.5 11 8.5-3.5 8.5-11V5L12 2Z"/><path d="m8.5 12 2.5 2.5 5-5"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="circle" viewBox="0 0 64 64"><path d="M45 7C26-3 4 13 4 34c0 18 14 27 28 26 19-1 30-14 28-31C58 11 43 2 23 7" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
+<header>
+<div class="wrap row">
+<a href="#top" class="brand"><img src="assets/flower.svg" alt="">Анна Левина</a>
+<nav id="nav" aria-label="Основные разделы">
+<a href="#topics">С чем приходят</a><a href="#about">Обо мне</a><a href="#process">Как я работаю</a><a href="#prices">Стоимость</a>
+</nav>
+<a href="#contact" class="btn small">Контакты</a>
+<button type="button" aria-label="Меню" aria-controls="nav" aria-expanded="false" class="menu"></button>
+</div>
+</header>
+<main>
+<section class="wrap hero" aria-labelledby="title">
+<div>
+<div class="location"><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>Москва, м. Сокол <span class="dot"></span> Онлайн-разборы</div>
+<h1 id="title">Детский <span>нейропсихолог</span></h1>
+<p>Помогаю детям 5–12&nbsp;лет, которым трудно сосредоточиться, читать и&nbsp;писать. Вместе с&nbsp;родителями разбираемся, что мешает учёбе и&nbsp;как помочь ребёнку дома.</p>
+<div class="cta">
+<a href="#contact" class="btn"><svg class="ico" aria-hidden="true"><use href="#message"/></svg>Записаться</a>
+<div class="rates">Диагностика <b>6&nbsp;000&nbsp;₽</b><br> Занятие <b>3&nbsp;500&nbsp;₽</b></div>
+</div>
+</div>
+<figure class="portrait">
+<img class="face" src="assets/portrait.webp" fetchpriority="high" alt="Анна Левина в кабинете на Соколе">
+<img class="sun" src="assets/sunshine.svg" alt="">
+<img class="loop" src="assets/loop.svg" alt="">
+<img class="rays" src="assets/rays.svg" alt="">
+</figure>
+</section>
+<section id="topics" class="wrap concerns">
+<div class="heading row"><h2>С чем приходят</h2><p>Выберите ситуацию, чтобы узнать больше</p></div>
+<div class="cards">
+<button type="button" class="topic" style="--tint:#e5edff;--pos:0% 0%" aria-haspopup="dialog">
+<span class="art" aria-hidden="true"></span><b>Часто отвлекается, бросает начатое</b><span class="plus" aria-hidden="true"></span>
+<template><h3>Что может мешать</h3><p>Бывает, ребёнок помнит правило, но&nbsp;теряет его, когда нужно одновременно писать и&nbsp;сверяться с&nbsp;образцом. Напоминание «будь внимательнее» не&nbsp;подсказывает, где остановиться и&nbsp;что проверить.</p>
+<h3>Что делаем</h3><p>Сравниваю, как ребёнок выполняет задание с&nbsp;подсказкой и&nbsp;без неё. Вместе рисуем план из&nbsp;трёх шагов. Постепенно ребёнок учится сам делать паузу и&nbsp;сверяться с&nbsp;планом.</p></template>
+</button>
+<button type="button" class="topic" style="--tint:#ffe6db;--pos:50% 0%" aria-haspopup="dialog">
+<span class="art" aria-hidden="true"></span><b>Пропускает буквы, теряет строчку</b><span class="plus" aria-hidden="true"></span>
+<template><h3>Что может мешать</h3><p>За&nbsp;похожими ошибками могут стоять разные трудности. Одному ребёнку сложно различать близкие звуки, другому&nbsp;— удерживать место в&nbsp;тексте. Если просто переписать страницу, причина ошибки останется.</p>
+<h3>Что делаем</h3><p>Сравниваю чтение, списывание и&nbsp;письмо под диктовку. Если ребёнок теряет строку, пробуем закрыть соседние строки полоской бумаги. Смотрим, меняется&nbsp;ли число пропусков.</p></template>
+</button>
+<button type="button" class="topic" style="--tint:#fff1c6;--pos:100% 0%" aria-haspopup="dialog">
+<span class="art" aria-hidden="true"></span><b>Быстро устаёт за&nbsp;уроками</b><span class="plus" aria-hidden="true"></span>
+<template><h3>Что может мешать</h3><p>Первые примеры решены верно, а&nbsp;дальше ошибок всё больше. Если каждый раз начинать заново, на&nbsp;самую трудную часть задания остаётся ещё меньше сил.</p>
+<h3>Что делаем</h3><p>Слежу за&nbsp;темпом и&nbsp;точностью в&nbsp;начале и&nbsp;конце занятия. Пробуем чередовать задания и&nbsp;делать перерыв до&nbsp;того, как накопится усталость. Подбираем ритм для дома.</p></template>
+</button>
+<button type="button" class="topic" style="--tint:#eee7fa;--pos:0% 100%" aria-haspopup="dialog">
+<span class="art" aria-hidden="true"></span><b>Забывает, о&nbsp;чём только что просили</b><span class="plus" aria-hidden="true"></span>
+<template><h3>Что может мешать</h3><p>Ребёнок может хорошо помнить отдельные слова, но&nbsp;терять порядок действий в&nbsp;длинной просьбе. Повтор всей инструкции снова требует удержать сразу несколько шагов.</p>
+<h3>Что делаем</h3><p>Проверяю, сколько шагов ребёнок удерживает на&nbsp;слух и&nbsp;что меняется с&nbsp;рисунком. Учимся делить просьбу на&nbsp;части и&nbsp;пересказывать её своими словами до&nbsp;начала работы.</p></template>
+</button>
+<button type="button" class="topic" style="--tint:#ffe5e9;--pos:50% 100%" aria-haspopup="dialog">
+<span class="art" aria-hidden="true"></span><b>Готовится к&nbsp;первому классу</b><span class="plus" aria-hidden="true"></span>
+<template><h3>Что может мешать</h3><p>Ребёнок уже читает по&nbsp;слогам, но&nbsp;ему трудно дождаться конца инструкции или переключиться на&nbsp;другое правило. Дополнительные прописи мало тренируют эти навыки.</p>
+<h3>Что делаем</h3><p>В&nbsp;игре смотрю, как ребёнок понимает задание, запоминает порядок и&nbsp;замечает ошибки. Подбираю занятия для дома. Например, играем в&nbsp;лото и&nbsp;по&nbsp;сигналу меняем правило сортировки.</p></template>
+</button>
+<button type="button" class="topic" style="--tint:#dff3e7;--pos:100% 100%" aria-haspopup="dialog">
+<span class="art" aria-hidden="true"></span><b>Нужна поддержка при&nbsp;СДВГ</b><span class="plus" aria-hidden="true"></span>
+<template><h3>Что может мешать</h3><p>Даже если ребёнок знает правило, сделать паузу перед действием бывает трудно. Когда обратная связь появляется только в&nbsp;конце урока, уже сложно вспомнить, где именно он сбился.</p>
+<h3>Что делаем</h3><p>Семья выбирает одну ситуацию, например сбор портфеля. Пробуем короткий список с&nbsp;картинками и&nbsp;отмечаем каждый шаг сразу. С&nbsp;согласия родителей обсуждаю план с&nbsp;врачом ребёнка.</p></template>
+</button>
+</div>
+<div class="scope"><h3>С чем не работаю</h3>
+<p>Не&nbsp;беру запросы на&nbsp;медицинскую диагностику и&nbsp;подбор лекарств. Я&nbsp;клинический психолог, не&nbsp;врач. При необходимости работаю вместе с&nbsp;детским неврологом или психиатром.</p></div>
+</section>
+<section class="about spaced" id="about">
+<div class="wrap bio">
+<figure class="office"><img src="assets/cabinet.webp" loading="lazy" alt="Кубики Кооса и карточки с образцами на столе в кабинете"></figure>
+<div>
+<h2>Я Анна Левина</h2>
+<p>Я клинический нейропсихолог. С&nbsp;2016&nbsp;года работаю с&nbsp;детьми и&nbsp;их семьями. На&nbsp;первую встречу прошу принести обычную школьную тетрадь. По&nbsp;ней часто видно, в&nbsp;какой момент ребёнку становится сложно.</p>
+<p>В&nbsp;диагностике опираюсь на&nbsp;подход А.&nbsp;Р.&nbsp;Лурии. Мне важно, как ребёнок решает задачу, где сбивается и&nbsp;какая подсказка помогает ему продолжить самому.</p>
+<details>
+<summary>Образование и&nbsp;опыт<span class="plus" aria-hidden="true"></span></summary>
+<dl>
+<dt>Базовое образование</dt>
+<dd>МГУ имени М.&nbsp;В.&nbsp;Ломоносова, факультет психологии. Специалитет «Клиническая психология», 2014&nbsp;год.</dd>
+<dt>Подготовка в&nbsp;методе</dt>
+<dd>Специализация в&nbsp;МГУ «Нейропсихология, нейрореабилитация, коррекционно-развивающее обучение». Дополнительная программа «Нейропсихология детского возраста» в&nbsp;МГППУ, 72&nbsp;часа.</dd>
+<dt>Практика и&nbsp;супервизия</dt>
+<dd>Начинала в&nbsp;детском центре, с&nbsp;2020&nbsp;года веду частный приём. На&nbsp;ежемесячных супервизиях разбираю сложные случаи без имён и&nbsp;личных данных семей. Прохожу личную терапию.</dd>
+</dl>
+</details>
+<div class="note"><svg class="ico" aria-hidden="true"><use href="#shield"/></svg><div><b>Диплом можно проверить в&nbsp;ФИС&nbsp;ФРДО</b> на&nbsp;сайте Рособрнадзора. По&nbsp;запросу пришлю реквизиты для&nbsp;проверки.</div></div>
+</div>
+</div>
+</section>
+<section class="wrap spaced" id="process">
+<h2>Как я работаю</h2>
+<div class="steps">
+<article class="step"><span class="num"><svg aria-hidden="true"><use href="#circle"/></svg>1</span>
+<h3>Разговор с&nbsp;родителями</h3>
+<p>Вы рассказываете, что происходит дома и&nbsp;в&nbsp;школе. Вместе выбираем конкретную цель. Например, чтобы ребёнок мог сам начать и&nbsp;закончить упражнение.</p></article>
+<article class="step"><span class="num"><svg aria-hidden="true"><use href="#circle"/></svg>2</span>
+<h3>Диагностика в&nbsp;кабинете</h3>
+<p>Ребёнок собирает узоры из&nbsp;кубиков, запоминает слова, рисует. Объясняю, что у&nbsp;него получается и&nbsp;где нужна опора. Вы&nbsp;получаете заключение и&nbsp;план работы.</p></article>
+<article class="step"><span class="num"><svg aria-hidden="true"><use href="#circle"/></svg>3</span>
+<h3>Индивидуальные занятия</h3>
+<p>Если нужна коррекция, подбираю упражнения под нашу цель. Сначала выполняем их вместе, затем убираем подсказки. Показываю, как повторить приём дома.</p></article>
+</div>
+<aside class="progress"><h3>Как замечаем прогресс</h3>
+<p>В&nbsp;начале отмечаем, сколько раз за&nbsp;одно упражнение взрослому приходится напоминать о&nbsp;следующем шаге. Через 4–6&nbsp;встреч сравниваем похожие задания дома и&nbsp;в&nbsp;кабинете. Если сдвига нет, меняем план.</p></aside>
+</section>
+<section id="prices" class="prices wrap">
+<h2>Стоимость</h2>
+<div>
+<div class="service"><h3>Диагностика</h3><b>6&nbsp;000&nbsp;₽</b><p>90 минут в&nbsp;кабинете. Включает беседу с&nbsp;родителями, письменное заключение и&nbsp;рекомендации.</p></div>
+<div class="service"><h3>Занятие с&nbsp;ребёнком</h3><b>3&nbsp;500&nbsp;₽</b><p>50 минут в&nbsp;кабинете, включая обсуждение с&nbsp;родителем.</p></div>
+<div class="service"><h3>Разбор заключения</h3><b>3&nbsp;000&nbsp;₽</b><p>45 минут онлайн для родителей. Разберём готовое заключение и&nbsp;решим, с&nbsp;чего начать дома.</p></div>
+<div class="price-note"><svg class="ico" aria-hidden="true"><use href="#clock"/></svg><p>Отменить или перенести встречу бесплатно можно за&nbsp;24&nbsp;часа или раньше. При более поздней отмене встреча оплачивается полностью.</p></div>
+</div>
+</section>
+</main>
+<footer id="contact">
+<div class="wrap contact">
+<svg class="plane" viewBox="0 0 420 215" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M8 128C58 205 173 166 155 123S62 103 93 166C118 214 235 222 300 102" stroke="#fff" stroke-width="3.5" stroke-dasharray="9 12"/>
+<path d="M232 54 403 8 352 133 309 84 281 111 283 74Z" fill="#ffd052" stroke="#ffd052" stroke-width="6"/>
+<path d="M276 72 391 15 302 81 321 103M302 81 281 111" stroke="#254ccf" stroke-width="4"/>
+</svg>
+<h2>Запись на&nbsp;встречу</h2>
+<p>Можно написать без&nbsp;звонка. Укажите возраст ребёнка и&nbsp;что вас беспокоит. Я&nbsp;подскажу, с&nbsp;какой встречи начать.</p>
+<div class="contact-links">
+<a role="link" tabindex="0" class="btn"><svg class="ico" aria-hidden="true"><use href="#tg"/></svg>Telegram</a>
+<a role="link" tabindex="0" class="btn"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg>Почта</a>
+<a role="link" tabindex="0" class="btn">b17.ru</a>
+</div>
+<div class="foot row"><span>© Анна Левина · Самозанятая</span><a href="#top">Наверх</a></div>
+</div>
+</footer>
+<dialog aria-labelledby="case-title">
+<button type="button" class="close" aria-label="Закрыть" autofocus></button>
+<span class="art" aria-hidden="true"></span>
+<h2 id="case-title"></h2>
+<div id="explanation"></div>
+<a href="#contact" class="btn">Обсудить мою ситуацию</a>
+</dialog>
+<script>
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('nav');
+const dialog = document.querySelector('dialog');
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+}
+menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+menu.addEventListener('keydown', event => {
+  if (event.key === 'Tab' && !event.shiftKey && nav.classList.contains('open')) {
+    event.preventDefault();
+    nav.querySelector('a').focus();
+  }
+});
+document.querySelectorAll('.topic').forEach(topic => {
+  topic.addEventListener('click', () => {
+    dialog.style.cssText = topic.style.cssText;
+    document.querySelector('#case-title').textContent = topic.querySelector('b').textContent;
+    document.querySelector('#explanation').replaceChildren(topic.querySelector('template').content.cloneNode(true));
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+});
+dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+dialog.querySelector('a').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const box = dialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+});
+</script>
+</body>
+</html>

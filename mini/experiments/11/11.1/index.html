@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вера Ланская — психолог в Москве и онлайн</title>
+<style>
+@font-face{font-family:Manrope;src:url("assets/Manrope_400Regular.woff") format("woff");font-display:swap}
+@font-face{font-family:Manrope;src:url("assets/Manrope_700Bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Cormorant;src:url("assets/CormorantGaramond_400Regular.woff") format("woff");font-display:swap}
+@font-face{font-family:Cormorant;src:url("assets/CormorantGaramond_400Regular_Italic.woff") format("woff");font-style:italic;font-display:swap}
+@font-face{font-family:Caveat;src:url("assets/Caveat_400Regular.woff") format("woff");font-display:swap}
+:root{--cream:#fffbf3;--ink:#30231e;--red:#bc321e;--pale:#f7eddf;--pink:#fae5da;--peach:#fee9d9;--line:#d7c4b4;--muted:#68554a;--display:Cormorant,Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;color:var(--ink);background:var(--cream);font:400 17px/1.55 Manrope,Arial,sans-serif;letter-spacing:-.02em}
+h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
+h1,h2,h3{font:400 1em/1 var(--display);letter-spacing:-.039em;text-wrap:balance}
+h2{font-size:clamp(52px,5.1vw,76px)}
+h3{font-size:38px}
+p{text-wrap:pretty;max-width:66ch}
+a,button,summary{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none;transition:color .18s,background .18s,border-color .18s,opacity .18s}
+a:hover,summary:hover{color:var(--red)}
+a:active,summary:active,button:active{opacity:.72}
+:focus-visible{outline:3px solid #246198;outline-offset:5px}
+button{font:inherit;letter-spacing:inherit;padding:0;border:0;background:none}
+img,svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+.wrap{width:min(85%,1224px);margin-inline:auto}
+.band{padding-block:clamp(68px,6.8vw,100px)}
+.row,.btn,.topbar,.menu,.eyebrow,.inline,.contact,.brandlink{display:flex;align-items:center}
+.inline{display:inline-flex;gap:10px}
+.btn{justify-content:center;gap:23px;width:fit-content;min-height:62px;padding:14px 29px;border-radius:60px;font-size:17px;font-weight:700;color:white;background:var(--red)}
+.btn:hover{background:#952415;color:white}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{gap:14px;text-transform:uppercase;font-size:14px;letter-spacing:.11em;font-weight:700}
+.eyebrow i{background:var(--red);border-radius:50%;width:6px;height:6px;display:block}
+.topbar{position:relative;justify-content:space-between;min-height:104px;gap:24px}
+.brandlink{width:99px}
+.menu{gap:clamp(20px,2.65vw,44px);font-size:16px}
+.small-btn{border:1.2px solid var(--red);color:var(--red);min-height:46px;border-radius:32px;padding:9px 22px;gap:15px;font-size:16px;font-weight:700}
+.small-btn:hover{color:#fff;background:var(--red)}
+.toggle{display:none}
+.hero .actions .btn{white-space:nowrap}
+@media(min-width:761px) and (max-width:875px){
+.hero .actions .btn{padding-inline:13px;gap:7px;font-size:15px}
+.hero .actions{gap:10px}
+.hero .price-short{font-size:14px}
+}
+.hero{display:grid;grid-template-columns:49% 48%;justify-content:space-between;align-items:center;padding-block:27px 79px}
+.hero-info{padding-block:23px 16px}
+.hero h1{font-size:clamp(110px,10.85vw,157px);letter-spacing:-.042em;line-height:.79;margin:.19em 0 .24em -.035em}
+.first{position:relative;width:fit-content;display:block}
+.first img{position:absolute;top:.17em;left:113%;width:.72em;transform:rotate(8deg)}
+.intro{font-size:clamp(19px,1.52vw,22px);line-height:1.45;letter-spacing:-.024em;max-width:23em}
+.actions{gap:28px;margin:34px 0 30px}
+.price-short{font-size:16px;white-space:nowrap;color:var(--muted)}
+.price-short b{font-size:21px;color:var(--ink);display:block;line-height:1.25}
+.pod-jump{font-size:16px;gap:12px;border-bottom:1px solid transparent}
+.pod-jump:hover{border-color:currentColor}
+.wave{width:29px;height:28px;color:var(--red);stroke-width:2}
+.pod-jump .arrow{width:17px}
+.portrait{position:relative}
+.portrait>img{width:100%;aspect-ratio:.92;object-fit:cover;object-position:50% 18%;border-radius:24px}
+.seal{position:absolute;width:26%;left:-10%;bottom:8%;aspect-ratio:1;display:grid;place-items:center;transform:rotate(-13deg);color:#a62815}
+.seal svg,.seal img{position:absolute}
+.seal svg{width:100%;height:100%}
+.seal img{width:49%}
+.seal text{font:700 16px Manrope,Arial,sans-serif;letter-spacing:2px;fill:currentColor}
+.seal .short{display:none}
+@media(max-width:1330px){
+.seal{min-width:112px}.seal text.long{display:none}.seal text.short{display:block;font-size:21px}
+}
+.ring{transform-origin:center;animation:turn 1.1s ease-out}
+@keyframes turn{from{transform:rotate(-16deg)}to{transform:rotate(0)}}
+.requests{background:var(--pink);padding-top:69px}
+.requests-heading{justify-content:space-between;gap:18px}
+.aside-hand{font:400 30px/1 Caveat,cursive;color:var(--red);transform:rotate(-4deg);margin:0 29px 0 12px}
+.aside-hand img{width:80px;transform:rotate(175deg);margin-right:16px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px 0 24px}
+.tabs button{display:flex;gap:16px;align-items:center;justify-content:center;border:1px solid #c8a897;border-radius:16px;padding:20px 6px;font-size:20px}
+.tabs img{width:58px;height:58px}
+.tabs button:hover{border-color:var(--red);background:#fff6}
+.tabs [aria-selected=true],.tabs [aria-selected=true]:hover{background:var(--cream);border-color:var(--cream);color:var(--red)}
+.topic{background:var(--cream);border-radius:20px;padding:43px 4.1%;display:grid;grid-template-columns:1fr .95fr .95fr;gap:5%;animation:show .28s ease-out}
+@keyframes show{from{opacity:.6}to{opacity:1}}
+.situation{font:italic 38px/1.06 var(--display);letter-spacing:-.035em;align-self:center;text-wrap:balance}
+.topic p+p{margin-top:11px}
+.topic b{color:var(--red);font-size:18px}
+.scope{display:flex;gap:28px;align-items:baseline;margin-top:30px;font-size:16px}
+.scope p{max-width:68ch}
+.scope strong{white-space:nowrap}
+.split{display:grid;grid-template-columns:46% 48%;justify-content:space-between;align-items:start}
+.about h2{margin:22px 0 25px;font-size:clamp(42px,4.1vw,61px);line-height:1.01}
+em{color:var(--red)}
+.bio{max-width:48ch}
+.qualification{padding-top:5px}
+.qualification h3{margin-bottom:16px}
+details{border-block:1px solid var(--line);margin:26px 0 22px}
+details+details{margin-top:-23px}
+summary{display:flex;align-items:center;justify-content:space-between;padding:19px 0;list-style:none;font-weight:700;gap:22px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:18px;height:18px;background:linear-gradient(var(--red),var(--red)) center/100% 1.65px no-repeat,linear-gradient(var(--red),var(--red)) center/1.65px 100% no-repeat;transition:transform .2s;flex:none}
+details[open] summary:after{transform:rotate(45deg)}
+details[open]>:not(summary){animation:show .22s ease}
+details p,dl{margin-bottom:22px;font-size:16px}
+dt{color:var(--red);font-weight:700}
+dd+dt{margin-top:12px}
+.verify{display:flex;align-items:flex-start;gap:14px;background:var(--pale);padding:19px 22px;border-radius:13px;font-size:15px}
+.verify svg{color:var(--red);width:25px;height:25px}
+.verify strong{display:block;font-size:17px;margin-bottom:4px}
+.process{border-top:1px solid var(--line);padding-top:70px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;padding:0;gap:6%;margin-top:38px}
+.steps li{position:relative}
+.steps li:not(:last-child):after{content:'';position:absolute;width:calc(100% - 15px);height:1px;background:var(--line);top:31px;left:77px}
+.number{display:grid;place-items:center;font:34px/1 Caveat,cursive;color:var(--red);border:1.5px solid;border-radius:50% 43% 51% 47%;width:57px;height:55px;transform:rotate(-6deg)}
+.steps h3{margin:22px 0 12px}
+.media{background:#f5ebd9}
+.media .split{align-items:center}
+.studio{position:relative}
+.studio img{width:100%;border-radius:20px}
+.media h2{margin:18px 0 22px}
+.media .inline,.verify a{color:var(--red);font-weight:700}
+.media .inline:hover,.verify a:hover{text-decoration:underline;text-underline-offset:5px}
+.media .inline{font-size:16px}
+.media details:last-of-type p{margin-bottom:12px}
+.media details .inline{margin-bottom:20px}
+.cost h3{margin-bottom:8px}
+.cost{padding-bottom:78px}
+.cost-box{border-top:1px solid var(--line);padding-top:20px}
+.rate{justify-content:space-between;gap:20px;align-items:baseline;margin-bottom:20px}
+.rate b{font-size:27px;white-space:nowrap}
+.cost .btn{margin-top:28px}
+footer{background:#932719;color:var(--cream);padding:75px 0 24px}
+footer h2{margin-bottom:22px}
+footer a:hover{color:#ffe09b}
+footer :focus-visible{outline-color:#fff}
+footer p{max-width:36ch}
+.contact{justify-content:space-between;gap:16px;font-size:22px;padding:16px 0;border-bottom:1px solid #fff6}
+.contact:first-child{padding-top:0}
+.contact .icon{height:23px;width:23px}
+.bottom{font-size:14px;justify-content:space-between;border-top:1px solid #fff6;margin-top:70px;padding-top:23px;gap:16px}
+.bottom svg{transform:rotate(-45deg)}
+@media(max-width:1160px){
+.wrap{width:89%}.hero h1{font-size:11.2vw}.menu{font-size:15px;gap:22px}.hero{padding-top:14px}.intro{max-width:95%}.hero-info{padding:12px 0}.portrait>img{aspect-ratio:.83}
+.btn{font-size:16px;gap:17px;padding-inline:23px}.actions{gap:18px}.tabs button{gap:8px;font-size:18px}.tabs img{width:50px}.situation{font-size:34px}.topic{gap:3.5%}
+}
+@media(max-width:980px){
+.topbar{min-height:86px}.toggle{display:grid;order:3;place-content:center;width:44px;height:44px;gap:7px}.toggle:before,.toggle:after{content:"";display:block;width:26px;height:1.5px;background:currentColor;transition:transform .2s}
+.toggle[aria-expanded=true]:before{transform:translateY(4.25px) rotate(45deg)}.toggle[aria-expanded=true]:after{transform:translateY(-4.25px) rotate(-45deg)}
+.small-btn{margin-left:auto}.menu{display:none;position:absolute;top:100%;width:100%;left:0;background:var(--cream);border:1px solid var(--line);border-radius:15px;box-shadow:0 16px 30px #44221115;padding:9px 23px;z-index:2}
+.menu.open{display:grid;gap:0;animation:show .2s}.menu a{padding:14px 0;font-size:18px}.menu a+a{border-top:1px solid var(--line)}
+.hero{grid-template-columns:50% 47%;padding-bottom:54px}.hero h1{font-size:11.8vw}.eyebrow{font-size:14px;letter-spacing:.065em;gap:10px}
+.actions{flex-wrap:wrap;gap:14px;margin:22px 0}.intro{font-size:17px}.price-short b{font-size:18px}.btn{min-height:52px;padding:12px 18px;gap:12px}
+.seal{width:32%;left:-9%;bottom:4%}.tabs button{flex-direction:column;padding-block:12px}.tabs{gap:10px}.topic{grid-template-columns:1fr 1fr;gap:24px}
+.situation{grid-column:1/-1}.aside-hand{font-size:25px;margin:0}.aside-hand img{width:52px}
+.steps{gap:4%}.steps h3{font-size:31px}.steps li:not(:last-child):after{width:calc(100% - 65px)}.rate{flex-wrap:wrap;gap:4px}
+}
+@media(max-width:760px){
+body{font-size:16px}.wrap{width:calc(100% - 40px);max-width:540px}.topbar{min-height:73px;gap:12px}.brandlink{width:78px}.small-btn{font-size:14px;min-height:39px;padding:6px 15px;gap:9px}.toggle{margin-right:-8px}
+.hero,.split,.steps{grid-template-columns:1fr}.hero{padding-block:16px 46px;gap:0}.hero-info{display:contents}
+.hero h1{font-size:clamp(46px,14.1vw,78px);line-height:1.05;margin:7px 0 19px;letter-spacing:-.042em;white-space:nowrap;width:fit-content;position:relative}
+.first{display:inline;position:static}.first img{left:104%;width:.76em;top:.18em}
+.portrait{grid-row:3;margin-bottom:23px}.portrait>img{aspect-ratio:1.11;object-position:center 15%;border-radius:17px}
+.seal{width:29%;left:auto;right:-3%;bottom:-4%;min-width:110px}
+.intro{max-width:100%;font-size:18px;line-height:1.42}.actions{margin:22px 0 20px;justify-content:space-between;flex-wrap:nowrap;gap:10px}.actions .btn{flex:1;max-width:280px;min-height:55px}.price-short{font-size:15px;text-align:center;min-width:93px}
+.pod-jump{font-size:15px;justify-self:center}.eyebrow{letter-spacing:.065em;font-size:14px}
+.band{padding-block:49px}.requests-heading{display:block}.aside-hand{margin-top:12px;transform:none;font-size:24px}.aside-hand img{display:none}
+h2{font-size:clamp(41px,11vw,55px)}h3{font-size:34px}
+.tabs{grid-template-columns:repeat(2,1fr);gap:9px;margin:21px 0 12px}.tabs button{flex-direction:row;padding:12px 3px;gap:6px;font-size:16px;border-radius:12px}.tabs img{height:36px;width:36px}
+.topic{grid-template-columns:1fr;padding:24px 20px;gap:18px;border-radius:14px}.situation{font-size:31px}.topic p+p{margin-top:4px}.topic b{font-size:16px}
+.scope{display:block;font-size:15px;margin-top:21px}.scope strong{display:block;margin-bottom:6px}
+.split{gap:33px}.about h2{margin:15px 0 18px;font-size:40px}.verify{padding:17px 14px;gap:10px}.verify strong{font-size:16px}.verify svg{width:21px;height:21px}
+.steps{gap:29px;margin-top:33px}.steps li{padding-left:60px}.number{position:absolute;left:0;top:1px;width:43px;height:42px;font-size:27px}.steps h3{margin:0 0 8px;font-size:30px}
+.steps li:not(:last-child):after{top:55px;left:21px;width:1px;height:calc(100% - 40px)}
+.studio img{aspect-ratio:1.2;object-fit:cover;object-position:50% 24%}.media h2{margin:12px 0 16px}.media .split{gap:26px}
+.cost .split{gap:24px}.rate b{font-size:23px}.cost .btn{width:100%}
+footer{padding:48px 0 20px}.contact{font-size:19px}.bottom{margin-top:42px;align-items:flex-end}.bottom span{max-width:21ch}.bottom a{white-space:nowrap}
+}
+@media(max-width:380px){
+.wrap{width:calc(100% - 32px)}.tabs button{font-size:15px;gap:4px}.tabs img{width:28px}.actions .btn{padding-inline:10px;font-size:15px;gap:6px}.price-short{min-width:78px}.hero h1{font-size:14vw}.eyebrow{letter-spacing:.025em}.pod-jump{gap:7px;font-size:14px}
+}
+@media(max-width:345px){
+.actions .btn{font-size:14px;padding-inline:6px}.tabs button{font-size:14px}
+.tabs img{width:24px}.hero .actions .btn svg{display:none}
+}
+</style>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="sound" viewBox="0 0 30 28"><path d="M2 12v4m4-8v12m4-16v20m4-14v8m4-16v24m4-19v14m4-11v8m3-6v4"/></symbol>
+</svg>
+<header class="wrap topbar">
+<a class="brandlink" href="#top" aria-label="Вера Ланская, в начало"><img src="assets/monogram.svg" alt="" width="99" height="54"></a>
+<button class="toggle" aria-label="Меню" aria-controls="nav" aria-expanded="false"></button>
+<nav class="menu" id="nav" aria-label="Основная навигация">
+<a href="#topics">С чем приходят</a><a href="#about">Обо мне</a><a href="#work">Как я работаю</a><a href="#media">Подкаст и клуб</a><a href="#price">Стоимость</a>
+</nav>
+<a class="inline small-btn" href="#contact">Связаться <svg aria-hidden="true" class="icon"><use href="#up"/></svg></a>
+</header>
+<main>
+<section class="wrap hero" aria-labelledby="name">
+<div class="hero-info">
+<p class="eyebrow">Психолог <i></i> Москва и онлайн</p>
+<h1 id="name"><span class="first">Вера<img alt="" src="assets/heart.svg"></span> Ланская</h1>
+<p class="intro">Помогаю выйти из&nbsp;выгорания, перестать подстраиваться под&nbsp;других и&nbsp;снова понять, чего хочется самой.</p>
+<div class="row actions">
+<a class="btn" href="#contact">Записаться на встречу <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+<p class="price-short"><b>11&nbsp;000&nbsp;₽</b>55 минут</p>
+</div>
+<a class="inline pod-jump" href="#media"><svg aria-hidden="true" class="icon wave"><use href="#sound"/></svg>Мой подкаст «Себе можно» <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a>
+</div>
+<figure class="portrait">
+<img src="assets/vera.webp" fetchpriority="high" alt="Вера Ланская улыбается, сидя у окна в красном свитере">
+<div class="seal" role="img" aria-label="7 лет частной практики">
+<svg viewBox="0 0 160 160" aria-hidden="true">
+<defs><path id="arc" d="M80 137a57 57 0 1 1 0-114a57 57 0 1 1 0 114"/></defs>
+<circle cx="80" cy="80" r="79" fill="#ffe199"/>
+<g class="ring"><text class="long"><textPath href="#arc" startOffset="50%" text-anchor="middle" textLength="322">7 ЛЕТ ЧАСТНОЙ ПРАКТИКИ</textPath></text><text class="short"><textPath href="#arc" startOffset="50%" text-anchor="middle" textLength="310">7 ЛЕТ ПРАКТИКИ</textPath></text><path d="m80 130 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="currentColor"/></g>
+</svg><img src="assets/sun.svg" alt="">
+</div>
+</figure>
+</section>
+<section class="requests band" id="topics" aria-labelledby="topics-title">
+<div class="wrap">
+<div class="row requests-heading">
+<h2 id="topics-title">С чем приходят</h2>
+<p class="row aside-hand"><img alt="" src="assets/arrow.svg">Что вам знакомо?</p>
+</div>
+<div class="tabs" role="tablist" aria-label="Темы встреч">
+<button id="t1" role="tab" aria-selected="true" aria-controls="burn"><img src="assets/burnout.svg" alt="">Выгорание</button>
+<button id="t2" role="tab" aria-selected="false" aria-controls="value" tabindex="-1"><img src="assets/self.svg" alt="">Самоценность</button>
+<button id="t3" role="tab" aria-selected="false" aria-controls="couple" tabindex="-1"><img src="assets/near.svg" alt="">Отношения</button>
+<button id="t4" role="tab" aria-selected="false" aria-controls="joy" tabindex="-1"><img src="assets/sun.svg" alt="">Вкус к жизни</button>
+</div>
+<div id="burn" class="topic" role="tabpanel" aria-labelledby="t1" tabindex="0">
+<p class="situation">В субботу я отсыпаюсь, а&nbsp;в&nbsp;воскресенье уже боюсь понедельника</p>
+<div><p><b>Почему это повторяется</b></p><p>Кажется, что отдохнуть можно, только когда всё сделано. Вы берёте работу домой, и&nbsp;на&nbsp;отдых снова не&nbsp;остаётся времени.</p></div>
+<div><p><b>Что делаем на встречах</b></p><p>Разбираем вашу неделю. Ищем, какие дела можно отдать, и&nbsp;репетируем разговор о&nbsp;нагрузке с&nbsp;руководителем.</p></div>
+</div>
+<div id="value" class="topic" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden>
+<p class="situation">Десять человек похвалили, а&nbsp;я&nbsp;помню одну поправку</p>
+<div><p><b>Почему это повторяется</b></p><p>Хороший результат кажется везением, а&nbsp;ошибка&nbsp;— доказательством, что вы не&nbsp;справляетесь. Планка всё время растёт.</p></div>
+<div><p><b>Что делаем на встречах</b></p><p>Берём недавний пример и&nbsp;отделяем замечание по&nbsp;работе от&nbsp;оценки себя. Учимся замечать свой вклад в&nbsp;результат.</p></div>
+</div>
+<div id="couple" class="topic" role="tabpanel" aria-labelledby="t3" tabindex="0" hidden>
+<p class="situation">Говорю, что мне всё равно, а&nbsp;потом обижаюсь</p>
+<div><p><b>Почему это повторяется</b></p><p>Уступить проще, чем поспорить. Партнёр думает, что вы согласны, а&nbsp;вам с&nbsp;каждым разом обиднее.</p></div>
+<div><p><b>Что делаем на встречах</b></p><p>Замечаем момент, когда хочется промолчать. Подбираем слова для прямой просьбы и&nbsp;пробуем, как ответить на&nbsp;несогласие.</p></div>
+</div>
+<div id="joy" class="topic" role="tabpanel" aria-labelledby="t4" tabindex="0" hidden>
+<p class="situation">Наконец-то свободный вечер. И&nbsp;что мне с&nbsp;ним делать?</p>
+<div><p><b>Почему это повторяется</b></p><p>Если каждое занятие должно приносить пользу, даже любимое хобби со&nbsp;временем превращается в&nbsp;ещё одну обязанность.</p></div>
+<div><p><b>Что делаем на встречах</b></p><p>Вспоминаем, что недавно вызвало любопытство. Выбираем маленький эксперимент на&nbsp;неделю и&nbsp;обсуждаем, что захотелось повторить.</p></div>
+</div>
+<div class="scope"><strong>С чем не работаю</strong><p>Не консультирую пары и&nbsp;детей, не&nbsp;работаю с&nbsp;зависимостями и&nbsp;острыми кризисами. Я&nbsp;психолог, диагнозов не&nbsp;ставлю и&nbsp;лекарств не&nbsp;назначаю.</p></div>
+</div>
+</section>
+<section class="wrap split about band" id="about" aria-labelledby="about-heading">
+<div>
+<p class="eyebrow">Обо мне</p>
+<h2 id="about-heading">Я за то, чтобы в&nbsp;ваших планах на&nbsp;жизнь <em>были и&nbsp;вы.</em></h2>
+<p class="bio">Мне 34 года. Семь лет я&nbsp;работаю с&nbsp;женщинами, которые привыкли всё на&nbsp;себе тянуть. Люблю момент, когда посреди длинного списка дел мы&nbsp;добираемся до&nbsp;вопроса «А&nbsp;мне-то чего хочется?»</p>
+</div>
+<div class="qualification">
+<h3>Образование и опыт</h3>
+<p>Окончила НИУ ВШЭ по&nbsp;направлению «Психология». С&nbsp;2019 года веду частную практику. Работаю в&nbsp;когнитивно-поведенческом подходе (КПТ).</p>
+<details>
+<summary>Диплом, подготовка в методе и супервизия</summary>
+<dl><dt>Базовое образование</dt><dd>2014 · Национальный исследовательский университет «Высшая школа экономики», Москва. Бакалавриат по&nbsp;направлению «Психология».</dd>
+<dt>Подготовка в методе</dt><dd>2018 · Базовый курс когнитивно-поведенческой терапии, Ассоциация когнитивно-поведенческой психотерапии, 200&nbsp;академических часов.</dd>
+<dt>Супервизия и личная терапия</dt><dd>Дважды в&nbsp;месяц разбираю свою работу с&nbsp;супервизором без&nbsp;имён и&nbsp;узнаваемых деталей. Продолжаю личную терапию.</dd></dl>
+</details>
+<div class="verify"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 2 3.5 5v6q.2 7 8.5 11 8.3-4 8.5-11V5Z M8.5 11.5l2.5 2.6 5-5.2"/></svg>
+<p><strong>Как проверить диплом в&nbsp;ФИС&nbsp;ФРДО</strong>На сайте Рособрнадзора найдите раздел «ФИС ФРДО», откройте сервис поиска документов и&nbsp;выберите «Высшее образование». Реквизиты диплома пришлю по&nbsp;запросу.</p></div>
+</div>
+</section>
+<section class="wrap process band" id="work">
+<h2>Как я работаю</h2>
+<ol class="steps">
+<li><span class="number" aria-hidden="true">01</span><h3>Знакомимся</h3><p>Можно прийти без&nbsp;готового запроса. Начнём с&nbsp;того, что случилось на&nbsp;днях. Вместе решим, по&nbsp;чему вы поймёте, что стало легче.</p></li>
+<li><span class="number" aria-hidden="true">02</span><h3>Пробуем в жизни</h3><p>На встречах раз в&nbsp;неделю разбираем привычную реакцию. Вы выбираете, что попробовать иначе. Например, взять паузу перед ответом на&nbsp;просьбу.</p></li>
+<li><span class="number" aria-hidden="true">03</span><h3>Сверяемся</h3><p>Каждые четыре встречи возвращаемся к&nbsp;цели. Смотрим, как часто удалось взять паузу и&nbsp;что изменилось после. Если сдвига нет, меняем план.</p></li>
+</ol>
+</section>
+<section class="media band" id="media" aria-labelledby="media-name">
+<div class="wrap split">
+<figure class="studio"><img src="assets/podcast.webp" alt="Вера у микрофона за записью выпуска подкаста"></figure>
+<div>
+<p class="eyebrow"><svg class="icon wave" aria-hidden="true"><use href="#sound"/></svg> Подкаст, канал и клуб</p>
+<h2 id="media-name">«Себе можно»</h2>
+<p>В подкасте я разбираю бытовые сцены, в&nbsp;которых мы часто себя не&nbsp;слышим. В&nbsp;канале делюсь заметками после записи и&nbsp;собираю вопросы для новых выпусков.</p>
+<details><summary>Читать отрывок из выпуска «Я сама»</summary>
+<p>Вы несёте три пакета и&nbsp;пытаетесь локтем открыть дверь. Рядом человек уже тянется к&nbsp;ручке, а&nbsp;вы на&nbsp;автомате говорите «спасибо, я&nbsp;сама». Знакомо?</p>
+<p>Меня в&nbsp;этой сцене интересует одна секунда. Та, в&nbsp;которую мы ещё можем решить, удобно ли нам так идти. Я&nbsp;иногда успеваю поймать себя уже у&nbsp;лифта. И&nbsp;тогда возвращаюсь и&nbsp;прошу забрать хотя бы арбуз.</p>
+</details>
+<details><summary>Закрытый клуб · 2&nbsp;500&nbsp;₽ в&nbsp;месяц</summary>
+<p>Два вечера в&nbsp;месяц встречаемся онлайн на&nbsp;90&nbsp;минут. На&nbsp;первой встрече я читаю короткую лекцию, на&nbsp;второй обсуждаем, что удалось попробовать. Можно просто слушать.</p>
+<p>Ближайшая тема&nbsp;— как делить домашние дела, когда планировать их тоже приходится вам.</p>
+<a class="inline" href="#contact">Узнать о вступлении <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></details>
+<a class="inline" role="link" tabindex="0" data-contact>Канал и выпуски в Telegram <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+</div>
+</div>
+</section>
+<section id="price" class="cost band">
+<div class="wrap split">
+<h2>Стоимость встречи</h2>
+<div class="cost-box">
+<div class="row rate"><p>Индивидуально · 55 минут</p><b>11&nbsp;000&nbsp;₽</b></div>
+<p>В кабинете в&nbsp;Москве или онлайн по&nbsp;видеосвязи. Перенести или отменить встречу можно бесплатно за&nbsp;24&nbsp;часа или раньше. Позже встреча оплачивается полностью.</p>
+<a class="btn" href="#contact">Выбрать время <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+</div>
+</div>
+</section>
+</main>
+<footer id="contact">
+<div class="wrap">
+<div class="split">
+<div>
+<h2>Давайте знакомиться</h2>
+<p>Можно написать без&nbsp;звонка. Укажите, как вам удобнее встретиться&nbsp;— в&nbsp;Москве или онлайн. Я&nbsp;предложу свободные часы.</p>
+</div>
+<div>
+<a class="contact" data-contact role="link" tabindex="0"><span class="inline"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.4 3 2 11l7 2 2 7 3.2-4.2 5.1 4.2L21.4 3ZM9 13l7-5-5 6.1 3.2 1.7"/></svg>Написать в Telegram</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+<a class="contact" data-contact role="link" tabindex="0"><span class="inline"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>vera@lanskaya.ru</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+<a class="contact" data-contact role="link" tabindex="0">Мой профиль на b17.ru<svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+</div>
+</div>
+<div class="row bottom"><span>© 2026 Вера Ланская · Самозанятая</span><a class="inline" href="#top">Наверх <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></div>
+</div>
+</footer>
+<script>
+const toggle = document.querySelector('.toggle');
+const menu = document.getElementById('nav');
+function setMenu(open) {
+  toggle.setAttribute('aria-expanded', String(open));
+  menu.classList.toggle('open', open);
+}
+toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!toggle.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
+    setMenu(false);
+    toggle.focus();
+  }
+});
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function selectTab(chosen) {
+  for (const tab of tabs) {
+    const active = tab === chosen;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+  }
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', event => {
+    const keys = {ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:tabs.length-1};
+    if (!Object.hasOwn(keys,event.key)) return;
+    event.preventDefault();
+    const next = tabs[(keys[event.key]+tabs.length)%tabs.length];
+    selectTab(next);
+    next.focus();
+  });
+});
+</script>
+</body>
+</html>

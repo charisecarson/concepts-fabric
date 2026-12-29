@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Анна Левина — детский и подростковый психолог в Санкт-Петербурге</title>
+<meta name="description" content="Консультации для семей с детьми от 4 до 17 лет. Встречи в Петербурге и онлайн для родителей. 50 минут — 4 500 ₽.">
+<link rel="icon" href="assets/sign.svg">
+<style>
+@font-face{font-family:Manrope;src:url(assets/Manrope_400Regular.woff) format('woff');font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/Manrope_700Bold.woff) format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:Lora;src:url(assets/Lora_400Regular.woff) format('woff');font-display:swap}
+@font-face{font-family:Caveat;src:url(assets/Caveat_400Regular.woff) format('woff');font-display:swap}
+:root{--paper:#fffcf6;--ink:#30263e;--text:#473f50;--plum:#67518e;--darker:#503875;--lilac:#f1ebfa;--line:#dcd5e1;--soft:#655b70;--title:Lora,Georgia,serif;--pen:Caveat,cursive}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:var(--paper);color:var(--text);font:400 17px/1.55 Manrope,Arial,sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+h1,h2,h3{font:400 1em/1.15 var(--title);color:var(--ink);letter-spacing:-.04em}
+h2{font-size:clamp(40px,3.75vw,54px)}
+h3{font-size:25px;letter-spacing:-.025em}
+p{max-width:65ch;text-wrap:pretty}
+a,button,summary{color:inherit;text-decoration:none;cursor:pointer;transition:color .18s,background .2s,border-color .2s,box-shadow .2s}
+button{padding:0;background:none;border:0;font:inherit}
+:focus-visible{outline:3px solid #915416;outline-offset:4px}
+:is(button,a,summary):active{opacity:.78}
+svg,img{display:block}
+.icon{width:1.35em;height:1.35em;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.wrap{width:min(max(86%,1100px),1210px);margin-inline:auto}
+header{position:relative;z-index:4}
+.bar,.brand,nav,.pill,.place,.action,.price,.place span,.contact,.footer,.row{display:flex;align-items:center}
+.bar,.footer,.row{justify-content:space-between}
+.bar{height:100px;gap:20px}
+.brand{gap:8px;font:400 34px/1 var(--pen);letter-spacing:-.035em;color:var(--ink);white-space:nowrap}
+.brand img{width:46px}
+nav{gap:clamp(20px,2.5vw,42px);font-size:16px;color:var(--ink)}
+nav a{padding:10px 0;text-decoration:underline 2px transparent;text-underline-offset:7px;transition:text-decoration-color .2s,color .2s}
+nav a:hover{color:var(--plum);text-decoration-color:#e6af3d}
+.pill{gap:16px;justify-content:center;border:1.4px solid var(--plum);border-radius:50px;color:var(--darker);padding:0 23px;height:48px;font-size:16px;font-weight:700;white-space:nowrap}
+.pill:hover{background:#eee7fa}
+.pill .icon{width:19px}
+.menu{display:none}
+.intro{position:relative;isolation:isolate;overflow:hidden}
+.hero{position:relative;display:grid;grid-template-columns:52% 48%;align-items:center;padding:34px 0 clamp(145px,11.2vw,192px)}
+.lead{z-index:1;padding-bottom:16px}
+.role{font-size:clamp(18px,1.54vw,22px);color:var(--plum);font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(66px,6.42vw,92px);letter-spacing:-.063em;line-height:1.18;margin:9px 0 36px -.045em}
+.accent{position:relative;white-space:nowrap}
+.accent:after{position:absolute;content:"";background:url(assets/swoop.svg) center/100% 100% no-repeat;height:.24em;left:-.01em;right:-.02em;bottom:-.09em;z-index:-1}
+.introtext{text-wrap:balance;font-size:clamp(18px,1.46vw,21px);max-width:25em;letter-spacing:-.01em;line-height:1.55}
+.place{column-gap:23px;row-gap:7px;flex-wrap:wrap;margin:25px 0 35px;font-size:16px}
+.place span{gap:8px}
+.place .icon{color:var(--plum)}
+.action{gap:30px}
+.mainbtn{background:var(--plum);color:white;height:62px;padding:0 30px;gap:25px;font-size:18px;border:0}
+.mainbtn:hover{background:var(--darker);box-shadow:0 4px 14px #57347e21}
+.mainbtn:active{background:#392758}
+.mainbtn .icon{width:24px}
+.price{font-size:18px;gap:10px}
+.price b{font-size:22px;color:var(--ink);letter-spacing:-.02em}
+.price i{height:4px;width:4px;border-radius:50%;background:#8f819e}
+.portrait{position:relative;width:94%;margin-left:2%;aspect-ratio:1.04}
+.portrait .photo{width:100%;height:100%;position:absolute;object-fit:cover;object-position:50% top;border-radius:48% 52% 46% 54% / 57% 49% 51% 43%;animation:appear .6s ease-out}
+@keyframes appear{from{opacity:.62}to{opacity:1}}
+.sun{position:absolute;width:26%;left:-5%;top:0;animation:shine 9s ease-in-out infinite alternate}
+@keyframes shine{from{transform:rotate(-5deg)}to{transform:rotate(8deg)}}
+.paint{position:absolute;inset:-5%;width:110%;height:110%;pointer-events:none}
+.meadow{position:absolute;bottom:0;left:0;width:100%;height:clamp(222px,20.5vw,347px);mix-blend-mode:multiply;pointer-events:none;z-index:-1}
+.flight{position:absolute;width:25%;left:29%;bottom:7%;transform:rotate(-5deg)}
+.block{padding-block:82px}
+.stories h2{text-align:center;margin-bottom:38px}
+.stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;isolation:isolate}
+.stories> :is(h2,article,details){grid-column:1/-1}
+.topic{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;padding:0 0 18px;color:var(--ink);border-bottom:2px solid var(--line);font-size:19px;letter-spacing:-.02em;line-height:1.3;min-width:0}
+.topic:hover,.topic[aria-expanded=true]{color:var(--darker);border-color:var(--plum)}
+.topic[aria-expanded=true]{font-weight:700}
+.topic:after{position:absolute;bottom:-7px;left:calc(50% - 6px);width:12px;height:12px;background:var(--plum);border-radius:50%;content:"";transition:opacity .2s;opacity:0}
+.topic[aria-expanded=true]:after{opacity:1}
+.spot{flex:none;width:76px;aspect-ratio:1;background:url(assets/stories.webp) 0 0/200% 200%;mix-blend-mode:multiply}
+.pack{background-position:100% 0}.yarn{background-position:0 100%}.music{background-position:100% 100%}
+.stories article{grid-row:3;padding:39px 4% 35px;animation:reveal .28s ease-out}
+@keyframes reveal{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.stories h3{text-wrap:balance;font-size:clamp(25px,2vw,30px);margin-bottom:24px}
+.example{display:grid;grid-template-columns:1fr 1fr;gap:8%;position:relative}
+.example:after{content:"";position:absolute;left:49%;height:100%;border-left:1px dashed #b6a3ce}
+.example strong{display:block;color:var(--plum);margin-bottom:7px}
+details{border-block:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;color:var(--ink);font-weight:700;padding-block:19px;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary:after,.plus{display:block;content:"";width:20px;height:20px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;flex:none;color:var(--plum);transition:transform .2s}
+summary:hover{color:var(--plum)}
+details[open] summary:after,.topic[aria-expanded=true] .plus{transform:rotate(45deg)}
+details[open]>:not(summary){animation:reveal .26s ease-out}
+details p,details dl{padding-bottom:23px}
+.topic .plus{display:none}
+.limit{margin-inline:4%}
+.limit p{max-width:60ch}
+.how{background:#f0f2e9}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;list-style:none;padding:0;margin:36px 0 42px;overflow:hidden}
+.steps li{position:relative}
+.number{font:400 34px/1 var(--pen);color:#425335;background:#d8e3c8;border-radius:49% 51% 47% 53% / 54% 45% 55% 46%;width:58px;height:53px;display:grid;place-items:center;margin:0 0 18px}
+.steps li:nth-child(2) .number{background:#ffdf96;color:#694116}
+.steps li:last-child .number{background:#dfd4ed;color:#524270}
+.steps li:not(:last-child):before{content:"";position:absolute;top:26px;left:76px;width:calc(120% - 90px);border-top:2px dashed #b7bea9}
+.steps h3{margin-bottom:12px}
+.privacy{border-top:1px solid #c8cebb;display:grid;grid-template-columns:1fr 1fr;gap:6%;padding-top:30px}
+.privacy h3{font:700 18px/1.4 Manrope,sans-serif;letter-spacing:0;margin-bottom:8px}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%}
+.office img{width:100%;height:auto;aspect-ratio:1.23;object-fit:cover;border-radius:52% 48% 6% 6% / 18% 18% 6% 6%}
+.office figcaption{font:400 25px/1.1 var(--pen);text-align:center;margin-top:13px;color:var(--plum)}
+.bio>p,.contacts p,.fee>p{margin:20px 0 24px}
+.bio dt{font-weight:bold;margin:12px 0 3px}
+.bio dd{font-size:16px}
+.check{display:flex;align-items:flex-start;gap:14px;padding-top:22px;font-size:16px}
+.check .icon{width:32px;height:32px;color:var(--plum)}
+.check b{display:block;color:var(--darker);margin-bottom:4px}
+.youth{background:#eee9f7;padding:60px 0}
+.youth h2{font-size:clamp(34px,3vw,46px)}
+.youth p+p{margin-top:15px}
+.youth .spot{width:135px;transform:rotate(-10deg);margin-top:12px}
+.help{display:flex;gap:22px;align-items:center;margin-top:15px}
+.help div{display:grid;font-size:16px}
+.help strong{font:400 clamp(26px,2.5vw,37px)/1.4 var(--title);letter-spacing:-.04em;color:var(--darker)}
+.fee{align-self:start}
+.fee .rate{font:400 clamp(29px,2.5vw,38px)/1.25 var(--title);letter-spacing:-.045em;color:var(--darker);margin-block:24px 14px}
+.fee p:last-child{font-size:16px;color:var(--soft);margin-bottom:0}
+.contacts{align-self:start}
+.contacts p{margin-bottom:18px}
+.contact{gap:14px;border-bottom:1px solid var(--line);padding:15px 0;font-size:18px;color:var(--darker);font-weight:700}
+.contact .icon:last-child{margin-left:auto}
+.contact:hover{color:#35214e;border-color:currentColor;background:#f7f0fb}
+.footer{border-top:1px solid var(--line);padding:24px 0 28px;gap:18px;font-size:14px;color:var(--soft)}
+.footer a{display:flex;gap:8px;align-items:center}
+.footer a:hover{color:var(--darker);text-decoration:underline}
+@media(min-width:1001px) and (max-width:1340px){.topic{font-size:17px}.stories{column-gap:14px}.spot{width:65px}}
+@media(max-width:1200px){
+.wrap{width:89%}.bar{gap:14px}.brand{font-size:30px}.brand img{width:40px}nav{gap:20px;font-size:15px}
+.portrait{margin-left:4%;width:95%}.action{gap:23px}.place{gap:14px;font-size:15px}
+.topic{font-size:16px;gap:6px}.spot{width:55px}.mainbtn{height:56px;padding:0 24px;font-size:17px}
+}
+@media(max-width:1000px){
+.bar{height:80px}.bar .pill{margin-left:auto;height:43px}
+.menu{display:grid;place-items:center;width:44px;height:44px;color:var(--darker)}
+.menu svg{width:29px;height:29px}
+.menu[aria-expanded=true] path:first-child,.menu[aria-expanded=false] path:last-child{display:none}
+nav{display:none;position:absolute;top:100%;background:var(--paper);padding:12px 5.5% 24px;left:0;right:0;box-shadow:0 14px 15px #4d315312;gap:0}
+nav.open{display:grid;animation:reveal .2s ease-out}
+nav a{font-size:18px;border-top:1px solid var(--line);padding:13px 0}
+h1{font-size:6.75vw;margin-bottom:26px}.hero{padding:34px 0 148px}
+.role{font-size:16px}.introtext{font-size:17px}.place{margin:17px 0 22px;gap:8px 14px;font-size:14px}
+.price{font-size:15px;gap:6px}.price b{font-size:18px}.lead{padding:0}
+.mainbtn{font-size:16px;padding:0 19px;gap:14px;height:52px}.action{gap:16px}
+.meadow{height:193px}.stories{column-gap:12px}.topic{flex-direction:column;font-size:16px}
+.steps{gap:4%}.steps li:not(:last-child):before{width:calc(112% - 90px)}
+.split{gap:5%}.block{padding-block:60px}.help{gap:8px}.help .spot{width:90px}.help div{font-size:14px}
+body{font-size:16px}.office img{aspect-ratio:.9}
+}
+@media(max-width:760px){
+.wrap{width:min(89%,540px)}.bar{height:70px;gap:8px}.bar .pill{font-size:14px;padding:0 14px;gap:6px;height:38px}.bar .pill .icon{width:16px}
+.menu{margin-right:-7px;width:40px}.brand{font-size:27px;gap:4px}.brand img{width:34px}
+.hero{display:flex;flex-direction:column;padding:12px 0 max(74px,20vw)}
+.lead{display:contents}.role{order:1;font-size:clamp(15px,4.1vw,19px);text-align:center}
+h1{order:2;font-size:clamp(45px,12.75vw,68px);margin:4px 0 20px;line-height:1.16}
+.portrait{order:3;width:min(74%,324px);margin:0;aspect-ratio:1.1}
+.sun{left:-9%;top:1%;width:29%}
+.introtext{order:4;font-size:17px;text-align:center;margin:20px 0 15px;line-height:1.48;max-width:24em}
+.place{order:5;margin:0;gap:7px 13px;justify-content:center}.place span{gap:4px}.place .icon{width:17px}
+.action{order:6;margin:20px 0 28px;width:100%;justify-content:center;gap:20px}
+.price{display:grid;gap:0;font-size:14px;line-height:1.35}.price b{font-size:20px}.price i{display:none}
+.mainbtn{height:54px;padding:0 24px;gap:22px}
+.meadow{height:auto;width:108%;left:-4%}.flight{width:32%;left:34%;bottom:3%}
+.block{padding-block:48px}h2{font-size:clamp(33px,8.5vw,42px)}h3{font-size:23px}
+.stories{display:block}.stories h2{text-align:left;margin-bottom:23px}
+.topic{flex-direction:row;gap:15px;width:100%;padding:11px 0;justify-content:flex-start;font-size:18px;border-bottom-width:1px}
+.topic .plus{display:block;margin-left:auto}.topic:after{display:none}
+.spot{width:55px}.stories article{padding:23px 0 28px;border-bottom:1px solid var(--line)}
+.stories h3{font-size:23px;margin-bottom:17px}
+.example,.privacy,.split,.steps{grid-template-columns:1fr;gap:22px}
+.example{gap:16px}.example:after{display:none}.example strong{margin-bottom:4px}
+.limit{margin:10px 0 0;border-top:none}.limit summary{font-size:17px}
+.steps{margin:27px 0;gap:26px}.steps li{padding:4px 0 0 59px}
+.steps h3{margin-bottom:9px;font-size:22px}
+.number{position:absolute;width:43px;height:41px;font-size:28px;top:0;left:0}
+.steps li:not(:last-child):before{top:52px;height:calc(100% - 34px);border-left:2px dashed #b7bea9;border-top:none;left:21px;width:0}
+.privacy{padding-top:24px}.office img{aspect-ratio:1.38}.office figcaption{font-size:23px}
+.bio>p,.contacts p,.fee>p{margin:15px 0 19px}
+.check{gap:10px}.check .icon{width:26px}
+.youth{padding:40px 0}.youth h2{font-size:32px}.help .spot{width:86px}.help{gap:12px;margin-top:12px}.help strong{font-size:26px}
+#cost{gap:36px}.fee .rate{margin:19px 0 12px}.footer{align-items:start}.footer span{max-width:70%}.footer a{flex:none}
+}
+@media(max-width:370px){
+.brand{font-size:24px}.brand img{width:29px}.bar .pill{padding:0 11px}.bar .pill .icon{display:none}
+.action{gap:14px}.mainbtn{padding:0 17px;gap:12px}.place{display:grid;justify-items:center}.hero{padding-bottom:66px}
+.help .spot{width:62px}.help strong{font-size:24px}
+}
+</style>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M2 12h20m-8-8 8 8-8 8"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+</svg>
+<header>
+<div class="wrap bar">
+<a class="brand" href="#top"><img src="assets/sign.svg" width="46" alt="">Анна Левина</a>
+<nav id="navigation" aria-label="Разделы страницы">
+<a href="#topics">С чем приходят</a>
+<a href="#work">Как работаю</a>
+<a href="#about">Обо мне</a>
+<a href="#teen">Подросткам</a>
+<a href="#cost">Стоимость</a>
+</nav>
+<a href="#contacts" class="pill">Написать <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+<button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Меню"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/><path d="M4 4l16 16M4 20 20 4"/></svg></button>
+</div>
+</header>
+<main>
+<section class="intro" aria-labelledby="name">
+<div class="wrap hero">
+<div class="lead">
+<p class="role">Детский и&nbsp;подростковый психолог</p>
+<h1 id="name">Анна <span class="accent">Левина</span></h1>
+<p class="introtext">Помогаю детям справляться со&nbsp;страхами и&nbsp;злостью, а&nbsp;родителям&nbsp;— понимать ребёнка, даже когда он молчит.</p>
+<div class="place">
+<span><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Санкт-Петербург</span>
+<span><svg class="icon" aria-hidden="true"><use href="#video"/></svg>Онлайн для&nbsp;родителей</span>
+</div>
+<div class="action">
+<a href="#contacts" class="pill mainbtn">Записаться <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+<div class="price"><b>4&nbsp;500&nbsp;₽</b><i></i>50 минут</div>
+</div>
+</div>
+<figure class="portrait">
+<img class="photo" src="assets/anna.webp" alt="Анна Левина в своём кабинете" width="1254" height="1254" fetchpriority="high">
+<img class="sun" src="assets/sun.svg" alt="">
+<svg class="paint" viewBox="0 0 580 550" fill="none" stroke-linecap="round" aria-hidden="true">
+<path d="M557 237C584 415 440 544 262 538M548 360Q522 431 449 480" stroke="#9c82bb" stroke-width="3"/>
+<path d="M474 99q10-19 24-40m0 59q18-14 40-25m-26 46 38-5" stroke="#9372b0" stroke-width="6"/>
+<path d="M135 440C117 389 83 337 59 363C33 393 116 439 135 440C146 421 188 354 159 353C140 352 126 391 129 417" stroke="#fffcf6" stroke-width="5.5"/>
+</svg>
+</figure>
+<img class="flight" src="assets/flight.svg" alt="">
+</div>
+<img src="assets/meadow.webp" alt="" class="meadow">
+</section>
+<section class="wrap block stories" id="topics" aria-labelledby="topics-title">
+<h2 id="topics-title">С чем приходят</h2>
+<button class="topic" aria-expanded="true" aria-controls="fear"><span class="spot" aria-hidden="true"></span>Страхи и тревога<span class="plus"></span></button>
+<article id="fear">
+<h3>Ребёнок засыпает, только если вы рядом</h3>
+<div class="example">
+<p><strong>Почему так повторяется</strong>Рядом с&nbsp;вами спокойнее. Со&nbsp;временем ребёнок может связать чувство безопасности только с&nbsp;вашим присутствием. Это не&nbsp;значит, что вы его избаловали.</p>
+<p><strong>Что будем делать</strong>В&nbsp;игре выясним, что именно пугает в&nbsp;темноте. Вместе придумаем маленький шаг на&nbsp;сегодня. Например, вы посидите в&nbsp;кресле чуть дальше от&nbsp;кровати.</p>
+</div>
+</article>
+<button class="topic" aria-expanded="false" aria-controls="school"><span class="spot pack"></span>Сад и школа<span class="plus"></span></button>
+<article id="school" hidden>
+<h3>Каждое утро у&nbsp;дверей сада слёзы</h3>
+<div class="example">
+<p><strong>Почему так повторяется</strong>Когда прощание затягивается и&nbsp;вы несколько раз возвращаетесь, ребёнку сложно понять, в&nbsp;какой момент вы уйдёте. Ожидание само по&nbsp;себе тревожит.</p>
+<p><strong>Что будем делать</strong>Сначала проверим, как ребёнку в&nbsp;группе. Если труднее всего расставаться, разыграем утро с&nbsp;игрушками и&nbsp;подберём короткое, понятное прощание.</p>
+</div>
+</article>
+<button class="topic" aria-expanded="false" aria-controls="anger"><span class="spot yarn"></span>Вспышки злости<span class="plus"></span></button>
+<article id="anger" hidden>
+<h3>Стоит выключить мультики, и&nbsp;в&nbsp;вас летят игрушки</h3>
+<div class="example">
+<p><strong>Почему так повторяется</strong>В&nbsp;разгар ссоры объяснения уже трудно услышать. Если каждый вечер всё заканчивается долгим спором, момент выключения экрана сам начинает вызывать напряжение.</p>
+<p><strong>Что будем делать</strong>Разберём минуту до&nbsp;вспышки. В&nbsp;игре потренируемся замечать злость и&nbsp;выражать её словами. С&nbsp;вами подберём способ обозначить границу и&nbsp;остановить опасные действия.</p>
+</div>
+</article>
+<button class="topic" aria-expanded="false" aria-controls="silence"><span class="spot music"></span>Подросток молчит<span class="plus"></span></button>
+<article id="silence" hidden>
+<h3>На любой вопрос о&nbsp;школе один ответ&nbsp;— «нормально»</h3>
+<div class="example">
+<p><strong>Почему так повторяется</strong>Чем меньше вы знаете, тем тревожнее и&nbsp;тем больше хочется расспрашивать. Подросток может слышать в&nbsp;вопросах недоверие и&nbsp;ещё больше закрываться.</p>
+<p><strong>Что будем делать</strong>Обсудим с&nbsp;подростком, о&nbsp;чём он готов говорить дома. С&nbsp;вами попробуем другой способ начать разговор и&nbsp;дать время на&nbsp;ответ, даже если он придёт завтра.</p>
+</div>
+</article>
+<details class="limit"><summary>С чем не работаю</summary>
+<p>Не провожу судебные экспертизы и&nbsp;не&nbsp;готовлю заключения для споров об&nbsp;опеке. Я&nbsp;психолог без медицинской лицензии. Не&nbsp;ставлю диагнозы, не&nbsp;назначаю лекарства. Если нужна помощь врача, объясню, к&nbsp;кому обратиться.</p></details>
+</section>
+<section class="how" id="work">
+<div class="wrap block">
+<h2>Как проходят встречи</h2>
+<ol class="steps">
+<li><span class="number">1</span><h3>Сначала с&nbsp;родителями</h3>
+<p>На&nbsp;первую встречу приходите без ребёнка. Разберём один трудный эпизод и&nbsp;решим, что хочется изменить. Я спрошу, что вы уже пробовали и&nbsp;когда было хоть немного легче.</p></li>
+<li><span class="number">2</span><h3>Знакомство с&nbsp;ребёнком</h3>
+<p>С&nbsp;младшими играем, рисуем, придумываем истории. С&nbsp;подростком обсуждаем, чего он сам ждёт от&nbsp;встреч. Иногда достаточно поработать только с&nbsp;родителями.</p></li>
+<li><span class="number">3</span><h3>Смотрим, что меняется</h3>
+<p>Каждые четыре встречи сверяемся с&nbsp;вами и&nbsp;ребёнком. Например, сколько вечеров за&nbsp;неделю удалось уснуть без страха. Если сдвигов нет, пересматриваем план.</p></li>
+</ol>
+<div class="privacy">
+<div><h3>Кто даёт согласие</h3>
+<p>До&nbsp;начала работы с&nbsp;ребёнком я&nbsp;заключаю договор с&nbsp;одним из&nbsp;родителей или другим законным представителем и&nbsp;получаю его письменное согласие. Если второй родитель против, жду, пока вы договоритесь. У&nbsp;самого ребёнка тоже спрашиваю, хочет&nbsp;ли он встречаться.</p></div>
+<div><h3>Что остаётся между нами</h3>
+<p>Я не&nbsp;пересказываю разговоры с&nbsp;ребёнком. С&nbsp;вами обсуждаю изменения и&nbsp;то, как помочь дома. Если узнаю об&nbsp;угрозе жизни или здоровью ребёнка или о&nbsp;нарушении его прав, обращусь в&nbsp;органы опеки. На&nbsp;учёт за&nbsp;обращение ко&nbsp;мне не&nbsp;ставят.</p></div>
+</div>
+</div>
+</section>
+<section id="about" class="wrap block split">
+<figure class="office">
+<img src="assets/cabinet.webp" width="1536" height="1024" loading="lazy" alt="Два кресла у окна, стол для рисования и низкая полка с игрушками">
+<figcaption>Мой кабинет на Петроградской стороне</figcaption>
+</figure>
+<div class="bio">
+<h2>Обо мне</h2>
+<p>Я работаю с&nbsp;детьми от&nbsp;4 до&nbsp;17&nbsp;лет и&nbsp;их родителями. Начинала в&nbsp;школе, с&nbsp;2018&nbsp;года веду частную практику. В&nbsp;кабинете всегда есть игрушки. Иногда ребёнку проще показать, каково зайцу в&nbsp;новой школе, чем рассказать о&nbsp;себе.</p>
+<details><summary>Образование и&nbsp;опыт</summary>
+<dl>
+<dt>Базовое образование</dt>
+<dd>Санкт-Петербургский государственный университет, факультет психологии. Специализация «Психология развития и&nbsp;дифференциальная психология».</dd>
+<dt>Семейная и&nbsp;игровая терапия</dt>
+<dd>Институт интегративной семейной терапии, базовый курс системного семейного консультирования. Международная школа психотерапии, курс «Игровая терапия, центрированная на&nbsp;ребёнке».</dd>
+<dt>Опыт</dt>
+<dd>С&nbsp;2012 по&nbsp;2018&nbsp;год работала школьным психологом. В&nbsp;частной практике консультирую детей, подростков и&nbsp;семьи.</dd>
+<dt>Супервизия и&nbsp;личная терапия</dt>
+<dd>Дважды в&nbsp;месяц обсуждаю работу с&nbsp;супервизором без имён и&nbsp;узнаваемых деталей. Сама прохожу личную терапию.</dd>
+</dl></details>
+<div class="check">
+<svg class="icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="2" width="17" height="23" rx="3"/><path d="M9 8h7M9 12h4"/><circle cx="20" cy="19" r="7" fill="var(--paper)"/><path d="m17 19 2 2 4-4"/></svg>
+<p><b>Как проверить диплом в&nbsp;ФИС ФРДО</b>Напишите мне, и&nbsp;я пришлю реквизиты диплома. На&nbsp;сайте Рособрнадзора выберите высшее образование, укажите вуз, фамилию и&nbsp;данные документа.</p>
+</div>
+</div>
+</section>
+<section class="youth" id="teen">
+<div class="wrap split">
+<div>
+<h2>Если ты подросток<br>и&nbsp;читаешь эту страницу</h2>
+<div class="help">
+<span class="spot music"></span>
+<div>Детский телефон доверия<strong>8-800-2000-122</strong>Бесплатно и&nbsp;анонимно по&nbsp;России</div>
+</div>
+</div>
+<div>
+<p>Даже если встречу предложили родители, ты сам решаешь, о&nbsp;чём говорить. Можно начать с&nbsp;того, что тебе не&nbsp;хотелось сюда идти. Можно пропустить вопрос.</p>
+<p>Мы заранее договоримся, что я&nbsp;скажу родителям. Пересказывать наш разговор я&nbsp;не&nbsp;буду. Если тебе или кому-то ещё грозит опасность или твои права нарушают, я&nbsp;обращусь за&nbsp;помощью. Объясню тебе, кому и&nbsp;что нужно сказать.</p>
+</div>
+</div>
+</section>
+<section class="wrap block split" id="cost">
+<div class="fee">
+<h2>Стоимость встречи</h2>
+<p class="rate">4&nbsp;500&nbsp;₽ за&nbsp;50&nbsp;минут</p>
+<p>С&nbsp;детьми и&nbsp;подростками встречаюсь очно в&nbsp;Петербурге, у&nbsp;метро «Петроградская». С&nbsp;родителями&nbsp;— в&nbsp;кабинете или по&nbsp;видеосвязи. Цена одинаковая.</p>
+<p>Об&nbsp;отмене или переносе прошу предупредить минимум за&nbsp;24&nbsp;часа. Если ребёнок внезапно заболел, напишите, как только сможете. Подберём другое время.</p>
+</div>
+<div class="contacts" id="contacts">
+<h2>Записаться</h2>
+<p>Можно написать без звонка. Достаточно указать возраст ребёнка и&nbsp;удобное время для встречи.</p>
+<a role="link" tabindex="0" class="contact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3 2 11l7 2 2 7 3-4 5 4Z"/><path d="m9 13 9-6-6 7 2 2"/></svg>Telegram<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+<a role="link" tabindex="0" class="contact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Электронная почта<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+<a role="link" tabindex="0" class="contact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M3 21a9 8 0 0 1 18 0"/></svg>Профиль на b17.ru<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+</div>
+</section>
+</main>
+<footer class="wrap footer">
+<span>© Анна Левина · Самозанятая · Санкт-Петербург</span>
+<a href="#top">Наверх <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V2m-8 8 8-8 8 8"/></svg></a>
+</footer>
+<script>
+const menu = document.querySelector('.menu');
+const nav = document.getElementById('navigation');
+function showMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+}
+menu.addEventListener('click', () => showMenu(!nav.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) showMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    showMenu(false);
+    menu.focus();
+  }
+});
+const topics = [...document.querySelectorAll('.topic')];
+const mobile = matchMedia('(max-width:760px)');
+mobile.addEventListener('change', () => {
+  if (!mobile.matches && topics.every(topic => topic.getAttribute('aria-expanded') === 'false')) {
+    topics[0].click();
+  }
+});
+matchMedia('(max-width:1000px)').addEventListener('change', () => showMenu(false));
+topics.forEach(button => button.addEventListener('click', () => {
+  const narrow = mobile.matches;
+  const collapse = button.getAttribute('aria-expanded') === 'true';
+  if (collapse && !narrow) return;
+  const before = button.getBoundingClientRect().top;
+  topics.forEach(topic => {
+    const open = topic === button && !collapse;
+    topic.setAttribute('aria-expanded', String(open));
+    document.getElementById(topic.getAttribute('aria-controls')).hidden = !open;
+  });
+  if (narrow && !collapse) {
+    const after = button.getBoundingClientRect().top;
+    if (after < 0 || after > innerHeight * .42) {
+      button.scrollIntoView({block:'start',behavior:after < 0 ? 'instant' : 'smooth'});
+    } else if (before > 0 && after !== before) {
+      window.scrollBy({top:after - Math.min(before, 32),behavior:'instant'});
+    }
+  }
+}));
+</script>
+</body>
+</html>

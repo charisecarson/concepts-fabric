@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мария Левина — психолог в Санкт-Петербурге и онлайн</title>
+<meta name="description" content="Индивидуальные встречи со взрослыми. Самооценка, границы, отношения и свои желания. Приём в Санкт-Петербурге и онлайн.">
+<link rel="icon" href="assets/flower.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Manrope;src:url("assets/manrope.woff") format("woff");font-display:swap}
+@font-face{font-family:Manrope;src:url("assets/manrope-bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Cormorant;src:url("assets/cormorant-garamond.woff") format("woff");font-display:swap}
+@font-face{font-family:Caveat;src:url("assets/caveat.woff") format("woff");font-display:swap}
+:root{
+ --paper:#fffbf5;--blush:#f7e6e4;--ink:#38282a;--wine:#8d3049;--dark:#6e1f36;
+ --muted:#665054;--line:#dabeBC;--serif:Cormorant,Georgia,serif;--hand:Caveat,cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Manrope,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,figure{margin:0}
+h1,h2,h3{font:400 1em/1.03 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:clamp(48px,4.65vw,68px)}
+p{text-wrap:pretty;max-width:68ch}
+img,svg{display:block}
+svg{flex:none}
+a,summary,button{color:inherit;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+button{border:0;background:transparent;font:inherit;padding:0}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #315366;outline-offset:5px}
+a:hover,summary:hover,button:hover{color:var(--wine)}
+a:active,summary:active,button:active{color:#5b1529}
+::selection{background:#e9c0c4;color:#411d29}
+.wrap{width:min(84%,1200px);margin-inline:auto}
+.icon{width:23px;height:23px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+.action{display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:0 30px;min-height:60px;border-radius:80px;background:var(--wine);color:white;border:1px solid var(--wine);font-weight:700;font-size:17px}
+.action:hover{background:var(--dark);border-color:var(--dark);color:white}
+.action:active{background:#56152a;color:white}
+.outline{background:transparent;color:var(--wine);min-height:46px;font-size:16px;padding:0 22px;gap:14px}
+.outline:hover{background:var(--wine)}
+.outline:active{background:var(--dark)}
+.outline .icon{width:20px}
+header{position:relative;z-index:3}
+.bar,.brand,nav{display:flex;align-items:center}
+.bar{min-height:96px;justify-content:space-between;gap:26px}
+.brand{gap:10px;font:32px/1 var(--hand);color:var(--wine);white-space:nowrap;letter-spacing:-.04em}
+.brand img{width:46px}
+.brand span{transform:rotate(-4deg)}
+nav{gap:clamp(24px,3.15vw,54px);font-size:16px}
+nav a{padding:12px 0}
+.menu{display:none}
+.hero{position:relative;overflow:clip}
+.hero::after,.contact::before{content:"";display:block;height:clamp(48px,5.4vw,96px);background:url("assets/wave.svg") center bottom/100% 100% no-repeat;margin-bottom:-1px}
+.intro{display:grid;grid-template-columns:51% 46%;justify-content:space-between;align-items:center;padding-block:34px 46px}
+.bio{z-index:1}
+.eyebrow{display:flex;align-items:center;gap:13px;font-size:16px;letter-spacing:.09em;text-transform:uppercase;color:var(--wine)}
+.eyebrow::before{content:"";width:38px;height:1px;background:currentColor}
+h1{font-size:min(7.43vw,106px);line-height:1.14;letter-spacing:-.055em;margin:13px 0 22px -4px}
+.lead{font-size:clamp(21px,1.73vw,25px);line-height:1.48;letter-spacing:-.02em;max-width:23em}
+.facts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin:30px 0 36px}
+.fact{display:flex;align-items:center;gap:9px;font-size:17px}
+.fact .icon{color:var(--wine);width:21px}
+
+.portrait{position:relative;isolation:isolate;aspect-ratio:1/1.038;width:96%;margin-left:1%}
+.photo,.portrait::before{width:100%;height:100%;border-radius:53% 47% 48% 52% / 55% 50% 50% 45%}
+.portrait::before{content:"";position:absolute;z-index:-2;right:-5%;bottom:-2%;background:#f3d8d7;transform:rotate(24deg);border-radius:53% 47% 58% 42% / 51% 53% 47% 49%}
+.photo{object-fit:cover;object-position:50% 21%}
+.flower,.rays,.loop{position:absolute;pointer-events:none}
+.flower{width:36%;left:-13%;bottom:-3%;transform:rotate(-15deg);clip-path:polygon(0 0,100% 0,100% 50%,79% 50%,79% 100%,0 100%)}
+.rays{width:13%;right:1%;top:1%}
+.loop{width:126.51%;bottom:0;left:61%;z-index:-1}
+.topics{background:var(--blush);padding:35px 0 76px}
+.title{display:flex;align-items:center;justify-content:center;gap:18px;text-align:center;margin-bottom:46px}
+.title img{width:56px;transform:rotate(9deg);margin-top:-26px}
+.choices{display:grid;grid-template-columns:44% 51%;justify-content:space-between;align-items:start;grid-template-rows:repeat(5,auto);align-content:center}
+.topic{grid-column:1;width:100%;display:flex;justify-content:flex-start;align-items:center;gap:19px;text-align:left;min-height:78px;padding:14px 6px;font-size:clamp(18px,1.49vw,22px);letter-spacing:-.025em;border-bottom:1px solid var(--line);height:100%;line-height:1.35}
+.topic:first-child{border-top:1px solid var(--line)}
+.topic .sketch{width:40px;height:41px;flex:none;color:var(--wine);stroke-width:1.65}
+.topic .icon:last-child{margin-left:auto;color:var(--wine)}
+.topic[aria-expanded=true]{color:var(--wine);-webkit-text-stroke:.45px;border-color:var(--wine)}
+.topic:hover{color:#761936;background-color:#f4dbdb}
+.topic:active{background-color:#f0d3d4}
+.answer{grid-area:1/2/6/3;position:relative;align-self:stretch;background:var(--paper);padding:34px 42px;border-radius:32px;min-height:412px;animation:appear .26s ease-out}
+.answer h3{font-size:clamp(32px,2.6vw,38px);line-height:1.08;letter-spacing:-.025em;text-wrap:pretty}
+.answer p{font-size:17px;line-height:1.5}
+.answer h4{color:var(--wine);font-size:16px;letter-spacing:.005em;margin:20px 0 4px}
+.limit{display:grid;grid-template-columns:44% 51%;justify-content:space-between;margin-top:36px;border-top:1px solid var(--line);padding-top:28px}
+.limit h3{font-size:34px;letter-spacing:-.02em}
+.limit p{font-size:16px;color:var(--muted)}
+.about{display:grid;grid-template-columns:45% 48.5%;justify-content:space-between;align-items:center;padding-block:105px}
+.studio{position:relative}
+.studio img:first-child{width:100%;aspect-ratio:1.1;object-fit:cover;object-position:40% center;border-radius:48% 48% 24px 24px / 43% 43% 24px 24px}
+.studio .rays{left:2%;top:3%;transform:rotate(-77deg)}
+.about h2{margin-bottom:22px}
+.about p+p{margin-top:14px}
+details{margin:26px 0 18px;border-block:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;list-style:none;font-weight:700;font-size:19px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:21px;height:21px;background:linear-gradient(var(--wine) 0 0) center/100% 1.6px no-repeat,linear-gradient(var(--wine) 0 0) center/1.6px 100% no-repeat;transition:transform .22s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+.training{font-size:16px;padding:0 0 22px;animation:appear .2s ease-out}
+.training b{display:block;color:var(--wine);margin-bottom:3px}
+.check{display:flex;align-items:flex-start;gap:13px;font-size:16px;color:var(--wine)}
+.check svg{margin-top:2px}
+.check strong{display:block}
+@keyframes appear{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.process{border-top:1px solid var(--line);padding:72px 0 78px}
+.process .title{margin-bottom:38px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);padding:0;gap:5%;list-style:none}
+.steps li{position:relative}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:80px;right:0;top:31px;height:1px;background:var(--line)}
+.number{display:grid;place-items:center;width:60px;height:60px;background:center/contain no-repeat url("assets/circle.svg");color:var(--wine);font:38px/1 var(--hand)}
+.steps h3{font-size:35px;margin:20px 0 14px;letter-spacing:-.025em}
+.steps p{font-size:16px}
+.progress{display:flex;gap:32px;align-items:center;justify-content:center;margin-top:44px}
+.progress img{width:115px;clip-path:polygon(19% 0,100% 0,100% 100%,0 100%,0 40%,19% 40%);mix-blend-mode:multiply}
+.progress p{max-width:62ch}
+.progress b{color:var(--wine)}
+.cost{border-top:1px solid var(--line);display:grid;grid-template-columns:45% 49%;align-items:center;justify-content:space-between;padding-block:70px}
+.cost-heading{display:flex;align-items:center;gap:28px}
+.cost-heading img{width:32%;mix-blend-mode:multiply}
+.rate{display:flex;align-items:baseline;gap:18px;color:var(--wine);margin-bottom:10px}
+.rate strong{font:52px/1 var(--serif);letter-spacing:-.035em;font-variant-numeric:lining-nums}
+.rate span{font-size:20px}
+.policy{margin-top:14px;color:var(--muted);font-size:16px}
+.contact{background:var(--blush);text-align:center}
+.contact::before{background-color:var(--paper);margin-bottom:0}
+.contact .wrap{padding-top:44px;padding-bottom:62px}
+.contact p{margin:18px auto 28px;max-width:44ch}
+.links{display:flex;align-items:center;gap:18px;justify-content:center}
+.links a{min-height:54px;font-size:17px;gap:12px;padding:0 26px}
+.links .b17{display:flex;align-items:center;padding:0 6px;gap:5px;font-weight:700;color:var(--wine);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.links .b17:hover{color:var(--dark);text-decoration-thickness:2px}
+.contact .note{font:28px/1.2 var(--hand);transform:rotate(-3deg);width:fit-content;color:var(--wine);margin:24px auto 0}
+footer{background:var(--blush)}
+.foot{padding-block:24px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted)}
+.foot a{display:flex;align-items:center;gap:9px}
+.foot .icon{width:18px;transform:rotate(-90deg)}
+@media(max-width:1199px){
+ .wrap{width:88%}
+ .facts{gap:12px 18px}
+ .fact{font-size:16px;gap:6px}
+ .bar{gap:20px}
+ .brand{font-size:29px}
+ .brand img{width:40px}
+ nav{gap:22px}
+ .answer{padding:30px}
+ .steps h3{font-size:31px}
+ .intro{padding-block:30px 48px}
+}
+@media(max-width:980px){
+ .wrap{width:90%}
+ .menu{order:3;display:grid;place-items:center;width:44px;height:44px;color:var(--wine);margin-right:-7px}
+ .menu .icon{width:29px;height:29px}
+ .bar{min-height:78px;gap:16px}
+ .bar .action{margin-left:auto}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;padding:10px 5% 24px;background:var(--paper);box-shadow:0 16px 16px -16px #4012232b;border-bottom:1px solid var(--line);animation:appear .2s}
+ nav.open{display:grid;gap:0}
+ nav a{border-top:1px solid var(--line)}
+ .eyebrow{font-size:14px;letter-spacing:.055em}
+ .lead{font-size:19px}
+ h1{font-size:7.9vw;margin-bottom:15px}
+ .facts{margin:20px 0 24px}
+ .intro{grid-template-columns:52% 44%}
+ .portrait{width:100%;aspect-ratio:1/1.16;margin:0}
+ .flower{width:38%;left:-12%;bottom:-7%}
+ .answer p{font-size:16px}
+ .topic{gap:12px}
+ .topic .sketch{width:34px}
+ .topic .icon:last-child{width:19px}
+ .answer{padding:26px}
+ .about{padding-block:72px;grid-template-columns:41% 53%}
+ .studio img:first-child{aspect-ratio:.78}
+ .steps{gap:3%}
+ .steps h3{font-size:29px}
+ .cost-heading{gap:14px}
+}
+@media(max-width:759px){
+ body{font-size:16px}
+ .wrap{width:min(calc(100% - 40px),540px)}
+ .bar{min-height:68px;gap:10px}
+ .brand{font-size:25px;gap:5px}
+ .brand img{width:34px}
+ .bar .action{padding:0 13px;min-height:37px;font-size:14px;gap:6px}
+ .bar .action .icon{width:16px}
+ .menu{width:40px}
+ .intro,.choices,.limit,.about,.cost{display:flex;flex-direction:column}
+ .intro{padding:14px 0 30px}
+ .portrait{order:-1;width:min(76%,332px);aspect-ratio:1/.99;margin:0 0 32px}
+ .flower{left:-12%;bottom:-5%;width:36%}
+ .loop{width:123%;bottom:2%;left:61%}
+ .rays{right:-2%;top:0}
+ .bio{width:100%;text-align:center}
+ .eyebrow{justify-content:center;font-size:14px;gap:9px}
+ .eyebrow::before,.eyebrow::after{content:"";width:21px;height:1px;background:currentColor}
+ h1{font-size:min(15.4vw,82px);margin:6px 0 12px}
+ .lead{font-size:18px;line-height:1.48;margin-inline:auto;max-width:22em;text-wrap:balance}
+ .facts{justify-content:center;flex-direction:column;gap:7px;margin:19px auto 23px}
+ .fact{gap:8px}
+ .fact .icon{width:19px;height:19px}
+ .bio .action{width:100%;min-height:55px;font-size:16px;gap:16px}
+ h2{font-size:clamp(42px,11.7vw,54px)}
+ .hero::after,.contact::before{height:36px}
+ .topics{padding:32px 0 46px}
+ .title{gap:9px;margin-bottom:28px}
+ .title img{width:37px;margin-top:-20px}
+ .topic{height:auto;min-height:67px;font-size:17px;padding:13px 0;gap:11px}
+ .topic .icon:last-child{transform:rotate(90deg);width:20px}
+ .topic[aria-expanded=true] .icon:last-child{transform:rotate(-90deg)}
+ .topic .sketch{height:36px;width:34px}
+ .answer{border-radius:19px;padding:22px;min-height:0;margin:14px 0 6px}
+ .answer h3{font-size:30px}
+ .answer h4{margin:16px 0 4px}
+ .limit{margin-top:31px;padding-top:0;border:none;gap:10px}
+ .limit h3{font-size:30px}
+ .about{padding-block:60px}
+ .studio{margin-bottom:30px;width:100%}
+ .studio img:first-child{aspect-ratio:1.26;border-radius:48% 48% 16px 16px / 48% 48% 16px 16px}
+ .about h2{margin-bottom:16px}
+ summary{font-size:17px}
+ .check{gap:10px;font-size:15px}
+ .process{padding-block:48px}
+ .process .title{margin-bottom:32px}
+ .steps{grid-template-columns:auto;gap:27px}
+ .steps li{padding-left:65px}
+ .steps li:not(:last-child)::before{inset:57px auto -18px 23px;height:auto;width:1px}
+ .number{position:absolute;left:0;top:-4px;width:48px;height:48px;font-size:31px}
+ .steps h3{margin:0 0 9px;font-size:30px}
+ .progress{gap:10px;flex-direction:column;align-items:flex-start;margin-top:31px}
+ .progress img{display:none}
+ .progress b{display:block;margin-bottom:4px}
+ .progress br{display:none}
+ .cost{padding-block:46px;align-items:start;gap:16px;position:relative}
+ .cost-heading img{width:28%;position:absolute;right:0;top:40px}
+ .rate{gap:12px;align-items:baseline}
+ .rate strong{font-size:40px}
+ .rate span{font-size:17px}
+ .contact .wrap{padding:36px 0 44px}
+ .contact p{margin:18px auto 24px}
+ .links{flex-direction:column;gap:12px}
+ .links .action{width:100%;font-size:16px}
+ .links .b17{min-height:44px;font-size:16px}
+ .contact .note{font-size:26px;margin-top:12px}
+ .foot{padding:20px 0;gap:12px}
+ .foot span{max-width:21ch}
+ .foot .sep{display:none}
+ .foot .status{display:block}
+}
+@media(max-width:365px){
+ .wrap{width:calc(100% - 32px)}
+ .brand{font-size:22px}
+ .bar .action{padding:0 10px}
+ .bar .action .icon,.title img{display:none}
+ .bar{gap:6px}
+ .eyebrow{letter-spacing:.025em}
+ .topic{font-size:16px}
+ .cost-heading img{width:23%}
+ .links .action{padding-inline:12px}
+}
+</style>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+ <symbol viewBox="0 0 24 24" id="arrow"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol viewBox="0 0 24 24" id="diagonal"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol viewBox="0 0 24 24" id="pin"><path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+ <symbol viewBox="0 0 24 24" id="clock"><circle cx="12" cy="12" r="9.6"/><path d="M12 6.4v6l4 2"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#top"><img src="assets/flower.svg" alt=""><span>Мария Левина</span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">
+   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+  </button>
+  <nav id="nav" aria-label="Разделы страницы">
+   <a href="#topics">С чем приходят</a>
+   <a href="#about">Обо мне</a>
+   <a href="#process">Как я работаю</a>
+   <a href="#cost">Стоимость</a>
+  </nav>
+  <a class="action outline" href="#contact">Связаться<svg aria-hidden="true" class="icon"><use href="#diagonal"/></svg></a>
+ </div>
+</header>
+<main>
+ <section class="hero" aria-labelledby="name">
+  <div class="wrap intro">
+   <div class="bio">
+    <p class="eyebrow">Психолог · Гештальт-подход</p>
+    <h1 id="name">Мария Левина</h1>
+    <p class="lead">Помогаю перестать быть «удобной», говорить о своих желаниях и отказывать без чувства вины.</p>
+    <div class="facts">
+     <span class="fact"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Санкт-Петербург и онлайн</span>
+     <span class="fact"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>50 минут  ·  5 000 ₽</span>
+    </div>
+    <a class="action" href="#contact">Записаться на встречу<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+   <figure class="portrait">
+    <img class="photo" src="assets/maria.webp" width="1122" height="1402" fetchpriority="high" alt="Мария Левина улыбается, сидя в кресле у окна">
+    <img class="rays" src="assets/rays.svg" alt="">
+    <img class="flower" src="assets/cosmos.webp" alt="">
+    <img class="loop" src="assets/loop.svg" alt="">
+   </figure>
+  </div>
+ </section>
+ <section class="topics" id="topics" aria-labelledby="queries">
+  <div class="wrap">
+   <div class="title"><h2 id="queries">С чем приходят</h2><img src="assets/heart.svg" alt=""></div>
+   <div class="choices">
+    <button type="button" class="topic" id="t1" aria-controls="a1" aria-expanded="true">
+     <svg class="icon sketch" viewBox="0 0 48 48" aria-hidden="true"><path d="M21 37C4 28 1 8 13 9c6 0 9 6 10 11C30 1 44 6 42 17c-2 10-13 21-22 25M9 27c3 5 8 9 14 12M30 17l2-4m2 7 4-3"/></svg>
+     Устала быть «удобной»
+     <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+    <article class="answer" id="a1" aria-labelledby="t1">
+     <h3>Сначала говорю «да», а потом злюсь на себя</h3>
+     <h4>Почему так повторяется</h4>
+     <p>Коллега просит подменить её в выходной. Согласиться проще, чем выдержать чужое недовольство. На минуту становится легче, а вечером обидно за свои планы.</p>
+     <h4>Что делаем на встрече</h4>
+     <p>Находим момент, когда вы уже хотите отказать, но по привычке соглашаетесь. Тренируемся брать паузу. Примеряем фразу «Я посмотрю свои планы и отвечу вечером».</p>
+    </article>
+    <button type="button" class="topic" id="t2" aria-controls="a2" aria-expanded="false">
+     <svg class="icon sketch" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 7C7 2-2 30 11 38c15 10 24-29 6-31M31 11C18 12 14 39 29 41S51 10 31 11M24 4l-1 7m1 5-1 6m0 6-1 6m0 5-1 5"/></svg>
+     Трудно отстаивать границы
+     <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+    <article class="answer" id="a2" aria-labelledby="t2" hidden>
+     <h3>Не знаю, как сказать, что со мной так нельзя</h3>
+     <h4>Почему так повторяется</h4>
+     <p>Мама снова комментирует вашу внешность. Вы отшучиваетесь, чтобы не поссориться. Она смеётся вместе с вами и продолжает, а вы всё реже берёте трубку.</p>
+     <h4>Что делаем на встрече</h4>
+     <p>Уточняем, где именно вам становится неуютно. Подбираем слова, которые звучат по-вашему, и репетируем разговор. Обсуждаем, что вы сделаете, если просьбу не услышат.</p>
+    </article>
+    <button type="button" class="topic" id="t3" aria-controls="a3" aria-expanded="false">
+     <svg class="icon sketch" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 30c-5 1-14-2-12-13S26 1 32 9s1 20-8 21ZM19 30l-5 10c-1 3 4 5 6 2l5-12m-7-10 7-8m-5 12 9-11M36 6l2-4m1 9 5-3m-4 8 5 1"/></svg>
+     Постоянно сомневаюсь в себе
+     <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+    <article class="answer" id="a3" aria-labelledby="t3" hidden>
+     <h3>Одна ошибка перечёркивает всё, что получилось</h3>
+     <h4>Почему так повторяется</h4>
+     <p>Похвалу легко объяснить вежливостью, а замечание кажется точной оценкой вас целиком. Так даже после удачного проекта уверенности в себе не прибавляется.</p>
+     <h4>Что делаем на встрече</h4>
+     <p>Берём недавний разговор и отделяем то, что вам сказали, от того, что вы додумали о себе. Ищем ваши собственные критерии хорошей работы.</p>
+    </article>
+    <button type="button" class="topic" id="t4" aria-controls="a4" aria-expanded="false">
+     <svg class="icon sketch" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 34C-5 15 19 4 28 23c10 21 23 2 14-8-8-10-16 3-21 12s-10 14-15 6m9-2C27 10 30 9 37 11M7 15l-1-6m5 4 5-8"/></svg>
+     В отношениях всё по кругу
+     <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+    <article class="answer" id="a4" aria-labelledby="t4" hidden>
+     <h3>Хочу близости, а разговор снова заканчивается ссорой</h3>
+     <h4>Почему так повторяется</h4>
+     <p>Вы скучаете, но вместо просьбы побыть вместе вырывается «ты опять в телефоне». Партнёр замолкает. Чем дольше он молчит, тем сильнее хочется достучаться.</p>
+     <h4>Что делаем на встрече</h4>
+     <p>Восстанавливаем один такой вечер по шагам. Замечаем, как тоска переходит в упрёк. Пробуем прямо попросить о том, чего вам в тот вечер не хватало.</p>
+    </article>
+    <button type="button" class="topic" id="t5" aria-controls="a5" aria-expanded="false">
+     <svg class="icon sketch" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42C26 32-1 22 8 11c6-8 19-2 17 5-2 6-10 1-6-2 7-6 17 10 10 24M25 33l4 7 6-6M38 4c-1 6-1 9-7 11 5 0 7 1 8 7 0-5 2-8 6-9-5-1-6-3-7-9"/></svg>
+     Не понимаю, чего хочу
+     <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+    <article class="answer" id="a5" aria-labelledby="t5" hidden>
+     <h3>Все планы на выходные зависят от других</h3>
+     <h4>Почему так повторяется</h4>
+     <p>Если годами сначала спрашивать, чего хотят близкие, ответ «мне всё равно» становится привычным. Даже когда вечер свободен, трудно придумать, чем себя порадовать.</p>
+     <h4>Что делаем на встрече</h4>
+     <p>Начинаем с небольшого выбора. Представляем два варианта вечера и замечаем, где появляется интерес, а где звучит «надо». Вы решаете, что попробовать на неделе.</p>
+    </article>
+   </div>
+   <div class="limit">
+    <h3>С чем не работаю</h3>
+    <p>Я психолог, не врач. Не ставлю диагнозы и не назначаю лечение. Не веду пары, не работаю с детьми и зависимостями.</p>
+   </div>
+  </div>
+ </section>
+ <section class="wrap about" id="about" aria-labelledby="about-title">
+  <figure class="studio">
+   <img src="assets/office.webp" alt="Мария с блокнотом в кабинете в Петербурге">
+   <img class="rays" src="assets/rays.svg" alt="">
+  </figure>
+  <div>
+   <h2 id="about-title">Немного обо мне</h2>
+   <p>Я Мария, мне 38 лет. Семь лет веду частную практику. Встречаюсь со взрослыми один на один в Петербурге и онлайн.</p>
+   <p>Основа моей работы — гештальт. Мы замечаем, что происходит прямо во время разговора. Бывает, я что-то предлагаю, вы киваете, но внутри уже звучит «нет». Здесь можно передумать и сказать мне об этом.</p>
+   <p>Иногда я добавляю упражнения из других подходов. Сначала объясняю, зачем они нужны. От любого упражнения можно отказаться.</p>
+   <details>
+    <summary>Образование и опыт</summary>
+    <div class="training">
+     <p><b>Высшее образование</b>Санкт-Петербургский государственный университет, бакалавриат «Психология», 2012 год.</p>
+     <p><b>Подготовка в методе</b>Программа «Московский гештальт институт», базовый курс «Теория и практика гештальт-терапии», I и II ступени, 2016–2021 годы. Консультирую с 2019 года.</p>
+     <p><b>Супервизия и личная терапия</b>Дважды в месяц разбираю свою работу на супервизии, без имён и узнаваемых деталей. Регулярно хожу к своему психологу.</p>
+    </div>
+   </details>
+   <div class="check">
+    <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2 3 5v6c0 5 4 9 9 11 5-2 9-6 9-11V5L12 2Zm-4 9 3 3 5-6"/></svg>
+    <p><strong>Как проверить диплом в ФИС ФРДО</strong>Напишите мне, и я пришлю реквизиты диплома СПбГУ. На сайте Рособрнадзора выберите «Высшее образование» и введите данные в форму поиска.</p>
+   </div>
+  </div>
+ </section>
+ <section class="wrap process" id="process" aria-labelledby="process-title">
+  <div class="title"><h2 id="process-title">Как я работаю</h2></div>
+  <ol class="steps">
+   <li><span class="number" aria-hidden="true">1</span>
+    <h3>Знакомимся</h3>
+    <p>Можно сразу записаться или сначала бесплатно созвониться на 15 минут. Это время для знакомства и вопросов о методе. Терапию на созвоне не начинаем.</p>
+   </li>
+   <li><span class="number" aria-hidden="true">2</span>
+    <h3>Договариваемся</h3>
+    <p>На первой встрече обсуждаем, что вы хотите изменить и как это заметите. Проговариваем условия конфиденциальности, оплату и частоту встреч.</p>
+   </li>
+   <li><span class="number" aria-hidden="true">3</span>
+    <h3>Пробуем по-другому</h3>
+    <p>Обычно встречаемся раз в неделю. Разбираем конкретные ситуации и пробуем новые способы ответить, попросить или отказать. Завершить работу можно в любой момент.</p>
+   </li>
+  </ol>
+  <div class="progress">
+   <img src="assets/hand.webp" alt="">
+   <p><b>Как замечаем изменения</b><br>Каждые 4–5 встреч возвращаемся к вашей цели. Удалось ли отказать коллеге? Как вы себя чувствовали потом? Если изменений нет, вместе решаем, что поменять в работе.</p>
+  </div>
+ </section>
+ <section class="wrap cost" id="cost" aria-labelledby="cost-title">
+  <div class="cost-heading"><img src="assets/chair.webp" alt=""><h2 id="cost-title">Стоимость</h2></div>
+  <div>
+   <div class="rate"><strong>5 000 ₽</strong><span>за 50 минут</span></div>
+   <p>В кабинете у метро «Чернышевская» или по видеосвязи.</p>
+   <p class="policy">Отменить или перенести встречу бесплатно можно за 24 часа или раньше. Если до начала меньше суток, нужно оплатить полную стоимость.</p>
+  </div>
+ </section>
+ <section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+   <h2 id="contact-title">Давайте знакомиться</h2>
+   <p>Напишите, где вам удобнее встретиться — в кабинете или онлайн. Я предложу время для знакомства или первой встречи.</p>
+   <div class="links">
+    <a class="action" role="link" tabindex="0" aria-disabled="true">
+     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="stroke:none;fill:currentColor"><path d="M2.4 10.5 20.6 3c1.1-.38 1.65.3 1.39 1.54l-3.2 15.33c-.27 1.12-1.02 1.35-1.95.73l-5.38-4.01-2.59 2.52c-.35.34-.61.62-1.18.62l.39-5.49 9.99-9.03c.42-.38-.1-.61-.65-.26L5.06 12.74l-3.14-.99c-1.08-.35-.75-.85.48-1.25Z"/></svg>
+     Telegram
+    </a>
+    <a class="action outline" role="link" tabindex="0" aria-disabled="true">
+     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+     maria@levina-psy.ru
+    </a>
+    <a class="b17" role="link" tabindex="0" aria-disabled="true">Профиль на b17.ru<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+   </div>
+   <p class="note">Можно написать без звонка</p>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="wrap foot">
+  <span>© Мария Левина <span class="sep"> · </span> <span class="status">Самозанятая</span></span>
+  <a href="#top">Наверх<svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+ </div>
+</footer>
+<script>
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('nav');
+const mobile = window.matchMedia('(max-width: 759px)');
+const topics = [...document.querySelectorAll('.topic')];
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+  menu.querySelector('path').setAttribute('d', open ? 'M5 5l14 14M19 5 5 19' : 'M3 8h18M3 16h18');
+}
+menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target) && nav.classList.contains('open')) toggleMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+document.addEventListener('focusin', e => {
+  if (!e.target.closest('header') && nav.classList.contains('open')) toggleMenu(false);
+});
+window.matchMedia('(max-width: 980px)').addEventListener('change', () => toggleMenu(false));
+function selectTopic(selected) {
+  for (const button of topics) {
+    button.setAttribute('aria-expanded', String(button === selected));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = button !== selected;
+  }
+}
+topics.forEach(button => button.addEventListener('click', () => {
+  const close = mobile.matches && button.getAttribute('aria-expanded') === 'true';
+  selectTopic(close ? null : button);
+  if (mobile.matches && button.getBoundingClientRect().top < 0) button.scrollIntoView({block:'start'});
+}));
+mobile.addEventListener('change', () => {
+  if (!mobile.matches && !topics.some(b => b.getAttribute('aria-expanded') === 'true')) selectTopic(topics[0]);
+});
+</script>
+</body>
+</html>

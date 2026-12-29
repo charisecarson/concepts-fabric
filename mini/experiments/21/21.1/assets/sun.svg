@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 159">
+<defs>
+<filter id="p" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="3" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 .95  1.5 1.8 0 0 -1.48" result="c"/>
+<feComposite in="c" in2="d" operator="atop"/>
+</filter></defs>
+<g filter="url(#p)">
+<path d="M83 37C113 36 126 61 123 83C119 112 102 124 76 122C54 121 35 105 35 80C35 59 48 35 83 37" fill="#ffb727"/>
+<path d="M78 25L76 4M97 28L107 8M114 36L127 21M128 52L149 41M133 71L155 69M135 92L151 97M125 110L144 122M110 124L121 144M91 133L94 155M69 133L65 151M50 126L40 144M32 111L15 123M23 92L5 98M22 71L5 68M30 52L12 42M42 36L28 20M59 27L51 10" stroke="#ef9e21" stroke-width="5.4" stroke-linecap="round" fill="none"/>
+</g></svg>
