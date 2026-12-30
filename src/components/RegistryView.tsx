@@ -22,11 +22,11 @@ const STATUS_LABELS: Record<ConceptStatus, string> = {
 };
 
 const STATUS_COLORS: Record<ConceptStatus, string> = {
-  published: 'text-[#1f4d3a] font-medium',
-  sold: 'text-[#7c4a12] font-medium',
-  ready: 'text-[#1d4f6b] font-medium',
-  draft: 'text-[#5c5a54]',
-  idea: 'text-[#7c7971]',
+  published: 'text-[#15803D] font-medium',
+  sold: 'text-[#B45309] font-medium',
+  ready: 'text-[#0369A1] font-medium',
+  draft: 'text-[#52525B]',
+  idea: 'text-[#71717A]',
 };
 
 export function RegistryView({
@@ -49,19 +49,19 @@ export function RegistryView({
   return (
     <div className="space-y-6">
       {/* Clean Page Header with Sub-View Switch */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e6e4de] pb-5">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E4E4E7] pb-5">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#1c1b19]">
+          <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#111113]">
             Реестр и прогресс
           </h1>
-          <p className="text-sm text-[#5c5a54] mt-1">
+          <p className="text-xs text-[#71717A] mt-1.5">
             Учёт готовых, рабочих и проданных концептов, а также заметки по отладке промптов.
           </p>
         </div>
 
         <div className="flex items-center gap-3 flex-wrap">
           <div
-            className="inline-flex p-1 bg-[#f0eee8] rounded-lg gap-0.5"
+            className="inline-flex p-0.5 bg-[#F4F4F5] border border-[#E4E4E7] rounded-md gap-0.5"
             role="group"
             aria-label="Раздел реестра"
           >
@@ -69,10 +69,10 @@ export function RegistryView({
               type="button"
               onClick={() => setSection('concepts')}
               aria-pressed={section === 'concepts'}
-              className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-[5px] transition-colors whitespace-nowrap cursor-pointer ${
                 section === 'concepts'
-                  ? 'bg-white text-[#1c1b19] shadow-2xs'
-                  : 'text-[#5c5a54] hover:text-[#1c1b19]'
+                  ? 'bg-white text-[#111113] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                  : 'text-[#52525B] hover:text-[#111113]'
               }`}
             >
               Концепты ({registry.length})
@@ -81,10 +81,10 @@ export function RegistryView({
               type="button"
               onClick={() => setSection('retro')}
               aria-pressed={section === 'retro'}
-              className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-[5px] transition-colors whitespace-nowrap cursor-pointer ${
                 section === 'retro'
-                  ? 'bg-white text-[#1c1b19] shadow-2xs'
-                  : 'text-[#5c5a54] hover:text-[#1c1b19]'
+                  ? 'bg-white text-[#111113] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                  : 'text-[#52525B] hover:text-[#111113]'
               }`}
             >
               Журнал отладки ({retrospective.length})
@@ -94,20 +94,20 @@ export function RegistryView({
           <button
             type="button"
             onClick={() => onNavigate('map')}
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#1f4d3a] hover:underline whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#52525B] hover:text-[#111113] transition-colors whitespace-nowrap cursor-pointer"
           >
             Карта папок
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
-      </div>
+      </header>
 
       {section === 'concepts' ? (
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
               <div
-                className="inline-flex p-1 bg-[#f0eee8] rounded-lg gap-0.5"
+                className="inline-flex p-0.5 bg-[#F4F4F5] border border-[#E4E4E7] rounded-md gap-0.5"
                 role="group"
                 aria-label="Фильтр по статусу"
               >
@@ -125,10 +125,10 @@ export function RegistryView({
                     type="button"
                     onClick={() => setStatusFilter(val)}
                     aria-pressed={statusFilter === val}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`px-3 py-1.5 text-xs font-medium rounded-[5px] transition-colors cursor-pointer whitespace-nowrap ${
                       statusFilter === val
-                        ? 'bg-white text-[#1c1b19] shadow-2xs'
-                        : 'text-[#5c5a54] hover:text-[#1c1b19]'
+                        ? 'bg-white text-[#111113] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                        : 'text-[#52525B] hover:text-[#111113]'
                     }`}
                   >
                     {label}
@@ -137,7 +137,7 @@ export function RegistryView({
               </div>
 
               <div
-                className="inline-flex p-1 bg-[#f0eee8] rounded-lg gap-0.5"
+                className="inline-flex p-0.5 bg-[#F4F4F5] border border-[#E4E4E7] rounded-md gap-0.5"
                 role="group"
                 aria-label="Фильтр по тарифу"
               >
@@ -153,10 +153,10 @@ export function RegistryView({
                     type="button"
                     onClick={() => setTierFilter(val)}
                     aria-pressed={tierFilter === val}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`px-3 py-1.5 text-xs font-medium rounded-[5px] transition-colors cursor-pointer whitespace-nowrap ${
                       tierFilter === val
-                        ? 'bg-white text-[#1c1b19] shadow-2xs'
-                        : 'text-[#5c5a54] hover:text-[#1c1b19]'
+                        ? 'bg-white text-[#111113] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                        : 'text-[#52525B] hover:text-[#111113]'
                     }`}
                   >
                     {label}
@@ -165,29 +165,29 @@ export function RegistryView({
               </div>
             </div>
 
-            <span className="font-mono text-xs text-[#7c7971] tabular-nums">
+            <span className="font-mono text-xs text-[#71717A] tabular-nums">
               Показано: {filtered.length} из {registry.length}
             </span>
           </div>
 
-          <div className="bg-white border border-[#e6e4de] rounded-xl overflow-hidden">
+          <div className="bg-white border border-[#E4E4E7] rounded-lg overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm">
+              <table className="w-full text-left border-collapse text-[13px]">
                 <thead>
-                  <tr className="border-b border-[#e6e4de] bg-[#faf9f7] text-xs font-medium text-[#5c5a54]">
-                    <th className="py-3 px-4">Концепт и слаг</th>
-                    <th className="py-3 px-4">Тариф</th>
-                    <th className="py-3 px-4">Статус и этап</th>
-                    <th className="py-3 px-4">Типаж · Персонаж</th>
-                    <th className="py-3 px-4">Папка и заметка</th>
+                  <tr className="border-b border-[#E4E4E7] bg-[#FAFAFA] text-[11.5px] font-medium text-[#71717A]">
+                    <th className="py-2.5 px-4 font-medium">Концепт и слаг</th>
+                    <th className="py-2.5 px-4 font-medium">Тариф</th>
+                    <th className="py-2.5 px-4 font-medium">Статус и этап</th>
+                    <th className="py-2.5 px-4 font-medium">Типаж · Персонаж</th>
+                    <th className="py-2.5 px-4 font-medium">Папка и заметка</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f0eee8]">
+                <tbody className="divide-y divide-[#EBEBEF]">
                   {filtered.length === 0 ? (
                     <tr>
                       <td
                         colSpan={5}
-                        className="py-8 px-4 text-center text-xs text-[#5c5a54]"
+                        className="py-8 px-4 text-center text-xs text-[#71717A]"
                       >
                         В этой категории пока нет концептов.
                       </td>
@@ -196,36 +196,36 @@ export function RegistryView({
                     filtered.map((item) => (
                       <tr
                         key={item.id}
-                        className="hover:bg-[#faf9f7] transition-colors align-top"
+                        className="hover:bg-[#FAFAFA] transition-colors align-top"
                       >
-                        <td className="py-3.5 px-4">
-                          <div className="font-medium text-[#1c1b19]">
+                        <td className="py-3 px-4">
+                          <div className="font-medium text-[#111113]">
                             {item.title}
                           </div>
-                          <div className="font-mono text-xs text-[#6c6962] mt-0.5">
+                          <div className="font-mono text-[11.5px] text-[#71717A] mt-0.5">
                             {item.slug}
                           </div>
                         </td>
-                        <td className="py-3.5 px-4 text-xs font-mono uppercase text-[#4d4b46] whitespace-nowrap">
+                        <td className="py-3 px-4 text-[11.5px] font-mono uppercase text-[#52525B] whitespace-nowrap">
                           {item.tier}
                         </td>
-                        <td className="py-3.5 px-4 text-xs whitespace-nowrap">
+                        <td className="py-3 px-4 text-xs whitespace-nowrap">
                           <div className={STATUS_COLORS[item.status]}>
                             {STATUS_LABELS[item.status]}
                           </div>
-                          <div className="text-[#6c6962] mt-0.5">{item.stage}</div>
+                          <div className="text-[#71717A] mt-0.5">{item.stage}</div>
                         </td>
-                        <td className="py-3.5 px-4 text-xs">
-                          <div className="font-mono text-[#1c1b19]">
+                        <td className="py-3 px-4 text-xs">
+                          <div className="font-mono text-[#111113]">
                             {item.archetypeId}
                           </div>
-                          <div className="text-[#5c5a54] mt-0.5">
+                          <div className="text-[#52525B] mt-0.5">
                             {item.personaName}
                           </div>
                         </td>
-                        <td className="py-3.5 px-4 text-xs text-[#5c5a54] max-w-xs leading-relaxed">
+                        <td className="py-3 px-4 text-xs text-[#52525B] max-w-xs leading-relaxed">
                           <div>{item.notes}</div>
-                          <div className="font-mono text-[11px] text-[#7c7971] mt-1">
+                          <div className="font-mono text-[11px] text-[#71717A] mt-1">
                             {item.location}
                           </div>
                         </td>
@@ -238,38 +238,35 @@ export function RegistryView({
           </div>
         </section>
       ) : (
-        <section className="space-y-3">
+        <section className="border border-[#E4E4E7] rounded-lg divide-y divide-[#EBEBEF] bg-white overflow-hidden">
           {retrospective.map((entry) => (
-            <article
-              key={entry.id}
-              className="bg-white border border-[#e6e4de] rounded-xl p-5 space-y-3"
-            >
-              <div className="flex items-baseline justify-between gap-2 flex-wrap border-b border-[#f0eee8] pb-2.5">
-                <h2 className="text-sm font-semibold text-[#1c1b19]">
+            <article key={entry.id} className="p-5 space-y-3">
+              <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                <h2 className="text-[13.5px] font-semibold text-[#111113]">
                   {entry.concept} · {entry.stage}
                 </h2>
-                <span className="font-mono text-xs text-[#7c7971] tabular-nums">
+                <span className="font-mono text-xs text-[#71717A] tabular-nums">
                   {entry.date}
                 </span>
               </div>
-              <dl className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+              <dl className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs leading-relaxed">
                 <div>
-                  <dt className="font-semibold text-[#1f4d3a] mb-1">
+                  <dt className="font-semibold text-[#15803D] mb-1">
                     Что сработало
                   </dt>
-                  <dd className="text-[#3b3935]">{entry.worked}</dd>
+                  <dd className="text-[#3F3F46]">{entry.worked}</dd>
                 </div>
                 <div>
-                  <dt className="font-semibold text-[#7c4a12] mb-1">
+                  <dt className="font-semibold text-[#B45309] mb-1">
                     Что мешало / дало сбой
                   </dt>
-                  <dd className="text-[#3b3935]">{entry.issue}</dd>
+                  <dd className="text-[#3F3F46]">{entry.issue}</dd>
                 </div>
                 <div>
-                  <dt className="font-semibold text-[#1c1b19] mb-1">
+                  <dt className="font-semibold text-[#111113] mb-1">
                     Правка в конвейере
                   </dt>
-                  <dd className="text-[#3b3935]">{entry.action}</dd>
+                  <dd className="text-[#3F3F46]">{entry.action}</dd>
                 </div>
               </dl>
             </article>

@@ -7,10 +7,11 @@
 
 @layer base {
   html {
-    background-color: #faf9f7;
-    color: #1c1b19;
+    background-color: #ffffff;
+    color: #111113;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3 {
@@ -22,7 +23,7 @@
   select:focus-visible,
   textarea:focus-visible,
   a:focus-visible {
-    outline: 2px solid #1f4d3a;
+    outline: 2px solid #111113;
     outline-offset: 2px;
   }
 }

@@ -43,19 +43,19 @@ export function PersonasView({ personas }: PersonasViewProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#e6e4de] pb-5">
+      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E4E4E7] pb-5">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#1c1b19]">
+          <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#111113]">
             ФИО и фото персонажей
           </h1>
-          <p className="text-sm text-[#5c5a54] mt-1">
+          <p className="text-xs text-[#71717A] mt-1.5">
             Учёт имён и портретов, чтобы они не повторялись в демо. Имя «Вера» закрыто для новых концептов.
           </p>
         </div>
 
-        <div className="flex flex-wrap lg:flex-nowrap items-center gap-2.5">
+        <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
           <div
-            className="inline-flex items-center p-1 bg-[#eceae4] rounded-lg"
+            className="inline-flex items-center p-0.5 bg-[#F4F4F5] border border-[#E4E4E7] rounded-md gap-0.5"
             role="group"
             aria-label="Фильтр по статусу персонажа"
           >
@@ -65,10 +65,10 @@ export function PersonasView({ personas }: PersonasViewProps) {
                 type="button"
                 onClick={() => setStatusFilter(opt.value)}
                 aria-pressed={statusFilter === opt.value}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-[5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   statusFilter === opt.value
-                    ? 'bg-white text-[#191918] shadow-xs'
-                    : 'text-[#5e5c56] hover:text-[#191918]'
+                    ? 'bg-white text-[#111113] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                    : 'text-[#52525B] hover:text-[#111113]'
                 }`}
               >
                 {opt.label}
@@ -77,7 +77,7 @@ export function PersonasView({ personas }: PersonasViewProps) {
           </div>
 
           <div
-            className="inline-flex items-center p-1 bg-[#eceae4] rounded-lg"
+            className="inline-flex items-center p-0.5 bg-[#F4F4F5] border border-[#E4E4E7] rounded-md gap-0.5"
             role="group"
             aria-label="Фильтр по полу персонажа"
           >
@@ -91,10 +91,10 @@ export function PersonasView({ personas }: PersonasViewProps) {
                 type="button"
                 onClick={() => setGenderFilter(opt.value)}
                 aria-pressed={genderFilter === opt.value}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-[5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   genderFilter === opt.value
-                    ? 'bg-white text-[#191918] shadow-xs'
-                    : 'text-[#5e5c56] hover:text-[#191918]'
+                    ? 'bg-white text-[#111113] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                    : 'text-[#52525B] hover:text-[#111113]'
                 }`}
               >
                 {opt.label}
@@ -102,54 +102,54 @@ export function PersonasView({ personas }: PersonasViewProps) {
             ))}
           </div>
         </div>
-      </div>
+      </header>
 
-      <div className="text-xs text-[#5e5c56] font-mono tabular-nums">
+      <div className="text-xs text-[#71717A] font-mono tabular-nums">
         Показано: {filtered.length} · Свободных в пуле: {freeCount} · Заняты на сайте: {liveCount}
       </div>
 
-      <div className="bg-white border border-[#e4e2dc] rounded-xl overflow-hidden">
+      <div className="bg-white border border-[#E4E4E7] rounded-lg overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-sm">
+          <table className="w-full text-left border-collapse text-[13px]">
             <thead>
-              <tr className="border-b border-[#e4e2dc] bg-[#faf9f7] text-xs font-medium text-[#5e5c56]">
-                <th className="py-3 px-4">ID</th>
-                <th className="py-3 px-4">ФИО психолога</th>
-                <th className="py-3 px-4">Статус</th>
-                <th className="py-3 px-4">Папка фото</th>
-                <th className="py-3 px-4">Примечание / концепт</th>
+              <tr className="border-b border-[#E4E4E7] bg-[#FAFAFA] text-[11.5px] font-medium text-[#71717A]">
+                <th className="py-2.5 px-4 font-medium">ID</th>
+                <th className="py-2.5 px-4 font-medium">ФИО психолога</th>
+                <th className="py-2.5 px-4 font-medium">Статус</th>
+                <th className="py-2.5 px-4 font-medium">Папка фото</th>
+                <th className="py-2.5 px-4 font-medium">Примечание / концепт</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#eeece7]">
+            <tbody className="divide-y divide-[#EBEBEF]">
               {filtered.map((p) => (
-                <tr key={p.id} className="hover:bg-[#faf9f7] transition-colors">
-                  <td className="py-3 px-4 font-mono text-xs text-[#5e5c56] whitespace-nowrap">
+                <tr key={p.id} className="hover:bg-[#FAFAFA] transition-colors">
+                  <td className="py-2.5 px-4 font-mono text-xs text-[#71717A] whitespace-nowrap">
                     {p.id}
                   </td>
-                  <td className="py-3 px-4 font-medium text-[#191918] whitespace-nowrap">
+                  <td className="py-2.5 px-4 font-medium text-[#111113] whitespace-nowrap">
                     {p.name}{' '}
-                    <span className="text-xs font-normal text-[#7a7770]">
+                    <span className="text-xs font-normal text-[#71717A]">
                       ({p.gender === 'f' ? 'Ж' : 'М'})
                     </span>
                   </td>
                   <td
-                    className={`py-3 px-4 text-xs font-medium whitespace-nowrap ${
+                    className={`py-2.5 px-4 text-xs font-medium whitespace-nowrap ${
                       p.status === 'free'
-                        ? 'text-[#254b3b]'
+                        ? 'text-[#15803D]'
                         : p.status === 'used_live'
-                          ? 'text-[#9a4b1f]'
-                          : 'text-[#5e5c56]'
+                          ? 'text-[#B45309]'
+                          : 'text-[#52525B]'
                     }`}
                   >
                     {STATUS_LABEL[p.status]}
                   </td>
-                  <td className="py-3 px-4 font-mono text-xs text-[#5e5c56] whitespace-nowrap">
+                  <td className="py-2.5 px-4 font-mono text-xs text-[#52525B] whitespace-nowrap">
                     {p.photo}
                   </td>
-                  <td className="py-3 px-4 text-xs text-[#4b4944]">
+                  <td className="py-2.5 px-4 text-xs text-[#52525B]">
                     {p.concept ? (
                       <>
-                        <span className="font-mono text-[#191918]">{p.concept}</span> · {p.note}
+                        <span className="font-mono text-[#111113]">{p.concept}</span> · {p.note}
                       </>
                     ) : (
                       p.note

@@ -4,7 +4,6 @@ import type { ActiveTab, FabricData } from '../types/fabric';
 import {
   FONT_PAIRS,
   GENERATOR_STAGE_OPTIONS,
-  HERO_LAYOUTS,
   analyzeCatalogGaps,
   buildStagePromptForGpt,
   pickDesignAxesForArchetype,
@@ -50,11 +49,10 @@ export function CuratorHomeView({
   const [conceptSlug, setConceptSlug] = useState<string>(
     defaultRec ? suggestSlugFromArchetype(defaultRec.archetype) : 'mini-new'
   );
-  const [heroLayoutId, setHeroLayoutId] = useState<string>(initialAxes.heroLayoutId);
   const [fontPairId, setFontPairId] = useState<string>(initialAxes.fontPairId);
   const [referenceMode, setReferenceMode] = useState<ReferenceMode>('none');
   const [referenceNote, setReferenceNote] = useState<string>('');
-  const [photoMode, setPhotoMode] = useState<PhotoMode>('slot');
+  const [photoMode, setPhotoMode] = useState<PhotoMode>('generate');
   const [contentSourceMode, setContentSourceMode] = useState<ContentSourceMode>('matrix');
   const [extraContext, setExtraContext] = useState<string>('');
   const [showAllRecs, setShowAllRecs] = useState<boolean>(false);
@@ -85,7 +83,6 @@ export function CuratorHomeView({
       referenceNote,
       photoMode,
       contentSourceMode,
-      heroLayoutId,
       fontPairId,
       extraContext,
     });
@@ -100,7 +97,6 @@ export function CuratorHomeView({
     referenceNote,
     photoMode,
     contentSourceMode,
-    heroLayoutId,
     fontPairId,
     extraContext,
   ]);
@@ -113,15 +109,12 @@ export function CuratorHomeView({
       setSelectedPersonaId(rec.suggestedPersona.id);
     }
     const axes = pickDesignAxesForArchetype(rec.archetype.index);
-    setHeroLayoutId(axes.heroLayoutId);
     setFontPairId(axes.fontPairId);
     setSelectedStage('01');
   };
 
-  const handleRotateAxes = () => {
-    const hIdx = HERO_LAYOUTS.findIndex((h) => h.id === heroLayoutId);
+  const handleRotateFontPair = () => {
     const fIdx = FONT_PAIRS.findIndex((f) => f.id === fontPairId);
-    setHeroLayoutId(HERO_LAYOUTS[(hIdx + 1) % HERO_LAYOUTS.length].id);
     setFontPairId(FONT_PAIRS[(fIdx + 1) % FONT_PAIRS.length].id);
   };
 
@@ -160,87 +153,86 @@ export function CuratorHomeView({
   );
 
   return (
-    <div className="space-y-7">
-      {/* Focused Page Header */}
-      <div className="border-b border-[#e6e4de] pb-5">
-        <h1 className="text-2xl font-semibold tracking-tight text-[#1c1b19]">
-          Генератор промпта для GPT
-        </h1>
-        <p className="text-sm text-[#5c5a54] mt-1">
-          Самодостаточный промпт «скопировал и вставил» — без ссылок на репо, внутренних ID и ручных заглушек.
-        </p>
-      </div>
+    <div className="space-y-6">
+      {/* Crisp Page Header + Inline Unboxed Catalog Metrics */}
+      <header className="border-b border-[#E4E4E7] pb-5 space-y-2.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#111113]">
+            Генератор промпта для GPT
+          </h1>
+          <button
+            type="button"
+            onClick={() => onNavigate('map')}
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#52525B] hover:text-[#111113] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Где что лежит в репо
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        </div>
 
-      {/* Compact Single-Row Status Summary Strip */}
-      <section
-        aria-label="Сводка каталога"
-        className="bg-white border border-[#e6e4de] rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs"
-      >
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <div>
-            <span className="text-[#6c6962]">На сайте: </span>
-            <strong className="font-mono font-semibold text-[#1c1b19] tabular-nums">
+        <div
+          aria-label="Сводка каталога"
+          className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#71717A]"
+        >
+          <span>
+            На сайте{' '}
+            <strong className="font-mono font-semibold text-[#111113] tabular-nums">
               {totalPublished}
             </strong>
-            <span className="text-[#8c8981] ml-1 tabular-nums">
+            <span className="ml-1 tabular-nums">
               ({gaps.publishedMini} Mini · {gaps.publishedMedium} Medium)
             </span>
-          </div>
+          </span>
+
+          <span className="text-[#D4D4D8]" aria-hidden="true">·</span>
 
           <button
             type="button"
             onClick={() => onNavigate('registry')}
-            className="hover:text-[#1f4d3a] transition-colors cursor-pointer"
+            className="hover:text-[#111113] transition-colors cursor-pointer"
           >
-            <span className="text-[#6c6962]">В работе: </span>
-            <strong className="font-mono font-semibold text-[#1c1b19] tabular-nums">
+            В работе{' '}
+            <strong className="font-mono font-semibold text-[#111113] tabular-nums">
               {totalDrafts}
             </strong>
           </button>
 
+          <span className="text-[#D4D4D8]" aria-hidden="true">·</span>
+
           <button
             type="button"
             onClick={() => onNavigate('personas')}
-            className="hover:text-[#1f4d3a] transition-colors cursor-pointer"
+            className="hover:text-[#111113] transition-colors cursor-pointer"
           >
-            <span className="text-[#6c6962]">Свободных ФИО: </span>
-            <strong className="font-mono font-semibold text-[#1c1b19] tabular-nums">
+            Свободных ФИО{' '}
+            <strong className="font-mono font-semibold text-[#111113] tabular-nums">
               {totalFreePersonas}
             </strong>
-            <span className="text-[#8c8981] ml-1 tabular-nums">
+            <span className="ml-1 tabular-nums">
               ({gaps.freePersonasFemale} Ж · {gaps.freePersonasMale} М)
             </span>
           </button>
         </div>
+      </header>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('map')}
-          className="inline-flex items-center gap-1 font-medium text-[#1f4d3a] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          Где что лежит в репо
-          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-        </button>
-      </section>
-
-      {/* Quick Priority Presets */}
-      <section aria-label="Рекомендации Куратора" className="space-y-2.5">
+      {/* Compact Quick-Fill Priority Strip */}
+      <section aria-label="Рекомендации Куратора" className="space-y-2">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-xs font-semibold text-[#5c5a54]">
-            Что не хватает в каталоге (кликни, чтобы подставить в генератор)
+          <h2 className="text-xs font-medium text-[#71717A]">
+            Не хватает в каталоге — кликни, чтобы подставить
           </h2>
           {gaps.recommendations.length > 3 && (
             <button
               type="button"
               onClick={() => setShowAllRecs((v) => !v)}
-              className="text-xs font-medium text-[#1f4d3a] hover:underline cursor-pointer"
+              className="text-xs font-medium text-[#52525B] hover:text-[#111113] transition-colors cursor-pointer"
             >
-              {showAllRecs ? 'Свернуть до 3' : `Показать все ${gaps.recommendations.length}`}
+              {showAllRecs ? 'Свернуть' : `Показать все ${gaps.recommendations.length}`}
             </button>
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#E4E4E7] border border-[#E4E4E7] rounded-lg overflow-hidden">
           {visibleRecs.map((rec) => {
             const isSelected = selectedArchetypeId === rec.archetype.id;
             return (
@@ -248,16 +240,30 @@ export function CuratorHomeView({
                 key={rec.archetype.id}
                 type="button"
                 onClick={() => handleApplyRecommendation(rec)}
-                className={`text-left px-4 py-3 rounded-xl border transition-colors cursor-pointer ${
+                className={`text-left px-3.5 py-2.5 transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[#eff5f1] border-[#1f4d3a]/40'
-                    : 'bg-white border-[#e6e4de] hover:border-[#c9c5bb]'
+                    ? 'bg-[#F4F4F5]'
+                    : 'bg-white hover:bg-[#FAFAFA]'
                 }`}
               >
-                <div className="text-[13px] font-medium text-[#1c1b19] truncate">
-                  {rec.archetype.name}
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`text-[12.5px] truncate ${
+                      isSelected
+                        ? 'font-semibold text-[#111113]'
+                        : 'font-medium text-[#27272A]'
+                    }`}
+                  >
+                    {rec.archetype.name}
+                  </span>
+                  {isSelected && (
+                    <Check
+                      className="w-3.5 h-3.5 text-[#111113] shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
                 </div>
-                <div className="mt-1 text-xs text-[#6c6962] truncate">
+                <div className="mt-0.5 text-[11.5px] text-[#71717A] truncate">
                   {rec.suggestedPersona ? rec.suggestedPersona.name : 'Свободный персонаж'} ·{' '}
                   {rec.archetype.tier}
                 </div>
@@ -267,22 +273,22 @@ export function CuratorHomeView({
         </div>
       </section>
 
-      {/* Main 2-Column Workbench */}
+      {/* Main 2-Column Workbench: Open Settings Left + Clean Prompt Document Right */}
       <section
         id="gpt-prompt-builder"
-        className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start pt-1"
       >
-        {/* Left: Clean Step-by-Step Controls */}
-        <div className="lg:col-span-5 bg-white border border-[#e6e4de] rounded-xl p-5 space-y-4">
+        {/* Left: Unboxed Architectural Controls */}
+        <div className="lg:col-span-5 space-y-4">
           <div className="space-y-1.5">
-            <label htmlFor="stage-select" className="block text-xs font-medium text-[#5c5a54]">
+            <label htmlFor="stage-select" className="block text-xs font-medium text-[#3F3F46]">
               Что делаем в этом чате
             </label>
             <select
               id="stage-select"
               value={selectedStage}
               onChange={(e) => setSelectedStage(e.target.value)}
-              className="w-full px-3 py-2 text-sm bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
+              className="w-full px-3 py-2 text-[13.5px] bg-white border border-[#D4D4D8] rounded-md text-[#111113] hover:border-[#A1A1AA] focus:outline-none focus:border-[#111113] transition-colors"
             >
               {GENERATOR_STAGE_OPTIONS.map((s) => (
                 <option key={s.step} value={s.step}>
@@ -296,9 +302,9 @@ export function CuratorHomeView({
             <div className={`grid gap-3 ${showTierToggle && showSlugInput ? 'grid-cols-2' : 'grid-cols-1'}`}>
               {showTierToggle && (
                 <div className="space-y-1.5">
-                  <span className="block text-xs font-medium text-[#5c5a54]">Формат сайта</span>
+                  <span className="block text-xs font-medium text-[#3F3F46]">Формат сайта</span>
                   <div
-                    className="inline-flex w-full p-1 bg-[#f0eee8] rounded-lg gap-0.5"
+                    className="inline-flex w-full p-0.5 bg-[#F4F4F5] border border-[#E4E4E7] rounded-md gap-0.5"
                     role="group"
                     aria-label="Выбор тарифа"
                   >
@@ -308,10 +314,10 @@ export function CuratorHomeView({
                         type="button"
                         onClick={() => setSelectedTier(tier)}
                         aria-pressed={selectedTier === tier}
-                        className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                        className={`flex-1 py-1.5 text-xs font-medium rounded-[5px] transition-colors cursor-pointer ${
                           selectedTier === tier
-                            ? 'bg-white text-[#1c1b19] shadow-2xs'
-                            : 'text-[#5c5a54] hover:text-[#1c1b19]'
+                            ? 'bg-white text-[#111113] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                            : 'text-[#52525B] hover:text-[#111113]'
                         }`}
                       >
                         {tier === 'mini' ? 'Mini (визитка)' : 'Medium (многостр.)'}
@@ -323,7 +329,7 @@ export function CuratorHomeView({
 
               {showSlugInput && (
                 <div className="space-y-1.5">
-                  <label htmlFor="slug-input" className="block text-xs font-medium text-[#5c5a54]">
+                  <label htmlFor="slug-input" className="block text-xs font-medium text-[#3F3F46]">
                     Слаг страницы на хостинге
                   </label>
                   <input
@@ -331,7 +337,7 @@ export function CuratorHomeView({
                     type="text"
                     value={conceptSlug}
                     onChange={(e) => setConceptSlug(e.target.value)}
-                    className="w-full px-3 py-1.5 text-sm font-mono bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
+                    className="w-full px-3 py-1.5 text-[13px] font-mono bg-white border border-[#D4D4D8] rounded-md text-[#111113] hover:border-[#A1A1AA] focus:outline-none focus:border-[#111113] transition-colors"
                   />
                 </div>
               )}
@@ -340,11 +346,11 @@ export function CuratorHomeView({
 
           {selectedStage === '02' && (
             <div className="space-y-1.5">
-              <span className="block text-xs font-medium text-[#5c5a54]">
+              <span className="block text-xs font-medium text-[#3F3F46]">
                 Источник текстов и биографии
               </span>
               <div
-                className="inline-flex w-full p-1 bg-[#f0eee8] rounded-lg gap-0.5"
+                className="inline-flex w-full p-0.5 bg-[#F4F4F5] border border-[#E4E4E7] rounded-md gap-0.5"
                 role="group"
                 aria-label="Источник текстов специалиста"
               >
@@ -359,10 +365,10 @@ export function CuratorHomeView({
                     type="button"
                     onClick={() => setContentSourceMode(mode)}
                     aria-pressed={contentSourceMode === mode}
-                    className={`flex-1 py-1.5 px-2 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`flex-1 py-1.5 px-2 text-xs font-medium rounded-[5px] transition-colors cursor-pointer whitespace-nowrap ${
                       contentSourceMode === mode
-                        ? 'bg-white text-[#1c1b19] shadow-2xs'
-                        : 'text-[#5c5a54] hover:text-[#1c1b19]'
+                        ? 'bg-white text-[#111113] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                        : 'text-[#52525B] hover:text-[#111113]'
                     }`}
                   >
                     {label}
@@ -370,7 +376,7 @@ export function CuratorHomeView({
                 ))}
               </div>
               {contentSourceMode === 'matrix' && (
-                <p className="text-[11px] text-[#7c7971] leading-snug">
+                <p className="text-[11.5px] text-[#71717A] leading-snug pt-0.5">
                   Типаж и ФИО берутся из матрицы и в промпт не дублируются. Если собираешь без матрицы — переключи на «Взять бриф типажа».
                 </p>
               )}
@@ -378,9 +384,9 @@ export function CuratorHomeView({
           )}
 
           {showArchetypeAndPersona && (
-            <>
+            <div className="space-y-4 pt-3 border-t border-[#F0F0F2]">
               <div className="space-y-1.5">
-                <label htmlFor="archetype-select" className="block text-xs font-medium text-[#5c5a54]">
+                <label htmlFor="archetype-select" className="block text-xs font-medium text-[#3F3F46]">
                   Типаж психолога
                 </label>
                 <select
@@ -393,11 +399,10 @@ export function CuratorHomeView({
                     if (found) {
                       setConceptSlug(suggestSlugFromArchetype(found));
                       const axes = pickDesignAxesForArchetype(found.index);
-                      setHeroLayoutId(axes.heroLayoutId);
                       setFontPairId(axes.fontPairId);
                     }
                   }}
-                  className="w-full px-3 py-2 text-sm bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
+                  className="w-full px-3 py-2 text-[13.5px] bg-white border border-[#D4D4D8] rounded-md text-[#111113] hover:border-[#A1A1AA] focus:outline-none focus:border-[#111113] transition-colors"
                 >
                   {data.archetypes.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -408,14 +413,14 @@ export function CuratorHomeView({
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="persona-select" className="block text-xs font-medium text-[#5c5a54]">
+                <label htmlFor="persona-select" className="block text-xs font-medium text-[#3F3F46]">
                   Имя психолога (свободные и в резерве)
                 </label>
                 <select
                   id="persona-select"
                   value={selectedPersonaId}
                   onChange={(e) => setSelectedPersonaId(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
+                  className="w-full px-3 py-2 text-[13.5px] bg-white border border-[#D4D4D8] rounded-md text-[#111113] hover:border-[#A1A1AA] focus:outline-none focus:border-[#111113] transition-colors"
                 >
                   <option value="">Придумать новое имя (без «Веры»)</option>
                   {selectablePersonas.map((p) => (
@@ -426,74 +431,48 @@ export function CuratorHomeView({
                   ))}
                 </select>
               </div>
-            </>
+            </div>
           )}
 
-          {/* Design Axes (only shown on Stage 02 build) */}
+          {/* Typography Pair (only shown on Stage 02 build) */}
           {showVisualAxes && (
-            <div className="space-y-3 pt-2.5 border-t border-[#f0eee8]">
+            <div className="space-y-2 pt-3.5 border-t border-[#F0F0F2]">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#1c1b19]">
-                  Дизайн-оси (против однотипности)
-                </span>
+                <label htmlFor="font-axis-select" className="text-xs font-medium text-[#3F3F46]">
+                  Шрифтовая пара (4 проверенные)
+                </label>
                 <button
                   type="button"
-                  onClick={handleRotateAxes}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#1f4d3a] hover:underline cursor-pointer"
+                  onClick={handleRotateFontPair}
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#52525B] hover:text-[#111113] transition-colors cursor-pointer"
                 >
                   <Shuffle className="w-3 h-3" aria-hidden="true" />
-                  Сменить оси
+                  Сменить
                 </button>
               </div>
-
-              <div className="space-y-2.5">
-                <div className="space-y-1">
-                  <label htmlFor="hero-axis-select" className="block text-[11px] font-medium text-[#6c6962]">
-                    Композиция первого экрана (Hero)
-                  </label>
-                  <select
-                    id="hero-axis-select"
-                    value={heroLayoutId}
-                    onChange={(e) => setHeroLayoutId(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
-                  >
-                    {HERO_LAYOUTS.map((h) => (
-                      <option key={h.id} value={h.id}>
-                        {h.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="space-y-1">
-                  <label htmlFor="font-axis-select" className="block text-[11px] font-medium text-[#6c6962]">
-                    Шрифты (4 пары)
-                  </label>
-                  <select
-                    id="font-axis-select"
-                    value={fontPairId}
-                    onChange={(e) => setFontPairId(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
-                  >
-                    {FONT_PAIRS.map((f) => (
-                      <option key={f.id} value={f.id}>
-                        {f.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
+              <select
+                id="font-axis-select"
+                value={fontPairId}
+                onChange={(e) => setFontPairId(e.target.value)}
+                className="w-full px-3 py-2 text-[13.5px] bg-white border border-[#D4D4D8] rounded-md text-[#111113] hover:border-[#A1A1AA] focus:outline-none focus:border-[#111113] transition-colors"
+              >
+                {FONT_PAIRS.map((f) => (
+                  <option key={f.id} value={f.id}>
+                    {f.label}
+                  </option>
+                ))}
+              </select>
             </div>
           )}
 
           {selectedStage === '02' && (
-            <>
-              <div className="space-y-2 pt-2.5 border-t border-[#f0eee8]">
-                <span className="block text-xs font-medium text-[#5c5a54]">
+            <div className="space-y-3.5 pt-3.5 border-t border-[#F0F0F2]">
+              <div className="space-y-1.5">
+                <span className="block text-xs font-medium text-[#3F3F46]">
                   Референс к сообщению
                 </span>
                 <div
-                  className="grid grid-cols-3 p-1 bg-[#f0eee8] rounded-lg gap-0.5"
+                  className="grid grid-cols-3 p-0.5 bg-[#F4F4F5] border border-[#E4E4E7] rounded-md gap-0.5"
                   role="group"
                   aria-label="Наличие и тип референса"
                 >
@@ -509,10 +488,10 @@ export function CuratorHomeView({
                       type="button"
                       onClick={() => setReferenceMode(mode)}
                       aria-pressed={referenceMode === mode}
-                      className={`py-1.5 px-2 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`py-1.5 px-2 text-xs font-medium rounded-[5px] transition-colors cursor-pointer whitespace-nowrap ${
                         referenceMode === mode
-                          ? 'bg-white text-[#1c1b19] shadow-2xs'
-                          : 'text-[#5c5a54] hover:text-[#1c1b19]'
+                          ? 'bg-white text-[#111113] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                          : 'text-[#52525B] hover:text-[#111113]'
                       }`}
                     >
                       {label}
@@ -530,24 +509,25 @@ export function CuratorHomeView({
                         ? 'Что взять: ритм первого экрана и сетку, цвета свои'
                         : 'Что перенести: свет, палитру и характер графики'
                     }
-                    className="w-full px-3 py-2 text-xs bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] placeholder:text-[#8c8981] focus:outline-none focus:border-[#1f4d3a]"
+                    className="w-full px-3 py-2 text-xs bg-white border border-[#D4D4D8] rounded-md text-[#111113] placeholder:text-[#A1A1AA] hover:border-[#A1A1AA] focus:outline-none focus:border-[#111113] transition-colors"
                   />
                 )}
               </div>
 
               <div className="space-y-1.5">
-                <span className="block text-xs font-medium text-[#5c5a54]">
+                <span className="block text-xs font-medium text-[#3F3F46]">
                   Фото персонажа
                 </span>
                 <div
-                  className="inline-flex w-full p-1 bg-[#f0eee8] rounded-lg gap-0.5"
+                  className="grid grid-cols-3 p-0.5 bg-[#F4F4F5] border border-[#E4E4E7] rounded-md gap-0.5"
                   role="group"
                   aria-label="Наличие фото персонажа"
                 >
                   {(
                     [
+                      ['generate', 'Сгенерирует модель'],
                       ['attach', 'Приложу фото'],
-                      ['slot', 'Без фото (нейтральный слот)'],
+                      ['slot', 'Слот без фото'],
                     ] as const
                   ).map(([mode, label]) => (
                     <button
@@ -555,10 +535,10 @@ export function CuratorHomeView({
                       type="button"
                       onClick={() => setPhotoMode(mode)}
                       aria-pressed={photoMode === mode}
-                      className={`flex-1 py-1.5 px-2 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`py-1.5 px-1.5 text-[11.5px] font-medium rounded-[5px] transition-colors cursor-pointer whitespace-nowrap truncate ${
                         photoMode === mode
-                          ? 'bg-white text-[#1c1b19] shadow-2xs'
-                          : 'text-[#5c5a54] hover:text-[#1c1b19]'
+                          ? 'bg-white text-[#111113] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                          : 'text-[#52525B] hover:text-[#111113]'
                       }`}
                     >
                       {label}
@@ -566,11 +546,11 @@ export function CuratorHomeView({
                   ))}
                 </div>
               </div>
-            </>
+            </div>
           )}
 
-          <div className="space-y-1.5">
-            <label htmlFor="extra-context" className="block text-xs font-medium text-[#5c5a54]">
+          <div className="space-y-1.5 pt-3 border-t border-[#F0F0F2]">
+            <label htmlFor="extra-context" className="block text-xs font-medium text-[#3F3F46]">
               {selectedStage === '02' && contentSourceMode === 'matrix'
                 ? 'Текст матрицы или доп. пожелания (оставь пустым, если прикрепляешь .md-файл)'
                 : 'Доп. пожелания (необязательно)'}
@@ -585,41 +565,45 @@ export function CuratorHomeView({
                   ? 'Можно вставить тексты из шага 1 сюда или оставить пустым и прикрепить файл content-matrix.md в чат...'
                   : 'Например: акцент на спокойную графику, без тёмных полос...'
               }
-              className="w-full px-3 py-2 text-sm bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] placeholder:text-[#8c8981] focus:outline-none focus:border-[#1f4d3a]"
+              className="w-full px-3 py-2 text-[13.5px] bg-white border border-[#D4D4D8] rounded-md text-[#111113] placeholder:text-[#A1A1AA] hover:border-[#A1A1AA] focus:outline-none focus:border-[#111113] transition-colors"
             />
           </div>
         </div>
 
-        {/* Right: Sticky Live Prompt Output with Copy Action & Next-Step Guidance */}
-        <div className="lg:col-span-7 lg:sticky lg:top-6 bg-white border border-[#e6e4de] rounded-xl p-5 space-y-4">
-          <div className="flex items-center justify-between gap-2 text-xs text-[#5c5a54]">
-            <span className="font-medium text-[#1c1b19]">
+        {/* Right: Single-Elevation Studio Document Panel (Zero Nested Boxes) */}
+        <div className="lg:col-span-7 lg:sticky lg:top-6 bg-[#FAFAFA] border border-[#E4E4E7] rounded-lg overflow-hidden">
+          <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-white border-b border-[#E4E4E7]">
+            <span className="text-xs font-semibold text-[#111113]">
               Готовый промпт для чата GPT
             </span>
-            <span className="font-mono tabular-nums text-[#7c7971]">
+            <span className="font-mono text-[11.5px] tabular-nums text-[#71717A]">
               {generatedPrompt.length.toLocaleString('ru-RU')} зн.
             </span>
           </div>
 
-          <pre className="text-[12.5px] leading-relaxed text-[#2b2926] whitespace-pre-wrap font-sans bg-[#faf9f7] border border-[#f0eee8] rounded-lg p-4 max-h-[370px] overflow-y-auto">
+          <pre className="text-[12.5px] leading-[1.65] text-[#18181B] whitespace-pre-wrap font-sans px-5 py-4 max-h-[420px] overflow-y-auto">
             {generatedPrompt}
           </pre>
 
-          <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-xs text-[#5c5a54] leading-relaxed">
+          <div className="px-4 py-3 bg-white border-t border-[#E4E4E7] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-[11.5px] text-[#52525B] leading-relaxed">
               {currentStageMeta.nextStepHint}
             </p>
             <button
               type="button"
               onClick={handleCopyPrompt}
-              className="inline-flex items-center justify-center gap-2 bg-[#1f4d3a] text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-[#173b2c] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className={`inline-flex items-center justify-center gap-2 text-white text-[13px] font-medium px-4 py-2 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                copiedPrompt
+                  ? 'bg-[#15803D]'
+                  : 'bg-[#111113] hover:bg-[#27272A]'
+              }`}
             >
               {copiedPrompt ? (
-                <Check className="w-4 h-4" aria-hidden="true" />
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
               ) : (
-                <Copy className="w-4 h-4" aria-hidden="true" />
+                <Copy className="w-3.5 h-3.5" aria-hidden="true" />
               )}
-              {copiedPrompt ? 'Промпт скопирован' : 'Скопировать промпт'}
+              {copiedPrompt ? 'Скопировано' : 'Скопировать промпт'}
             </button>
           </div>
         </div>

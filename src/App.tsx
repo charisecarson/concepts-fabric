@@ -100,7 +100,9 @@ export default function App() {
   };
 
   const renderIcon = (id: ActiveTab, isActive: boolean) => {
-    const cls = `w-4 h-4 shrink-0 ${isActive ? 'text-[#1f4d3a]' : 'text-[#7c7971]'}`;
+    const cls = `w-[15px] h-[15px] shrink-0 transition-colors ${
+      isActive ? 'text-[#111113]' : 'text-[#71717A]'
+    }`;
     switch (id) {
       case 'curator':
         return <PenLine className={cls} aria-hidden="true" />;
@@ -120,18 +122,18 @@ export default function App() {
   const renderSidebarNav = () => (
     <div className="flex flex-col h-full justify-between">
       <div className="space-y-7">
-        {/* Brand */}
+        {/* Brand Wordmark */}
         <div className="px-2.5 pt-1">
           <button
             type="button"
             onClick={() => handleSelectTab('curator')}
-            className="text-left block cursor-pointer"
+            className="text-left block cursor-pointer group"
           >
-            <div className="text-[15px] font-bold tracking-tight text-[#1c1b19]">
+            <div className="text-[15px] font-semibold tracking-[-0.02em] text-[#111113]">
               Concepts Fabric
             </div>
-            <div className="text-xs text-[#7c7971] mt-0.5">
-              Куратор · Greendiz Psy
+            <div className="text-[11.5px] text-[#71717A] mt-0.5">
+              Greendiz Psy
             </div>
           </button>
         </div>
@@ -144,8 +146,8 @@ export default function App() {
               ['reference', 'Справочники'],
             ] as const
           ).map(([groupKey, groupTitle]) => (
-            <div key={groupKey} className="space-y-1">
-              <div className="px-2.5 pb-1 text-[11px] font-semibold text-[#8c8981] tracking-wide">
+            <div key={groupKey} className="space-y-0.5">
+              <div className="px-2.5 pb-1.5 text-[11px] font-medium text-[#71717A]">
                 {groupTitle}
               </div>
               {navItems
@@ -158,10 +160,10 @@ export default function App() {
                       type="button"
                       onClick={() => handleSelectTab(item.id)}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-[13.5px] transition-colors cursor-pointer ${
+                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-[7px] rounded-md text-[13px] transition-colors cursor-pointer ${
                         isActive
-                          ? 'bg-white text-[#1c1b19] font-semibold shadow-2xs border border-[#e6e4de]'
-                          : 'text-[#4d4b46] hover:text-[#1c1b19] hover:bg-[#ebe9e2] border border-transparent'
+                          ? 'bg-white text-[#111113] font-semibold border border-[#E4E4E7] shadow-[0_1px_2px_rgba(0,0,0,0.03)]'
+                          : 'text-[#52525B] hover:text-[#111113] hover:bg-[#ECECEF] border border-transparent'
                       }`}
                     >
                       <span className="flex items-center gap-2.5 min-w-0">
@@ -169,7 +171,11 @@ export default function App() {
                         <span className="truncate">{item.label}</span>
                       </span>
                       {item.meta && (
-                        <span className="font-mono text-[11px] text-[#7c7971] tabular-nums shrink-0">
+                        <span
+                          className={`font-mono text-[11px] tabular-nums shrink-0 ${
+                            isActive ? 'text-[#52525B]' : 'text-[#8E8E96]'
+                          }`}
+                        >
                           {item.meta}
                         </span>
                       )}
@@ -182,24 +188,24 @@ export default function App() {
       </div>
 
       {/* Quiet Repo Settings Footer inside Sidebar */}
-      <div className="pt-4 border-t border-[#e5e3dc] px-2 space-y-2">
+      <div className="pt-4 border-t border-[#E4E4E7] px-2.5 space-y-1.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-medium text-[#7c7971]">
-            Репозиторий GitHub
+          <span className="text-[11px] font-medium text-[#71717A]">
+            Репозиторий
           </span>
           <button
             type="button"
             onClick={() => setEditingRepo((v) => !v)}
-            className="text-[11px] font-medium text-[#1f4d3a] hover:underline cursor-pointer"
+            className="text-[11px] font-medium text-[#111113] hover:underline cursor-pointer"
           >
             {editingRepo ? 'Готово' : 'Изменить'}
           </button>
         </div>
 
         {editingRepo ? (
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 pt-0.5">
             <label htmlFor="repo-slug-input" className="sr-only">
-              GitHub-репозиторий для raw-ссылок
+              GitHub-репозиторий
             </label>
             <input
               id="repo-slug-input"
@@ -207,15 +213,15 @@ export default function App() {
               value={repoSlug}
               onChange={(e) => setRepoSlug(e.target.value)}
               placeholder="charisecarson/concepts-fabric"
-              className="w-full px-2.5 py-1.5 text-xs font-mono bg-white border border-[#dad7cf] rounded-md text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
+              className="w-full px-2.5 py-1.5 text-xs font-mono bg-white border border-[#D4D4D8] rounded-md text-[#111113] focus:outline-none focus:border-[#111113]"
             />
-            <p className="text-[11px] text-[#7c7971] leading-snug">
+            <p className="text-[11px] text-[#71717A] leading-snug">
               Имя синхронизированного репо.
             </p>
           </div>
         ) : (
           <div
-            className="font-mono text-[11.5px] text-[#3b3935] truncate"
+            className="font-mono text-[11px] text-[#52525B] truncate"
             title={repoSlug}
           >
             {repoSlug}
@@ -226,19 +232,19 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#faf9f7] text-[#1c1b19] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-white text-[#111113] flex flex-col lg:flex-row">
       {/* Mobile Compact Top Header */}
-      <header className="lg:hidden sticky top-0 z-30 h-14 bg-[#f3f2ee]/95 backdrop-blur-sm border-b border-[#e5e3dc] px-4 flex items-center justify-between gap-3">
+      <header className="lg:hidden sticky top-0 z-30 h-13 bg-white/95 backdrop-blur-sm border-b border-[#E4E4E7] px-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Открыть меню разделов"
-            className="p-2 -ml-1 text-[#1c1b19] hover:bg-[#e8e6df] rounded-lg cursor-pointer"
+            className="p-2 -ml-1 text-[#111113] hover:bg-[#F4F4F5] rounded-md cursor-pointer"
           >
-            <Menu className="w-5 h-5" aria-hidden="true" />
+            <Menu className="w-4 h-4" aria-hidden="true" />
           </button>
-          <span className="text-sm font-semibold text-[#1c1b19] truncate">
+          <span className="text-sm font-semibold text-[#111113] truncate">
             {activeNavLabel}
           </span>
         </div>
@@ -246,7 +252,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => handleSelectTab(activeTab === 'map' ? 'curator' : 'map')}
-          className="text-xs font-medium text-[#1f4d3a] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+          className="text-xs font-medium text-[#111113] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
         >
           {activeTab === 'map' ? 'Генератор' : 'Карта папок'}
         </button>
@@ -256,16 +262,16 @@ export default function App() {
       {mobileMenuOpen && (
         <div className="lg:hidden fixed inset-0 z-40 flex">
           <div
-            className="fixed inset-0 bg-[#1c1b19]/30"
+            className="fixed inset-0 bg-black/25"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
-          <div className="relative z-10 w-[272px] max-w-[82vw] bg-[#f3f2ee] border-r border-[#e5e3dc] p-4 flex flex-col h-full">
+          <div className="relative z-10 w-[260px] max-w-[82vw] bg-[#F7F7F8] border-r border-[#E4E4E7] p-4 flex flex-col h-full">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Закрыть меню"
-              className="absolute top-3.5 right-3 p-1.5 text-[#5c5a54] hover:text-[#1c1b19] rounded-md cursor-pointer"
+              className="absolute top-3.5 right-3 p-1.5 text-[#71717A] hover:text-[#111113] rounded-md cursor-pointer"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -275,13 +281,13 @@ export default function App() {
       )}
 
       {/* Desktop Persistent Sidebar */}
-      <aside className="hidden lg:block w-[252px] shrink-0 bg-[#f3f2ee] border-r border-[#e5e3dc] sticky top-0 h-screen p-4 overflow-y-auto">
+      <aside className="hidden lg:block w-[244px] shrink-0 bg-[#F7F7F8] border-r border-[#E4E4E7] sticky top-0 h-screen px-3.5 py-5 overflow-y-auto">
         {renderSidebarNav()}
       </aside>
 
       {/* Focused Main Workspace Viewport */}
-      <main className="flex-1 min-w-0">
-        <div className="max-w-[1120px] mx-auto px-5 sm:px-8 lg:px-10 py-7 sm:py-9">
+      <main className="flex-1 min-w-0 bg-white">
+        <div className="max-w-[1140px] mx-auto px-5 sm:px-8 lg:px-10 py-6 sm:py-8">
           {activeTab === 'curator' && (
             <CuratorHomeView
               data={data}

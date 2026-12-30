@@ -2,7 +2,6 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   FONT_PAIRS,
-  HERO_LAYOUTS,
   analyzeCatalogGaps,
   buildStagePromptForGpt,
   makeRawGitHubUrl,
@@ -143,12 +142,11 @@ describe('analyzeCatalogGaps', () => {
 });
 
 describe('pickDesignAxesForArchetype', () => {
-  it('returns valid distinct axes from the curated lists', () => {
+  it('returns valid distinct font pairs from the curated list', () => {
     const a1 = pickDesignAxesForArchetype(1);
     const a2 = pickDesignAxesForArchetype(2);
-    assert.ok(HERO_LAYOUTS.some((h) => h.id === a1.heroLayoutId));
     assert.ok(FONT_PAIRS.some((f) => f.id === a1.fontPairId));
-    assert.notEqual(a1.heroLayoutId, a2.heroLayoutId);
+    assert.notEqual(a1.fontPairId, a2.fontPairId);
   });
 });
 
@@ -215,7 +213,7 @@ describe('buildStagePromptForGpt', () => {
     assert.ok(prompt.includes('заменить на реальные контакты'));
   });
 
-  it('generates a compact XML stage 02 prompt in matrix mode without visual_reference=none or duplicate archetype brief', () => {
+  it('generates an expressive, compact stage 02 v2 prompt without wireframe traps, fixed hex palettes, or duplicate brief', () => {
     const prompt = buildStagePromptForGpt({
       stageStep: '02',
       tier: 'mini',
@@ -223,30 +221,36 @@ describe('buildStagePromptForGpt', () => {
       archetype: mockArchetypes[1],
       persona: mockPersonas[1],
       prompts: mockPrompts,
-      heroLayoutId: 'portrait-left',
       fontPairId: 'prata-manrope',
       referenceMode: 'none',
       contentSourceMode: 'matrix',
+      photoMode: 'generate',
     });
 
     assert.ok(prompt.length < 4600, `Expected compact prompt < 4600 chars, got ${prompt.length}`);
-    assert.ok(prompt.includes('<priority_order>'));
-    assert.ok(prompt.includes('<art_direction>'));
-    assert.ok(prompt.includes('<ban_to_replace>'));
-    assert.ok(prompt.includes('<technical_contract>'));
+    assert.ok(prompt.includes('витринный шаблон на продажу'));
+    assert.ok(prompt.includes('Сгенерируй сам живой'));
+    assert.ok(prompt.includes('1 настоящий, продуманный интерактив'));
+    assert.ok(prompt.includes('content-matrix.md'));
+    assert.ok(prompt.includes('Prata'));
     assert.ok(
       !/#[0-9a-f]{6}/i.test(prompt),
       'Stage 02 must not hardcode fixed hex color palettes'
     );
-    assert.ok(prompt.includes('подбери собственную сложную матовую палитру'));
-    assert.ok(prompt.includes('Prata'));
-    assert.ok(prompt.includes('content-matrix.md'));
     assert.ok(
-      !prompt.includes('<visual_reference'),
-      'Must omit <visual_reference> completely when referenceMode is none'
+      !prompt.includes('всегда выбирай воздух и читаемость'),
+      'Stage 02 must not include defensive strip-decor rule'
     );
     assert.ok(
-      !prompt.includes('Бриф специалиста:') && !prompt.includes('Бриф КПТ М:'),
+      !prompt.includes('линиями 1px') && !prompt.includes('Геометрия Hero'),
+      'Stage 02 must not lock rigid wireframe Hero or 1px-line replacement traps'
+    );
+    assert.ok(
+      !prompt.includes('Референс ('),
+      'Must omit reference section completely when referenceMode is none'
+    );
+    assert.ok(
+      !prompt.includes('Бриф КПТ М:'),
       'Must not duplicate generic archetype brief when content matrix is attached'
     );
     assert.ok(!prompt.includes('mini-kpt02'), 'Stage 02 should not include internal slug');
@@ -264,7 +268,6 @@ describe('buildStagePromptForGpt', () => {
       fontPairId: 'golos-ibm',
     });
 
-    assert.ok(prompt.includes('Бриф специалиста:'));
     assert.ok(prompt.includes('Бриф КПТ М:'));
     assert.ok(prompt.includes('Дмитрий Карпов'));
     assert.ok(
@@ -273,7 +276,7 @@ describe('buildStagePromptForGpt', () => {
     );
   });
 
-  it('includes 2-step deconstruction protocol for site references, translation for mood, and slot mode', () => {
+  it('supports site/mood references and slot/attach photo modes cleanly', () => {
     const sitePrompt = buildStagePromptForGpt({
       stageStep: '02',
       tier: 'mini',
@@ -282,13 +285,13 @@ describe('buildStagePromptForGpt', () => {
       persona: mockPersonas[1],
       prompts: mockPrompts,
       referenceMode: 'site',
-      referenceNote: 'взять сетку первого экрана',
+      referenceNote: 'взять ритм первого экрана',
       photoMode: 'slot',
     });
-    assert.ok(sitePrompt.includes('<visual_reference type="site_screenshot">'));
+    assert.ok(sitePrompt.includes('Референс (скриншот сайта):'));
     assert.ok(sitePrompt.includes('5 абстрактных принципов'));
     assert.ok(sitePrompt.includes('на основе приложенного референса'));
-    assert.ok(sitePrompt.includes('нейтральный слот'));
+    assert.ok(sitePrompt.includes('композиционный слот'));
 
     const moodPrompt = buildStagePromptForGpt({
       stageStep: '02',
@@ -299,9 +302,11 @@ describe('buildStagePromptForGpt', () => {
       prompts: mockPrompts,
       referenceMode: 'mood',
       referenceNote: 'перенести палитру рисунка',
+      photoMode: 'attach',
     });
-    assert.ok(moodPrompt.includes('<visual_reference type="mood_art">'));
+    assert.ok(moodPrompt.includes('Референс (картинка настроения / арт):'));
     assert.ok(moodPrompt.includes('таблицу перевода'));
+    assert.ok(moodPrompt.includes('Фотография специалиста приложена'));
   });
 
   it('includes slug only on publish-prep stage 07', () => {
