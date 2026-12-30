@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Михаил Ветров — психолог в Санкт-Петербурге и онлайн</title>
+<meta name="description" content="Индивидуальные встречи для взрослых. Отношения, возрастные кризисы, злость и внутренняя опора. 50 минут — 5 500 ₽.">
+<style>
+@font-face{font-family:Manrope;src:url(assets/manrope.woff) format("woff");font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/manrope-bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Cormorant;src:url(assets/cormorant.woff) format("woff");font-display:swap}
+:root{
+  --paper:#faf9f4;--warm:#f5f3eb;--pine:#1b4137;--ink:#252f2c;--sub:#50615a;
+  --sage:#e9eee6;--rule:#c8cfc4;--ease:cubic-bezier(.22,.72,.25,1);
+  --space:clamp(64px,5.8vw,90px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.58 Manrope,sans-serif;-webkit-font-smoothing:antialiased}
+body,h1,h2,h3,p,figure,ul,ol{margin:0}
+h1,h2,h3,.brand,.price{font:400 1em/1.06 Cormorant,Georgia,serif;letter-spacing:-.035em;color:var(--pine);-webkit-text-stroke:.012em}
+h2{font-size:clamp(48px,4.45vw,66px)}
+h3{font-size:clamp(28px,2.35vw,36px);letter-spacing:-.02em}
+p{max-width:65ch;text-wrap:pretty}
+svg{width:1.3em;height:1.3em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,a,summary{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .22s var(--ease),color .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease)}
+button{border:0;padding:0;color:inherit;font:inherit;background:none}
+:focus-visible{outline:3px solid #98602d;outline-offset:5px}
+:is(a,button,summary):active{box-shadow:inset 0 0 0 99em #254e4116}
+::selection{background:#d4dfc9;color:#142a24}
+.wrap{width:min(86%,1240px);margin-inline:auto}
+.etch{mix-blend-mode:multiply;filter:grayscale(.45)}
+header{position:relative;z-index:3;background:var(--paper);box-shadow:0 1px #243f301c}
+.header-row,.brand,nav,.outline,.primary,.facts,.facts span,.kicker,.section-head,.controls,.round,.tab,.check,.top,.link,.foot-row{display:flex;align-items:center}
+.header-row{height:82px;justify-content:space-between;gap:25px}
+.brand{font-size:29px;gap:13px;letter-spacing:-.03em;-webkit-text-stroke:.025em;white-space:nowrap}
+.brand img{width:50px;filter:contrast(1.55) grayscale(.4)}
+nav{gap:clamp(25px,3.1vw,54px);font-size:16px}
+nav a{padding:10px 0;background:linear-gradient(var(--pine),var(--pine)) left bottom 6px/0 1px no-repeat;transition:background-size .25s var(--ease)}
+.outline,.primary{border-radius:60px;justify-content:center;width:max-content;font-weight:700}
+.outline{font-size:15px;padding:10px 21px;border:1px solid var(--pine);color:var(--pine);gap:15px}
+.primary{min-height:58px;padding:14px 28px;gap:27px;color:white;background:var(--pine);font-size:17px}
+.primary svg{width:23px;height:23px}
+.menu,.mobile-contact{display:none}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--warm)}
+.portrait,.coast{position:absolute;z-index:-1}
+.portrait{right:0;top:0;height:100%;width:63%;object-fit:cover;object-position:58% top;mask-image:linear-gradient(to right,transparent 0%,#0002 11%,#0009 25%,#000 43%)}
+.coast{width:min(52%,840px);height:calc(clamp(166px,14vw,218px) + 10px);bottom:-30px;left:-.7%;opacity:.82}
+.intro{padding-top:clamp(65px,5.4vw,86px);padding-bottom:clamp(166px,14vw,218px)}
+.kicker{font-size:14px;line-height:1.5;letter-spacing:.145em;text-transform:uppercase;gap:16px;color:var(--pine);font-weight:700}
+.kicker:before{content:"";height:1px;background:#668176;width:44px}
+h1{font-size:clamp(72px,6.95vw,104px);margin:16px 0 20px -.04em;line-height:1.02;letter-spacing:-.034em}
+.lead{text-wrap:balance;font-size:clamp(19px,1.4vw,21px);line-height:1.55;max-width:min(48%,510px);letter-spacing:-.012em}
+.facts{margin:30px 0 34px;gap:21px}
+.facts span{gap:9px}
+.facts span+span{position:relative;padding-left:21px}
+.facts span+span:before{position:absolute;content:"";width:1px;height:19px;background:#a0aba2;left:0}
+.facts svg{color:var(--pine)}
+@keyframes appear{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.intro>*,.panel:not([hidden]),details[open] .more,.show{animation:appear .38s var(--ease) backwards}
+.intro .lead{animation-delay:50ms}
+.intro .facts,.intro .primary{animation-delay:100ms}
+.topics{padding:calc(var(--space) * .8) 0 var(--space)}
+.section-head{justify-content:space-between;gap:14px}
+.controls{gap:10px;color:var(--pine)}
+.counter{margin-right:14px;font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:.03em}
+.round{width:46px;height:46px;justify-content:center;border:1px solid #8f9f95;border-radius:50%}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:32px}
+.tab{position:relative;gap:clamp(12px,1.3vw,20px);text-align:left;font-size:clamp(17px,1.36vw,21px);letter-spacing:-.02em;padding:18px 12px 21px;justify-content:center;border-bottom:1px solid #b3bdb2;color:var(--sub)}
+.tab img{width:clamp(62px,5.3vw,82px);height:72px;object-fit:contain;transition:opacity .24s var(--ease)}
+.tab[aria-selected=true]{color:var(--pine);-webkit-text-stroke:.025em}
+.tab:after{position:absolute;content:"";left:0;bottom:-1px;width:100%;height:3px;background:var(--pine);opacity:0;transition:opacity .24s var(--ease)}
+.tab[aria-selected=true]:after{opacity:1}
+.panel{padding:40px 0 36px}
+.panel ol,.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;list-style:none;padding:0}
+.panel li{position:relative}
+.panel li+li:before{position:absolute;content:"";right:calc(100% + 1.6vw);top:16px;width:clamp(22px,2vw,32px);height:1px;background:#6b8076}
+.panel li+li:after{position:absolute;content:"";right:calc(100% + 1.6vw);top:12px;width:8px;height:8px;border:solid #6b8076;border-width:1px 1px 0 0;transform:rotate(45deg)}
+.panel p,.stages p{margin-top:14px}
+.limits{display:flex;gap:26px;border-top:1px solid var(--rule);padding-top:22px;font-size:16px;color:var(--sub)}
+.limits b{flex:none;color:var(--pine)}
+.limits p{max-width:74ch}
+.about{background:var(--sage);padding:var(--space) 0}
+.split{display:grid;grid-template-columns:.94fr 1.06fr;gap:8%;align-items:center}
+.cabinet{width:100%;height:100%;min-height:380px;max-height:520px;object-fit:cover;border-radius:5px}
+.bio>p{margin:20px 0 25px}
+details{border-block:1px solid #aebdb2}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:18px;line-height:1.35;font-weight:bold;color:var(--pine);padding:20px 0}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .25s var(--ease)}
+[open] summary svg{transform:rotate(45deg)}
+.more{padding-bottom:22px;font-size:16px}
+.more p+p{margin-top:12px}
+.check{margin-top:22px;gap:15px;align-items:flex-start;font-size:16px;color:var(--pine)}
+.check svg{width:28px;height:28px}
+.check b{display:block;margin-bottom:3px}
+.process{padding:var(--space) 0}
+.stages{margin:42px 0 36px}
+.stages li{position:relative}
+.stages li:not(:last-child):after{content:"";position:absolute;top:20px;left:56px;width:calc(120% - 70px);border-top:1px solid #a2b3a6}
+.num{display:grid;place-items:center;width:41px;height:41px;border:1px solid #748d7f;border-radius:50%;margin-bottom:19px;color:var(--pine);font-variant-numeric:tabular-nums;font-size:16px}
+.conditions{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start}
+.end{position:relative;isolation:isolate;overflow:hidden;background:var(--warm);padding:var(--space) 0}
+.end .split{align-items:start}
+.price{font-size:clamp(46px,4.2vw,64px);margin:20px 0 13px;letter-spacing:-.04em}
+.price span{font:17px Manrope,sans-serif;letter-spacing:0;-webkit-text-stroke:0;vertical-align:middle}
+.terms p:not(.price){font-size:16px;max-width:46ch}
+.terms p+p{margin-top:8px}
+.contacts>p{margin:16px 0 26px}
+.contacts:focus-visible{outline-offset:8px}
+.link{gap:16px;border-top:1px solid var(--rule);padding:15px 0;font-size:19px;letter-spacing:-.01em;color:var(--pine)}
+.link:last-child{border-bottom:1px solid var(--rule)}
+.link>svg:last-child{margin-left:auto}
+.link.primary{padding:15px 26px;color:white;width:100%;margin-bottom:13px;border:0;font-size:17px}
+.foot-row{border-top:1px solid var(--rule);justify-content:space-between;gap:15px;padding:23px 0;font-size:14px;color:var(--sub)}
+.top{gap:10px;min-height:42px}
+@media(hover:hover){
+ nav a:hover{background-size:100% 1px}
+ .primary:hover,.outline:hover,.round:hover{background:#31594d;color:white;border-color:#31594d}
+ .tab:hover{background:#e7ede470;color:var(--pine)}
+ .tab:hover:after{opacity:.45}
+ .tab[aria-selected=true]:hover:after{opacity:1}
+ summary:hover,.link:not(.primary):hover,.top:hover{color:#386342;background-color:#d3ddcd4d}
+}
+.primary:active,.round:active,.outline:active{background:#102e27;color:white}
+@media(min-width:1700px){
+ .portrait{width:calc(50% + 216px);object-position:58% top}
+ .intro{padding-bottom:244px}
+ .coast{width:940px;height:263px;bottom:-39px}
+}
+@media(max-width:1150px){
+ .wrap{width:90%}
+ .header-row{gap:18px}
+ .brand{font-size:26px;gap:8px}
+ .brand img{width:42px}
+ nav{font-size:15px;gap:22px}
+ .intro{padding-bottom:150px}
+ .coast{height:160px}
+ .facts{gap:14px;font-size:16px}
+ .facts span+span{padding-left:14px}
+ .portrait{width:61%;object-position:55% top}
+ .tab{font-size:17px;padding-inline:6px}
+ .split{gap:6%}
+ .stages,.panel ol{gap:5%}
+ .panel li+li:before,.panel li+li:after{right:calc(100% + 1.2vw)}
+ .stages li:not(:last-child):after{width:calc(116% - 70px)}
+}
+@media(max-width:960px){
+ body{font-size:16px}
+ .header-row{height:74px}
+ .mobile-contact{display:block}
+ .menu{order:3;display:grid;align-content:center;justify-items:center;gap:6px;width:44px;height:44px;margin-right:-8px}
+ .menu span{width:27px;height:1.5px;background:var(--pine);transition:transform .23s var(--ease)}
+ .menu[aria-expanded=true] span:first-child{transform:translateY(3.75px) rotate(45deg)}
+ .menu[aria-expanded=true] span+span{transform:translateY(-3.75px) rotate(-45deg)}
+ nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:8px 5% 24px;background:var(--paper);box-shadow:0 18px 18px -14px #19261e42}
+ nav.open{display:grid;gap:0;animation:appear .2s var(--ease)}
+ nav a{padding:14px 0;border-top:1px solid var(--rule);font-size:17px}
+ .outline{margin-left:auto}
+ .portrait{width:58%;mask-image:linear-gradient(90deg,transparent,#0003 18%,#000 40%)}
+ h1{font-size:7.65vw}
+ .kicker{letter-spacing:.09em;gap:10px}
+ .kicker:before{width:29px}
+ .intro{padding:54px 0 136px}
+ .coast{height:144px}
+ .lead{font-size:18px;max-width:47%}
+ .facts{display:grid;gap:8px;margin:20px 0 24px}
+ .facts span+span{padding:0}
+ .facts span+span:before{display:none}
+ .tab{flex-direction:column;gap:9px;text-align:center}
+ .cabinet{max-height:480px}
+ .panel li+li:before,.panel li+li:after{display:none}
+ .primary{min-height:52px;font-size:16px}
+ .conditions{gap:4%}
+ summary{font-size:16px}
+ .split{grid-template-columns:1fr 1.2fr}
+}
+@media(max-width:760px){
+ :root{--space:48px}
+ .wrap{width:min(89%,550px)}
+ .header-row{height:65px;gap:12px}
+ .brand{font-size:24px}
+ .brand img{width:38px}
+ .outline{font-size:14px;padding:8px 14px}
+ .outline svg{display:none}
+ .hero{display:flex;flex-direction:column}
+ .portrait{position:relative;z-index:0;width:100%;height:clamp(245px,82vw,410px);object-position:62% top;mask-image:linear-gradient(to bottom,#000 72%,#000e 79%,transparent 100%)}
+ .intro{position:relative;padding:0 0 clamp(104px,26vw,145px);margin-top:-12px}
+ .kicker{font-size:14px;letter-spacing:.08em}
+ .kicker:before{width:25px}
+ h1{font-size:min(13.75vw,79px);margin:9px 0 13px -.03em}
+ .lead{max-width:100%;font-size:17px;line-height:1.5;text-wrap:pretty}
+ .facts{font-size:16px;gap:6px;margin:17px 0 21px}
+ .facts span{gap:9px}
+ .facts svg{width:19px;height:19px}
+ .intro .primary{width:100%;min-height:54px;gap:18px;padding-inline:15px}
+ .coast{width:min(100%,560px);height:clamp(104px,26vw,145px);left:-1%;bottom:-13px}
+ h2{font-size:clamp(36px,10.2vw,50px)}
+ .counter{display:none}
+ .round{width:41px;height:41px}
+ .controls{gap:5px}
+ .tabs{margin-top:22px;grid-template-columns:1fr 1fr;gap:6px}
+ .tab{font-size:16px;line-height:1.25;gap:4px;border:1px solid #c8cfc4;border-radius:5px;padding:11px 6px 12px}
+ .tab img{height:54px;width:56px}
+ .tab[aria-selected=true]{background:var(--sage);border-color:#587468}
+ .tab:after{width:40%;left:30%;bottom:0;height:2px}
+ .tab:nth-child(2){text-wrap:balance}
+ .section-head h2{font-size:min(9.7vw,50px)}
+ .panel{padding:28px 0}
+ .stages,.panel ol,.split,.conditions{grid-template-columns:1fr;gap:0}
+ .panel ol{gap:22px}
+ .panel li{padding-left:25px}
+ .panel li:before,.panel li+li:before{display:block;position:absolute;content:"";width:1px;left:4px;top:15px;height:calc(100% + 22px);background:#a6b2a6}
+ .panel li:last-child:before{display:none}
+ .panel li:after,.panel li+li:after{display:block;content:"";position:absolute;left:0;top:11px;width:9px;height:9px;background:var(--pine);border-radius:50%;border:none}
+ .panel p,.stages p{margin-top:7px}
+ .limits{display:block;font-size:15px}
+ .limits p{margin-top:7px}
+ .cabinet{width:100%;min-height:0;height:auto;aspect-ratio:1.52;margin-bottom:25px}
+ .bio>p{margin:15px 0}
+ .check{gap:10px}
+ .check svg{width:23px;height:23px}
+ .check p{font-size:15px}
+ .stages{gap:26px;margin:30px 0}
+ .stages li{padding-left:49px}
+ .stages li:not(:last-child):after{top:43px;left:16px;width:1px;height:calc(100% - 25px);border:0;background:var(--rule)}
+ .num{position:absolute;left:0;top:-1px;width:34px;height:34px;font-size:14px}
+ .conditions details+details{border-top:0}
+ summary{padding:17px 0}
+ .end .split{gap:36px}
+ .price{margin:13px 0}
+ .contacts>p{margin:15px 0 20px}
+ .link{font-size:17px}
+ .foot-row{padding:17px 0}
+ .terms p:not(.price){max-width:100%}
+ .top{gap:5px;white-space:nowrap}
+}
+@media(max-width:480px){
+ .outline{display:none}
+ .header-row{gap:5px}
+ .brand{font-size:25px}
+ .tab{font-size:15px}
+}
+@media(max-width:374px){
+ .kicker{letter-spacing:.04em;font-size:14px}
+ .kicker:before{display:none}
+ .controls{display:none}
+ .tab{font-size:14px}
+ .intro .primary{font-size:15px}
+ .link.primary{gap:9px;padding-inline:15px;font-size:16px}
+ .top svg{display:none}
+}
+@supports (-webkit-mask-image:linear-gradient(#000,transparent)){
+ .portrait{-webkit-mask-image:linear-gradient(to right,transparent 0%,#0002 11%,#0009 25%,#000 43%)}
+ @media(max-width:960px){.portrait{-webkit-mask-image:linear-gradient(90deg,transparent,#0003 18%,#000 40%)}}
+ @media(max-width:760px){.portrait{-webkit-mask-image:linear-gradient(to bottom,#000 72%,#000e 79%,transparent 100%)}}
+}
+</style>
+</head>
+<body id="top">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 5l14 14M6 19h13V6"/></symbol>
+ <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+</svg>
+<header>
+ <div class="wrap header-row">
+  <a class="brand" href="#top"><img class="etch" src="assets/boat.webp" alt="">Михаил Ветров</a>
+  <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span></span><span></span></button>
+  <nav id="nav" aria-label="Разделы страницы">
+   <a href="#topics">С чем приходят</a><a href="#about">Обо мне</a><a href="#process">Как я работаю</a><a href="#price">Стоимость</a><a href="#contacts" class="mobile-contact">Контакты</a>
+  </nav>
+  <a class="outline" href="#contacts">Контакты <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+ </div>
+</header>
+<main>
+ <section aria-labelledby="name" class="hero">
+  <img class="portrait" src="assets/mikhail.webp" alt="Михаил Ветров в кабинете" fetchpriority="high" width="1536" height="1024">
+  <img class="coast etch" src="assets/gulf.webp" alt="">
+  <div class="wrap intro">
+   <div class="kicker">Психолог · Гештальт-терапевт</div>
+   <h1 id="name">Михаил Ветров</h1>
+   <p class="lead">Помогаю разобраться в отношениях, говорить о злости и находить опору, когда привычная жизнь меняется.</p>
+   <div class="facts">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></svg>Санкт-Петербург и онлайн</span>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>50 минут · 5 500 ₽</span>
+   </div>
+   <a href="#contacts" class="primary">Записаться на встречу <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+  </div>
+ </section>
+ <section id="topics" class="topics wrap" aria-labelledby="topic-title">
+  <div class="section-head">
+   <h2 id="topic-title">С чем приходят</h2>
+   <div class="controls">
+    <span class="counter" aria-hidden="true">01  /  04</span>
+    <button class="round" aria-label="Предыдущая тема"><svg aria-hidden="true" style="transform:rotate(180deg)"><use href="#right"/></svg></button>
+    <button class="round" aria-label="Следующая тема"><svg aria-hidden="true"><use href="#right"/></svg></button>
+   </div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Темы встреч">
+   <button class="tab" role="tab" aria-selected="true" id="t1" aria-controls="p1"><img class="etch" src="assets/gulls.webp" alt="">Отношения</button>
+   <button class="tab" role="tab" aria-selected="false" id="t2" aria-controls="p2" tabindex="-1"><img class="etch" src="assets/boat.webp" alt="">Возрастные кризисы</button>
+   <button class="tab" role="tab" aria-selected="false" id="t3" aria-controls="p3" tabindex="-1"><img class="etch" src="assets/wave.webp" alt="">Злость и обида</button>
+   <button class="tab" role="tab" aria-selected="false" id="t4" aria-controls="p4" tabindex="-1"><img class="etch" src="assets/lighthouse.webp" alt="">Внутренняя опора</button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+   <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
+    <ol>
+     <li><h3>Что происходит</h3><p>Хочется больше близости, но разговор об этом каждый раз заканчивается ссорой.</p></li>
+     <li><h3>Что мешает</h3><p>Страшно услышать отказ. Вместо просьбы получается упрёк. Партнёр защищается, и вы оба замолкаете.</p></li>
+     <li><h3>Что попробуем</h3><p>Разберём один разговор по фразам. Найдём момент, когда стало обидно, и попробуем сказать прямо, чего вам не хватило.</p></li>
+    </ol>
+   </div>
+   <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
+    <ol>
+     <li><h3>Что происходит</h3><p>К сорока годам многое получилось. А теперь всё чаще думаете, хотите ли ещё десять лет жить так же.</p></li>
+     <li><h3>Что мешает</h3><p>Даже небольшая перемена кажется предательством того, во что вы вложили столько сил. Решение откладывается.</p></li>
+     <li><h3>Что попробуем</h3><p>Выясним, с чем жаль расставаться, а что уже тяготит. Выберем один способ проверить свой интерес без резких перемен.</p></li>
+    </ol>
+   </div>
+   <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
+    <ol>
+     <li><h3>Что происходит</h3><p>Весь день удаётся сдерживаться, а вечером из-за пустяка срываетесь на близких.</p></li>
+     <li><h3>Что мешает</h3><p>Вы привыкли замечать злость только в момент срыва. Потом становится стыдно, и вы ещё сильнее себя сдерживаете.</p></li>
+     <li><h3>Что попробуем</h3><p>Поищем ранние признаки злости — например, напряжение в плечах или сжатые зубы. Потренируемся обозначать границу до того, как захочется кричать.</p></li>
+    </ol>
+   </div>
+   <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden>
+    <ol>
+     <li><h3>Что происходит</h3><p>Прежде чем принять решение, вы спрашиваете всех вокруг. После каждого совета ясности всё меньше.</p></li>
+     <li><h3>Что мешает</h3><p>Чужое одобрение ненадолго успокаивает. Но своё мнение всё труднее отличить от желания никого не расстроить.</p></li>
+     <li><h3>Что попробуем</h3><p>Возьмём одно решение и отделим ваши доводы от чужих ожиданий. Обсудим, как выдержать несогласие близких.</p></li>
+    </ol>
+   </div>
+  </div>
+  <div class="limits"><b>С чем не работаю</b><p>Не веду пары и не принимаю детей. Я психолог, не врач. Не ставлю диагнозов, не назначаю лечение и не оказываю экстренную помощь.</p></div>
+ </section>
+ <section id="about" class="about" aria-labelledby="about-title">
+  <div class="wrap split">
+   <img class="cabinet" src="assets/cabinet.webp" width="1536" height="1024" loading="lazy" alt="Два кресла у окна в кабинете на Петроградской стороне">
+   <div class="bio">
+    <h2 id="about-title">Обо мне</h2>
+    <p>Мне 39 лет. Восемь лет я веду частную практику. Мой подход — интегративный, в его основе гештальт-терапия.</p>
+    <p>Иногда в разговоре со мной повторяется то, что знакомо вам по жизни. Например, вы киваете, хотя хотите возразить. Я могу сделать паузу и спросить, согласны ли вы. Здесь можно попробовать ответить иначе.</p>
+    <details>
+     <summary>Образование и опыт <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+     <div class="more">
+      <p><b>Базовое образование.</b> В 2010 году окончил факультет психологии Санкт-Петербургского государственного университета. Квалификация — психолог, преподаватель психологии.</p>
+      <p><b>Подготовка в методе.</b> В 2015–2019 годах прошёл первую и вторую ступени программы «Теория и практика гештальт-терапии» Московского гештальт-института.</p>
+      <p><b>Практика.</b> С 2018 года консультирую взрослых индивидуально. Дважды в месяц хожу на супервизию, продолжаю личную терапию.</p>
+     </div>
+    </details>
+    <aside class="check">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5v6c0 6.5 5 9.5 8.5 11 3.5-1.5 8.5-4.5 8.5-11V5Z"/><path d="m8.4 11.6 2.4 2.5 5-5"/></svg>
+     <p><b>Как проверить диплом</b>На сайте Рособрнадзора откройте поиск по ФИС ФРДО и выберите «Высшее образование». Серию, номер и дату выдачи диплома СПбГУ пришлю по запросу.</p>
+    </aside>
+   </div>
+  </div>
+ </section>
+ <section class="process wrap" id="process" aria-labelledby="work-title">
+  <h2 id="work-title">Как я работаю</h2>
+  <ol class="stages">
+   <li><span class="num">01</span><h3>Первая встреча</h3><p>Сначала познакомимся. Я расскажу о правилах работы и спрошу, что привело вас именно сейчас. Можно начать с недавнего эпизода.</p></li>
+   <li><span class="num">02</span><h3>Раз в неделю</h3><p>Разбираем ситуации, которые вас задели. Замечаем, что вы чувствуете, о чём молчите. Иногда я предлагаю вслух произнести трудную фразу.</p></li>
+   <li><span class="num">03</span><h3>Что меняется</h3><p>Каждые четыре встречи сверяемся с вашей целью. Например, стало ли легче отказывать без оправданий. Если сдвигов нет, меняем способ работы.</p></li>
+  </ol>
+  <div class="conditions">
+   <details>
+    <summary>Как пройдут первые 50 минут <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+    <div class="more">
+     <p><b>В начале</b> обсудим конфиденциальность, оплату и ваши вопросы ко мне. Если пока трудно подобрать слова, я помогу начать разговор.</p>
+     <p><b>Основное время</b> посвятим тому, что беспокоит сейчас. Спрошу, в каких ситуациях особенно трудно, что вы уже пробовали и что помогло хотя бы немного. Рассказывать всю биографию необязательно.</p>
+     <p><b>За пять минут до конца</b> подведём итог. Сформулируем, что хотелось бы изменить и по чему вы это заметите. Вы сможете решить позже, хотите ли встречаться дальше.</p>
+     <p><b>Место и время.</b> Принимаю в отдельном кабинете у метро «Петроградская» или по видеосвязи. Для онлайн-встречи подойдёт тихое место, где вас не слышат. Если продолжим, закрепим удобное время.</p>
+    </div>
+   </details>
+   <details>
+    <summary>Этика и конфиденциальность <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+    <div class="more">
+     <p>Я не записываю встречи, не публикую истории клиентов и не прошу об отзывах. С близкими не обсуждаю ни разговор, ни сам факт обращения.</p>
+     <p>На супервизии я обсуждаю свою работу с другим специалистом без имён и деталей, по которым вас можно узнать. Границы конфиденциальности, в том числе при угрозе жизни, обсудим до начала работы.</p>
+     <p>Любой вопрос можно оставить без ответа, а от упражнения отказаться. Если что-то в моих словах задело вас, об этом тоже можно поговорить.</p>
+    </div>
+   </details>
+  </div>
+ </section>
+ <div class="end">
+  <div class="wrap split">
+   <section id="price" class="terms" aria-labelledby="cost-title">
+    <h2 id="cost-title">Стоимость</h2>
+    <p class="price">5 500 ₽ <span>/  50 минут</span></p>
+    <p>Очно в Петербурге и по видеосвязи. Первая встреча стоит столько же.</p>
+    <p>Если планы изменились, предупредите меня минимум за 24 часа. Тогда отмена или перенос бесплатны. Позже — полная стоимость встречи.</p>
+   </section>
+   <section id="contacts" class="contacts" aria-labelledby="contact-title" tabindex="-1">
+    <h2 id="contact-title">Связаться со мной</h2>
+    <p>Можно написать без звонка. Укажите, когда вам удобно встретиться и как — в кабинете или онлайн.</p>
+    <a class="link primary" role="link" aria-disabled="true" tabindex="0">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M21.4 3.5c.95-.36 1.57.16 1.34 1.42l-3.42 16c-.19 1.01-.91 1.24-1.74.67l-5.23-3.86-2.52 2.43c-.28.28-.5.51-1.03.51l.39-5.34L18.9 6.6c.42-.37-.09-.58-.65-.23L6.32 13.9l-5.13-1.61c-1.12-.36-1.16-1.13.23-1.66Z"/></svg>
+     Написать в Telegram <svg aria-hidden="true"><use href="#external"/></svg>
+    </a>
+    <a class="link" role="link" aria-disabled="true" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>mail@vetrov-psy.ru <svg aria-hidden="true"><use href="#external"/></svg></a>
+    <a class="link" role="link" aria-disabled="true" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9.5" r="3"/><path d="M5 19c2-6 12-6 14 0"/></svg>Профиль на b17.ru <svg aria-hidden="true"><use href="#external"/></svg></a>
+   </section>
+  </div>
+ </div>
+</main>
+<footer>
+ <div class="wrap foot-row">
+  <span>© Михаил Ветров  ·  Самозанятый</span>
+  <a class="top" href="#top">Наверх <svg aria-hidden="true" style="transform:rotate(-90deg)"><use href="#right"/></svg></a>
+ </div>
+</footer>
+<script>
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('nav');
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+}
+menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+document.querySelector('header').addEventListener('focusout', event => {
+  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) toggleMenu(false);
+});
+const tabs = [...document.querySelectorAll('.tab')];
+let current = 0;
+function selectTopic(index,focus = false) {
+  current = (index + tabs.length) % tabs.length;
+  tabs.forEach((tab,i) => {
+    tab.setAttribute('aria-selected', String(i === current));
+    tab.tabIndex = i === current ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = i !== current;
+  });
+  document.querySelector('.counter').textContent = '0' + (current + 1) + '  /  04';
+  if (focus) tabs[current].focus();
+}
+tabs.forEach((tab,i) => {
+  tab.addEventListener('click', () => selectTopic(i));
+  tab.addEventListener('keydown', event => {
+    const keys = { ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:tabs.length-1 };
+    if (Object.hasOwn(keys,event.key)) {
+      event.preventDefault();
+      selectTopic(keys[event.key],true);
+    }
+  });
+});
+document.querySelectorAll('.round').forEach((button,i) => {
+  button.addEventListener('click', () => selectTopic(current + (i ? 1 : -1)));
+});
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if(entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('.cabinet,.num,.tab img').forEach(item => observer.observe(item));
+}
+</script>
+</body>
+</html>

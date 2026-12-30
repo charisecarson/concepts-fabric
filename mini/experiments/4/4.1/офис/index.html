@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дмитрий Карпов — психолог в Санкт-Петербурге и онлайн</title>
+<style>
+@font-face{font-family:Lora;src:url(assets/Lora_400Regular.ttf)}
+@font-face{font-family:Manrope;src:url(assets/Manrope_400Regular.ttf)}
+@font-face{font-family:Manrope;src:url(assets/Manrope_700Bold.ttf);font-weight:700}
+*{box-sizing:border-box}
+:root{--paper:#faf7f0;--ink:#292921;--red:#993e25;--line:#cbc6b9;--sand:#eee9df;--serif:Lora,Georgia,serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.55 Manrope,Arial,sans-serif}
+.wrap{width:min(87%,1200px);margin:auto}
+a,button,summary{color:inherit;text-decoration:none;cursor:pointer;transition:color .2s,background .2s,border-color .2s,opacity .2s}
+button{font:inherit;background:none;border:0;padding:0}
+a:hover,summary:hover,button:hover{color:var(--red)}
+:focus-visible{outline:3px solid #31748b;outline-offset:5px}
+:is(a,button,summary):active{opacity:.68}
+header,.brand,nav,.row,.action,.location,.btn,.between,summary,.link{display:flex;align-items:center}
+header,.between,summary{justify-content:space-between}
+header{height:94px;border-bottom:1px solid var(--line);font-size:15px}
+.brand{gap:13px;font:21px var(--serif);letter-spacing:-.04em}
+.brand img{width:43px}
+nav{gap:clamp(20px,3vw,50px)}
+.link{color:var(--red);font-weight:bold;gap:12px}
+.link:hover{color:var(--ink)}
+.arrow{width:21px;height:21px;stroke:currentColor;stroke-width:1.55;fill:none}
+.hero{display:grid;grid-template-columns:51% 49%;align-items:center;padding:46px 0 64px}
+.photo{width:100%;aspect-ratio:1.04;object-fit:cover;border-radius:16px;object-position:50% 30%}
+.location{gap:9px;font-size:16px}
+.location svg{color:var(--red)}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1,h2,h3,.price,.example,summary{font-family:var(--serif);line-height:1.12;letter-spacing:-.045em}
+h1{font-size:clamp(76px,7.6vw,106px);line-height:1;letter-spacing:-.065em;margin:26px 0 29px}
+.surname{display:flex;align-items:baseline;gap:3%}
+.surname img{width:30%}
+.intro{max-width:min(93%,485px);font-size:clamp(19px,1.5vw,22px);line-height:1.46;letter-spacing:-.018em}
+.action{gap:28px;margin-top:36px}
+.btn{background:var(--red);color:white;border-radius:50px;padding:18px 29px;gap:32px;font-size:17px;font-weight:700;justify-content:center}
+.btn:hover{background:#77301e;color:white}
+.rate{font-size:17px;white-space:nowrap}
+section:not(.hero){padding:76px 0}
+.tint{background:var(--sand)}
+h2{font-size:clamp(42px,4.2vw,60px)}
+h3,.example,summary{font-size:27px;letter-spacing:-.035em}
+.hint,small,footer{font-size:15px;color:#59574f}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);margin-top:38px}
+.choices button{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 4px 22px;border-bottom:1px solid #b2ad9f;font-size:18px}
+.choices img{width:26%;max-width:80px}
+.choices button[aria-pressed=true]{color:var(--red);border-bottom-color:var(--red);box-shadow:0 2px var(--red);font-weight:bold}
+.choices button:hover{background:#e8e1d5}
+.grid,.case{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+.case{padding:38px 0;animation:appear .32s ease}
+[hidden]{display:none!important}
+@keyframes appear{from{opacity:.35}to{opacity:1}}
+b{display:block;margin-bottom:8px}
+.limit{font-size:16px;border-top:1px solid var(--line);padding-top:24px;display:flex;gap:32px}
+.limit strong{flex-shrink:0}
+.limit span{max-width:65ch}
+.split{display:grid;grid-template-columns:41% 54%;gap:5%}
+.bio{max-width:40ch;margin-top:24px}
+details{border-block:1px solid var(--line)}
+details+details{border-top:0}
+summary{padding:25px 0;list-style:none;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:30px/1 Manrope;color:var(--red);transition:transform .22s}
+details[open] summary:after{transform:rotate(45deg)}
+details[open] p{margin:0 0 22px;animation:appear .3s}
+.check{display:flex;gap:15px;align-items:flex-start;font-size:16px;margin-top:26px}
+.check svg{width:27px;height:27px;color:var(--red);flex:none}
+.check b{color:var(--red);margin-bottom:4px}
+#work{border-top:1px solid var(--line)}
+.grid{margin:40px 0}
+.step{border-top:1px solid var(--line);padding-top:18px}
+.step span{color:var(--red);font:22px var(--serif)}
+h3{margin:15px 0}
+#work details p{max-width:68ch}
+#contact{background:#30352e;color:var(--paper)}
+.price{font-size:49px;margin:28px 0 16px}
+.price span{font:18px Manrope;letter-spacing:0}
+#contact p{max-width:41ch;color:#e1e1d7}
+#contact h2+p{margin:14px 0 28px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.links .btn{background:var(--paper);color:var(--ink);gap:13px;padding:17px 10px}
+.links .btn:hover{background:#edcdb6}
+.links a:last-child{grid-column:1/-1;justify-self:start;margin-top:8px;border-bottom:1px solid}
+.links a:last-child:hover{color:#ffcead}
+footer{padding:24px 0}
+@media(max-width:1080px){
+.wrap{width:91%}.choices button{font-size:16px;gap:6px}.action{gap:16px}.btn{gap:18px;padding:16px 22px}nav{gap:18px}header{font-size:14px}.brand{font-size:18px}.photo{height:100%}.hero{padding:38px 0}.grid,.case{gap:3%}
+}
+@media(max-width:900px){nav{display:none}.choices button{flex-direction:column}.choices img{width:68px}.hero h1{font-size:68px}.rate{font-size:15px}.links{grid-template-columns:1fr}.action{flex-wrap:wrap}.case,.grid{gap:20px}.hero .btn{font-size:16px;padding:15px 17px}.intro{font-size:18px}}
+@media(max-width:740px){
+body{font-size:16px}.wrap{width:calc(100% - 40px)}header{height:70px}.brand{font-size:17px;gap:7px}.brand img{width:33px}.link{gap:5px}
+.hero,.split,.case,.grid{grid-template-columns:1fr;gap:26px}
+.hero{padding:26px 0 38px;gap:24px}.copy{display:contents}.photo{grid-row:3;height:auto;aspect-ratio:1.36;object-position:50% 17%;border-radius:11px}
+.hero h1{font-size:clamp(32px,8.9vw,59px);margin:-12px 0 -5px;display:flex;gap:.23em;white-space:nowrap}
+.surname img{display:block;width:1.95em;margin-left:.12em}.location{font-size:14px;gap:6px}.location svg{width:17px}.intro{max-width:100%;font-size:18px}.action{margin:0;justify-content:space-between;gap:10px}.hero .btn{padding:16px 21px;gap:16px}
+section:not(.hero){padding:44px 0}h2{font-size:clamp(32px,8.8vw,43px)}h3,.example,summary{font-size:23px}
+.between:not(footer){display:block}.hint{margin-top:12px}.choices{grid-template-columns:1fr 1fr;gap:12px 5px;margin-top:16px}.choices button{font-size:15px;line-height:1.3;padding:10px 0 14px}.choices img{width:64px}
+.case{padding:26px 0;gap:18px}.limit{display:block;font-size:15px}.limit strong{display:block;margin-bottom:8px}.bio{margin-top:16px}.check{margin-top:20px;gap:10px}.grid{margin:26px 0}.step{padding-top:16px}.step span{float:left;margin-right:14px}h3{margin:0 0 12px}summary{padding:20px 0}.price{font-size:40px;margin:18px 0 12px}#contact .split{gap:40px}.links{grid-template-columns:1fr 1fr;gap:10px}.links .btn{font-size:16px;gap:8px}footer{font-size:14px;flex-wrap:wrap;gap:8px}
+}
+@media(max-width:365px){.surname img{display:none}.hero .btn{gap:6px;padding:14px}.rate{font-size:14px}.brand{font-size:15px}.choices button{font-size:14px}}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol></svg>
+<header class="wrap">
+<a class="brand" href="#top"><img src="assets/mark.svg" alt="">Частная практика</a>
+<nav><a href="#topics">С чем приходят</a><a href="#about">Обо мне</a><a href="#work">Как я работаю</a><a href="#contact">Стоимость</a></nav>
+<a class="link" href="#contact">Контакты <svg class="arrow"><use href="#arrow"/></svg></a>
+</header>
+<main>
+<section class="hero wrap">
+<div class="copy">
+<div class="location"><svg class="arrow" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Санкт-Петербург и онлайн</div>
+<h1>Дмитрий <span class="surname">Карпов<img alt="" src="assets/thread.svg"></span></h1>
+<p class="intro">Я психолог. Помогаю разобраться в отношениях, говорить о злости без ссор и понять, чего хочется, когда прежние цели больше не радуют.</p>
+<div class="action"><a class="btn" href="#contact">Записаться <svg class="arrow"><use href="#arrow"/></svg></a><span class="rate"><strong>5 500 ₽</strong>  /  50 минут</span></div>
+</div>
+<img class="photo" src="assets/dmitry.webp" alt="Дмитрий Карпов в своём кабинете" fetchpriority="high">
+</section>
+<section class="tint" id="topics"><div class="wrap">
+<div class="between"><h2>С чем приходят</h2><p class="hint">Выберите тему, чтобы увидеть пример</p></div>
+<div class="choices" role="group" aria-label="Темы консультаций">
+<button aria-pressed="true" aria-controls="cases"><img src="assets/two.svg" alt="">Отношения</button>
+<button aria-pressed="false" aria-controls="cases"><img src="assets/change.svg" alt="">Возрастные кризисы</button>
+<button aria-pressed="false" aria-controls="cases"><img src="assets/anger.svg" alt="">Злость и обида</button>
+<button aria-pressed="false" aria-controls="cases"><img src="assets/base.svg" alt="">Внутренняя опора</button>
+</div>
+<div id="cases" aria-live="polite" aria-atomic="true">
+<div class="case"><p class="example">Каждый разговор о деньгах заканчивается ссорой</p><p><b>Почему так повторяется</b>Вы спрашиваете о тратах, партнёр слышит упрёк и замолкает. Чем дольше он молчит, тем настойчивее вы спрашиваете.</p><p><b>Что делаем на встрече</b>Разберём последнюю ссору по фразам. Найдём момент, когда стало тревожно, и попробуем прямо попросить о том, чего вам не хватило.</p></div>
+<div class="case" hidden><p class="example">К сорока годам всё сложилось, а впереди будто ничего нет</p><p><b>Почему так повторяется</b>Привычно ставить следующую цель повыше. Работа снова занимает всё время, и даже подумать о том, что интересно сейчас, некогда.</p><p><b>Что делаем на встрече</b>Вспомним, когда вам в последний раз было по-настоящему любопытно. Подумаем, как выделить для этого время, не меняя жизнь целиком.</p></div>
+<div class="case" hidden><p class="example">Весь день сдерживаюсь, а дома срываюсь из-за мелочи</p><p><b>Почему так повторяется</b>Соглашаетесь подменить коллегу, хотя устали. Отказать неловко. К вечеру даже небольшая просьба звучит как требование.</p><p><b>Что делаем на встрече</b>Заметим первые признаки раздражения ещё до того, как вы сказали «да». Попробуем вслух несколько вариантов отказа и выберем свой.</p></div>
+<div class="case" hidden><p class="example">Спрашиваю совета у всех и всё равно сомневаюсь</p><p><b>Почему так повторяется</b>Чужое одобрение ненадолго успокаивает. Но стоит услышать другое мнение, и решение снова кажется ошибкой.</p><p><b>Что делаем на встрече</b>Возьмём один выбор, который вы откладываете. Отделим ваши доводы от ожиданий близких и обсудим, с какими последствиями вы готовы жить.</p></div>
+</div>
+<div class="limit"><strong>С чем не работаю</strong><span>Не веду пары и детей, не оказываю экстренную помощь. Я психолог, не врач. Не ставлю диагнозов и не назначаю лечение.</span></div>
+</div></section>
+<section class="split wrap" id="about">
+<div><h2>Обо мне</h2><p class="bio">Восемь лет работаю со взрослыми. Основа моей практики — гештальт-подход. Иногда я предлагаю разыграть трудный разговор или записать мысли, которые мешают его начать. Вы решаете, что вам подходит.</p></div>
+<div><details><summary>Образование и опыт</summary>
+<p><b>Базовое образование</b>Санкт-Петербургский государственный университет, бакалавриат «Психология», 2014 год.</p>
+<p><b>Подготовка в методе</b>Московский Гештальт Институт, программа «Теория и практика гештальт-терапии», 2016–2020 годы. С 2018 года веду частную практику.</p>
+<p><b>Супервизия и личная терапия</b>Дважды в месяц обсуждаю свою работу с супервизором. Продолжаю личную терапию, чтобы замечать, где мой опыт влияет на нашу беседу.</p></details>
+<div class="check"><svg class="arrow" viewBox="0 0 26 26"><path d="M13 2 3 6v6q0 8 10 12 10-4 10-12V6Z M8 12l4 4 6-7"/></svg><p><b>Как проверить диплом</b>Напишите мне — пришлю реквизиты диплома СПбГУ. Их можно сверить в ФИС ФРДО на сайте Рособрнадзора в разделе «Высшее образование».</p></div></div>
+</section>
+<section class="wrap" id="work"><h2>Как я работаю</h2>
+<div class="grid">
+<div class="step"><span>01</span><h3>Знакомимся</h3><p>Начните с того, что привело вас именно сейчас. Если трудно подобрать слова, я помогу вопросами. Вместе уточним, что хотелось бы изменить.</p></div>
+<div class="step"><span>02</span><h3>Пробуем по-другому</h3><p>Обычно встречаемся раз в неделю. Разбираем недавние ситуации и пробуем то, что пока трудно сделать дома — например, не оправдываться за отказ.</p></div>
+<div class="step"><span>03</span><h3>Сверяемся</h3><p>Каждые четыре встречи смотрим, что изменилось в жизни. Получилось ли отказать? Что было потом? Если сдвигов нет, пересматриваем цель или способ работы.</p></div>
+</div>
+<details><summary>Как пройдут первые 50 минут</summary>
+<p><b>Первые 10 минут</b>Встретимся в кабинете на Петроградской стороне или по видеосвязи. Для онлайн-встречи выберите место, где вас никто не слышит. Я расскажу о конфиденциальности и отвечу на вопросы.</p>
+<p><b>Следующие 30 минут</b>Поговорим об одной ситуации. Я спрошу, что вы почувствовали, как отреагировали и чего хотели в тот момент. Можно помолчать, пропустить вопрос или сменить тему.</p>
+<p><b>Последние 10 минут</b>Я поделюсь тем, что заметил, а вы сможете меня поправить. Обсудим, по каким признакам вы поймёте, что встречи помогают. Решение о продолжении можно принять позже.</p></details>
+<details><summary>Этика и конфиденциальность</summary><p>Не записываю встречи, не публикую истории клиентов и не подтверждаю близким или работодателю, что вы ко мне обращались.</p><p>Если мне важно обсудить нашу работу на супервизии, я сначала спрошу вашего согласия. Уберу имена и детали, по которым вас можно узнать. Границы конфиденциальности, в том числе при угрозе жизни, обсудим до начала работы.</p><p>Вы можете отказаться от любого упражнения или завершить встречи. Между консультациями переписываемся только о расписании и оплате.</p></details>
+</section>
+<section id="contact"><div class="wrap split">
+<div><h2>Стоимость</h2><div class="price">5 500 ₽ <span>/ 50 минут</span></div><p>Очно и онлайн цена одна. Перенести или отменить встречу бесплатно можно за 24 часа или раньше. При более поздней отмене или переносе встреча оплачивается полностью.</p></div>
+<div><h2>Записаться</h2><p>Можно написать без звонка. Укажите, как удобнее встретиться и в какие дни вы свободны. Я предложу время.</p>
+<div class="links">
+<a class="btn" role="link" tabindex="0"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M2 11 20 4q3-1 2 2l-3 14q-.3 2-2 1l-8-6 9-8-11 7-5-1q-2-1 0-2"/></svg>Telegram</a>
+<a class="btn" role="link" tabindex="0"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Почта</a>
+<a role="link" tabindex="0">Профиль на b17.ru  <svg class="arrow" style="width:15px;height:15px;vertical-align:middle"><use href="#arrow"/></svg></a>
+</div></div></div></section>
+</main>
+<footer class="wrap between"><span>© Дмитрий Карпов · Самозанятый</span><a href="#top">Наверх ↑</a></footer>
+<script>
+const topics=document.querySelectorAll('.choices button');
+const cases=document.querySelectorAll('.case');
+topics.forEach((button,index)=>button.addEventListener('click',()=>{
+ topics.forEach((item,i)=>{
+  item.setAttribute('aria-pressed',String(index===i));
+  cases[i].hidden=index!==i;
+ });
+}));
+</script>
+</body></html>

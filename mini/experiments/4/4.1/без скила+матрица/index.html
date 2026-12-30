@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дмитрий Карпов — психолог, гештальт-терапевт в Санкт-Петербурге и онлайн</title>
+<style>
+@font-face{font-family:Literata;src:url(assets/literata-latin.woff2);font-weight:500 600;font-display:swap}
+@font-face{font-family:Literata;src:url(assets/literata-cyrillic.woff2);font-weight:500 600;font-display:swap;unicode-range:U+0400-045F,U+20BD}
+@font-face{font-family:Manrope;src:url(assets/manrope-latin.woff2);font-weight:400 600;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/manrope-cyrillic.woff2);font-weight:400 600;font-display:swap;unicode-range:U+0400-045F,U+20BD}
+*{box-sizing:border-box}
+:root{--paper:#faf7ef;--ink:#152844;--blue:#193fa2;--light:#e3ebf5;--line:#15284440;--serif:Literata,Georgia,serif;--body:clamp(16px,1.32vw,19px);--sub:clamp(21px,1.94vw,28px);--gap:clamp(60px,7vw,104px)}
+body{margin:0;color:var(--ink);background:var(--paper);font:400 var(--body)/1.58 Manrope,sans-serif}
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2,h3,blockquote{font:500 var(--sub)/1.32 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(36px,4vw,58px);line-height:1.13}
+p{max-width:58ch;text-wrap:pretty}
+p+p{margin-top:1em}
+a,button,summary{color:inherit;font:inherit;font-weight:600;cursor:pointer;transition:background .22s,color .22s,border-color .22s}
+button{background:none;border:0;padding:0;text-align:left}
+a{text-decoration:none}
+:focus-visible{outline:3px solid #cb6326;outline-offset:4px}
+.wrap{width:min(88%,1280px);margin:auto}
+header,.brand,nav,.action,.cta,.bar,footer .wrap{display:flex;align-items:center}
+header,.bar,footer .wrap{justify-content:space-between}
+header{height:94px;position:relative;z-index:4;border-bottom:1px solid var(--line)}
+.brand{gap:24px}
+.mark{font:600 36px/1 var(--serif);color:var(--blue);letter-spacing:-.14em;padding:0 5px 7px 0}
+.dot{font-style:normal}
+.brand span:last-child,nav,.cta,summary,.small,footer{font:600 14px/1.55 Manrope,sans-serif}
+nav{gap:clamp(22px,3.2vw,54px)}
+nav a:hover,summary:hover,.topics button:hover{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
+#menu{display:none}
+.hero{position:relative;isolation:isolate}
+.cover{display:grid;grid-template-columns:52% 48%;padding:34px 0 44px;min-height:min(56vw,804px)}
+.portrait{width:100%;height:100%;min-height:0;object-fit:cover;object-position:53% 30%;position:absolute;inset:0}
+.photo{position:relative}
+.intro{padding:1.8vw 6% min(15vw,216px) 0}
+h1{font-size:clamp(68px,7.05vw,104px);letter-spacing:-.065em;line-height:1.02}
+h1 span{display:block;color:var(--blue);font:500 var(--sub)/1.35 var(--serif);letter-spacing:-.035em;margin:24px 0}
+.intro p{max-width:43ch}
+.action{margin-top:32px;gap:clamp(14px,2vw,32px)}
+.cta{background:var(--blue);color:white;padding:18px 26px;gap:30px;border-radius:4px;font-size:var(--body)}
+.cta:hover{background:#102d79}
+svg{width:26px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;flex:none}
+.price{font-weight:600;white-space:nowrap}
+.neva{position:absolute;left:0;bottom:0;width:min(58%,calc(50% + 115px));z-index:1;pointer-events:none;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,#000 88%,transparent 100%)}
+.hero{background:var(--paper)}
+section:not(.hero){padding:var(--gap) 0}
+.situations{background:var(--light)}
+.bar{gap:22px;margin-bottom:48px}
+.bar p{max-width:36ch}
+.exercise{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:start}
+.topics button{display:grid;grid-template-columns:1fr auto;gap:16px;width:100%;align-items:center;font:500 var(--sub)/1.35 var(--serif);letter-spacing:-.035em;padding:22px 0;border-top:1px solid var(--line)}
+.topics button[aria-pressed=true]{color:var(--blue)}
+.topics button[aria-pressed=false] svg{opacity:0}
+.panel{background:#132f69;color:white;padding:clamp(26px,3.2vw,52px)}
+.panel h3,.panel .small{color:#bfd4ff}
+.panel h3{margin:26px 0 12px}
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+.choices button{border:1px solid #94afe4;padding:8px 12px;font-size:16px}
+.choices button:hover{border-color:white;background:#254b92}
+.choices button[aria-pressed=true]{background:var(--paper);color:#132f69}
+.panel blockquote{margin-top:12px}
+.note{margin-top:45px;display:grid;grid-template-columns:1.1fr 1fr;gap:6%}
+.note p{margin:0}
+.split{display:grid;grid-template-columns:36% 1fr;gap:8%}
+.bio h3,.work h3{margin:32px 0 12px;color:var(--blue)}
+.bio aside{border-top:1px solid var(--line);padding-top:28px;margin-top:40px}
+.bio blockquote{margin-top:32px;color:var(--blue)}
+details{margin-top:22px}
+summary{padding:14px 0;border-block:1px solid var(--line)}
+details p{padding-top:16px}
+.hint{margin-top:18px}
+.work{background:#f0e8d9}
+.work .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:9%}
+.work h2{margin-bottom:32px}
+.rates{border-top:1px solid var(--line);padding:20px 0;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.rates b{font:500 var(--sub) var(--serif);white-space:nowrap}
+.contact,footer{background:#112951;color:white}
+.contact p{margin-top:24px}
+.copy{display:flex;align-items:center;justify-content:space-between;width:100%;padding:18px 0;border-bottom:1px solid #ffffff60;gap:12px}
+.copy:hover{color:#bed6ff}
+.copy span{user-select:all}
+.copy small{font-size:14px;color:#c2d7ff;min-width:23%}
+#status{min-height:44px;padding-top:14px}
+footer .wrap{border-top:1px solid #ffffff60;gap:16px;padding:26px 0;flex-wrap:wrap}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.intro,.appear{animation:enter .46s ease-out}
+@media(max-width:1100px){
+.wrap{width:91%}.action{flex-wrap:wrap}.cta{padding:16px;gap:14px}.intro{padding-top:8px;padding-bottom:calc(15vw + 20px)}.bar{margin-bottom:32px}.copy{flex-wrap:wrap}.copy small{width:100%}.brand{gap:16px}nav{gap:20px}
+}
+@media(max-width:900px){
+#menu{display:block;padding:12px 0}header{height:74px}
+nav{display:none;position:absolute;top:100%;width:100%;padding:24px;background:var(--paper);box-shadow:0 16px 18px #11295120}
+nav.open{display:grid}.cover{grid-template-columns:54% 46%}.intro{padding-bottom:calc(15vw + 18px)}
+h1{font-size:7.6vw}.action{margin-top:20px}.exercise,.split,.work .wrap,.note{gap:34px;grid-template-columns:1fr}
+.bar{display:grid}.bar p,p{max-width:65ch}.topics button{padding:16px 0}
+.note{gap:16px}.bio aside{margin-top:26px}.copy small{width:auto}
+}
+@media(max-width:700px){
+.wrap{width:89%}.brand{gap:12px}.mark{font-size:28px}.brand span:last-child{max-width:135px}.dot{display:none}
+.cover{display:flex;flex-direction:column;padding:24px 0 0}.intro{display:contents}
+h1{font-size:clamp(46px,12vw,70px);line-height:1.04}h1 br{display:none}h1 span{margin:14px 0 20px}
+.photo{order:1;aspect-ratio:1.25;margin-bottom:20px}.portrait{object-position:50% 24%}
+.intro p{order:2}.action{order:3;gap:14px;justify-content:space-between;padding-bottom:calc(27vw + 20px)}
+.cta{padding:14px;gap:12px}.price{font-size:14px}.neva{width:100%;mask-image:none}
+.topics button[aria-pressed=true] svg{transform:rotate(90deg)}.panel{padding:24px}.choices button{font-size:14px}
+.copy small{width:100%}.work .wrap{gap:52px}.bar{margin-bottom:22px}
+}
+@media(max-width:405px){.cta{width:100%;justify-content:space-between}.action{gap:10px}.price{order:-1}}
+</style>
+</head>
+<body id="top">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 26 24"><path d="M1 12H24M15 3l9 9-9 9"/></symbol><symbol id="duplicate" viewBox="0 0 26 24"><rect x="9" y="8" width="13" height="14" rx="2"/><path d="M6 16H4V2H17V5"/></symbol></svg>
+<header class="wrap">
+<a class="brand" href="#top" aria-label="Дмитрий Карпов, в начало"><span class="mark">ДК</span><span>Санкт-Петербург<i class="dot">  · </i> Онлайн</span></a>
+<button id="menu" aria-controls="nav" aria-expanded="false">Меню</button>
+<nav id="nav"><a href="#topics">С чем приходят</a><a href="#about">Обо мне</a><a href="#sessions">Как проходят встречи</a><a href="#rates">Стоимость</a><a href="#contact">Контакты</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="wrap cover">
+<div class="intro">
+<h1>Дмитрий <br>Карпов<span>Психолог, гештальт-терапевт</span></h1>
+<p>Помогаю взрослым разобраться в отношениях, пройти через кризисы и вернуть живой контакт со своими чувствами — злостью, тревогой, усталостью.</p>
+<div class="action"><a class="cta" href="#contact">Записаться <svg aria-hidden="true"><use href="#arrow"/></svg></a><span class="price">6 000 ₽  /  50 минут</span></div>
+</div>
+<div class="photo"><img class="portrait" src="assets/karpov.webp" alt="Дмитрий Карпов" fetchpriority="high"></div>
+</div>
+<img class="neva" src="assets/neva.webp" alt="">
+</section>
+<section class="situations" id="topics">
+<div class="wrap">
+<div class="bar"><h2>С чем приходят</h2><p>Выберите близкую вам фразу, а затем привычную реакцию. С чего можно начать разговор на встрече?</p></div>
+<div class="exercise">
+<div class="topics" role="group" aria-label="Ситуация">
+<button aria-pressed="true">«В отношениях всё время повторяется один и тот же сценарий»</button>
+<button aria-pressed="false">«Внешне всё нормально, но внутри пустота и ощущение тупика»</button>
+<button aria-pressed="false">«Я либо всё терплю, либо срываюсь»</button>
+<button aria-pressed="false">«Нет ощущения опоры под ногами»</button>
+<button aria-pressed="false">«Сложно пережить перемены или потерю»</button>
+</div>
+<div class="panel" tabindex="-1">
+<p id="situation" aria-live="polite">Ссоры по кругу, страх сближаться или, наоборот, растворение в партнёре, усталость от недосказанности.</p>
+<h3>Как я обычно реагирую?</h3>
+<div class="choices" role="group" aria-label="Привычная реакция">
+<button aria-pressed="true">Замолкаю</button><button aria-pressed="false">Всё контролирую</button><button aria-pressed="false">Ухожу в работу</button><button aria-pressed="false">Обесцениваю чувства</button>
+</div>
+<div class="small">Возможный вопрос на встрече</div>
+<blockquote id="question" aria-live="polite">Когда ссора повторяется, о чём вы молчите?</blockquote>
+</div>
+</div>
+<div class="note"><p>Привычные способы справляться с трудностями когда-то действительно помогали. Со временем они могут перестать подходить и начать забирать силы.</p><p>На встречах мы исследуем, как вы реагируете в сложные моменты, что чувствуете и чего избегаете. Обсуждаем, как ещё можно действовать сейчас.</p></div>
+</div>
+</section>
+<section id="about" class="bio">
+<div class="wrap split">
+<div><h2>Обо мне</h2><blockquote>«В сессиях для меня важен прямой человеческий контакт — без оценок, поучений и искусственной дистанции».</blockquote></div>
+<div>
+<p>Мне 39 лет, в частной практике — 8 лет. Работаю в гештальт-подходе, опираясь на интегративные методы. Разговариваю с вами на равных, без готовых рецептов и давления.</p>
+<h3>Образование и практика</h3>
+<p>Санкт-Петербургский государственный университет (СПбГУ), факультет психологии. Подготовку гештальт-терапевта прошёл в Московском Гештальт Институте (МГИ).</p>
+<details><summary>Специализация, личная терапия и супервизия</summary><p>В МГИ прошёл 1-ю и 2-ю ступени программы подготовки гештальт-терапевтов и специализацию «Работа с кризисами и травматическим опытом».</p><p>Более 200 часов личной терапии. Регулярная индивидуальная и групповая супервизия — более 150 часов.</p></details>
+<p class="small hint">Сведения о дипломе можно проверить в ФИС ФРДО на сайте Рособрнадзора.</p>
+<aside><h3 style="margin-top:0">Границы моей практики</h3>
+<p>Я психолог без медицинской лицензии. Не ставлю медицинских диагнозов, не назначаю препараты и не занимаюсь врачебным лечением.</p>
+<p>Не работаю с детьми и подростками до 18 лет, с алкогольной и наркотической зависимостью. При острых психотических состояниях и высоком суицидальном риске необходима помощь врача-психиатра.</p></aside>
+</div></div></section>
+<section class="work" id="sessions"><div class="wrap">
+<div><h2>Как проходят встречи</h2>
+<h3>Первая сессия</h3><p>Знакомимся, обсуждаем ваш запрос и то, что происходит сейчас. Я рассказываю, как устроена работа, и отвечаю на вопросы. К концу встречи вы решаете, комфортно ли вам продолжать со мной.</p>
+<h3>Дальше — обычно раз в неделю</h3><p>Закрепляем день и час. Время от времени обсуждаем, что меняется в вашей жизни и что сейчас важно. Завершение терапии тоже планируем заранее, чтобы спокойно подвести итоги.</p>
+</div>
+<div id="rates"><h2>Формат и стоимость</h2>
+<div class="rates">Индивидуально, 50 минут <b>6 000 ₽</b></div>
+<div class="rates">Тариф на 4 встречи <b>22 000 ₽</b></div>
+<p>Очно в Санкт-Петербурге, в кабинете в 7 минутах от метро «Чернышевская». Онлайн — из любой точки мира.</p>
+<details><summary>Перенос и отмена встречи</summary><p>Перенести или отменить встречу без оплаты можно не позднее чем за 24 часа до начала. При более поздней отмене сессия оплачивается полностью — это время закреплено за вами.</p></details>
+<h3>Почему здесь нет отзывов</h3><p>Я сознательно не прошу клиентов публично оценивать нашу работу. Всё, что обсуждается на сессиях, остаётся строго между нами.</p>
+</div></div></section>
+<section class="contact" id="contact"><div class="wrap split">
+<div><h2>Записаться на встречу</h2><p>Напишите в Telegram или на почту пару предложений о том, что беспокоит, и укажите, как вам удобнее встретиться — очно или онлайн. Подберём время.</p><p>Можно без звонка. Отвечаю в течение дня.</p></div>
+<div>
+<button class="copy"><small>Telegram</small><span>@dkarpov_psy</span></button>
+<button class="copy"><small>Почта</small><span>hello@karpov-psy.ru</span></button>
+<button class="copy"><small>Профиль b17</small><span>b17.ru/karpov_dmitry</span></button>
+<div class="small" id="status" role="status">Нажмите на контакт, чтобы скопировать.</div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>Дмитрий Карпов, самозанятый (НПД), ИНН 781429384712</span><span>Психологическое консультирование не является медицинской услугой.</span><a href="#top">Наверх ↑</a></div></footer>
+<script>
+const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const menu=one('#menu'),nav=one('#nav');
+function toggle(open){
+ nav.classList.toggle('open',open);
+ menu.setAttribute('aria-expanded',open);
+ menu.textContent=open?'Закрыть':'Меню';
+}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));
+nav.onclick=()=>toggle(false);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}
+});
+const descriptions=[
+ one('#situation').textContent,
+ 'Возрастной кризис, потеря интереса к работе и привычной жизни. Возникает вопрос «Чего я вообще хочу на самом деле?»',
+ 'Трудно выразить злость и раздражение, отстоять свои границы. Вы сглаживаете углы и чувствуете вину за отказ.',
+ 'Постоянные сомнения в своих решениях, зависимость от чужой оценки, тревога перед переменами и ответственностью.',
+ 'Развод, переезд, смена профессии или завершение важного этапа. Старые ориентиры уже не работают, а новых ещё нет.'
+];
+const questions=[
+ [one('#question').textContent,'Что вы пытаетесь удержать под контролем во время ссоры?','Какой разговор с партнёром вы откладываете, когда уходите в работу?','Какие свои чувства в отношениях вы привыкли считать неважными?'],
+ ['О каком своём желании вам трудно сказать вслух?','Когда всё под контролем, чего вам по-прежнему не хватает?','Что вы замечаете в себе, когда рабочий день заканчивается?','Что вы говорите себе, когда замечаете, что привычные дела больше не радуют?'],
+ ['Как звучал бы ваш отказ, если бы вы сказали его вслух?','Что вы стараетесь сдержать, когда раздражение нарастает?','Что происходит со злостью, когда вы переключаетесь на работу?','В какой момент вы решаете, что ваше раздражение не стоит внимания?'],
+ ['Что вы не решаетесь сказать, когда с вашим выбором не согласны?','Что вы пытаетесь предусмотреть, прежде чем принять решение?','Какое решение вы откладываете, пока заняты работой?','Что вы сами чувствуете по поводу своего решения, если на минуту оставить в стороне чужую оценку?'],
+ ['О чём после этих перемен сложнее всего говорить?','Что сейчас особенно трудно оставить без контроля?','Когда вы отвлекаетесь от дел, чего вам больше всего не хватает?','Какие чувства в связи с переменами вы не позволяете себе принимать всерьёз?']
+];
+function icon(b,id){
+ b.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#'+id+'"/></svg>');
+}
+const topics=all('.topics button'),choices=all('.choices button'),panel=one('.panel');
+let current=0,reaction=0;
+topics.forEach(b=>icon(b,'arrow'));
+for(const group of [topics,choices])group.forEach((b,i)=>b.onclick=()=>{
+ group.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(group===topics){
+  current=i;
+  one('#situation').textContent=descriptions[i];
+  if(matchMedia('(max-width:900px)').matches){panel.focus({preventScroll:true});panel.scrollIntoView({block:'nearest'})}
+ }else reaction=i;
+ const q=one('#question');
+ q.textContent=questions[current][reaction];
+ q.classList.remove('appear');
+ void q.offsetWidth;
+ q.classList.add('appear');
+});
+all('.copy').forEach(b=>{
+ icon(b,'duplicate');
+ const s=b.querySelector('span'),status=one('#status');
+ b.setAttribute('aria-label','Скопировать '+b.innerText);
+ b.onclick=async()=>{
+  try{await navigator.clipboard.writeText(s.textContent)}
+  catch{
+   const r=document.createRange(),sel=getSelection();
+   r.selectNodeContents(s);sel.removeAllRanges();sel.addRange(r);
+   if(!document.execCommand('copy')){status.textContent='Контакт выделен. Выберите «Копировать».';return}
+   sel.removeAllRanges();
+  }
+  status.textContent='Скопировано — '+s.textContent;
+ };
+});
+</script>
+</body>
+</html>

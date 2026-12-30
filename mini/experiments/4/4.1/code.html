@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дмитрий Карпов — психолог, гештальт-терапевт в Санкт-Петербурге и онлайн</title>
+  <meta name="description" content="Дмитрий Карпов — психолог, гештальт-терапевт. Индивидуальные консультации со взрослыми очно в Санкт-Петербурге у м. Чернышевская и онлайн.">
+  <style>
+    :root {
+      /* Палитра: петербургский известняк, балтийский сланец, обожжённая терракота */
+      --bg-paper: #F4F0E8;
+      --bg-stone: #E7E1D6;
+      --bg-slate: #162428;
+      --bg-slate-elev: #1F3237;
+      --bg-umber: #3B2019;
+
+      --ink-main: #1B2224;
+      --ink-muted: #495154;
+      --ink-light: #F3EFE7;
+      --ink-light-muted: #C2CCC9;
+
+      --accent: #9A3E24;
+      --accent-hover: #7D301B;
+      --accent-light: #E2896B;
+
+      --line-dark: rgba(27, 34, 36, 0.16);
+      --line-dark-strong: rgba(27, 34, 36, 0.34);
+      --line-light: rgba(243, 239, 231, 0.18);
+      --line-light-strong: rgba(243, 239, 231, 0.38);
+
+      /* Шрифты: спокойный книжный ритм без внешних CDN */
+      --font-serif: "Literata", Georgia, "Times New Roman", serif;
+      --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      /* Строго 5 размеров шрифта на всю страницу (основной 16px, мелкий 14px) */
+      --fs-sm: 14px;
+      --fs-base: 16px;
+      --fs-md: 20px;
+      --fs-lg: 32px;
+      --fs-xl: clamp(34px, 3.9vw, 50px);
+
+      --container: 1240px;
+      --radius-arch: 120px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--fs-base);
+      font-weight: 400;
+      line-height: 1.62;
+      color: var(--ink-main);
+      background-color: var(--bg-paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .surface-dark :focus-visible,
+    .surface-umber :focus-visible {
+      outline-color: var(--accent-light);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 36px;
+    }
+
+    /* Плавное появление секций при прокрутке */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Верхняя редакционная шапка */
+    .site-header {
+      border-bottom: 1px solid var(--line-dark);
+      background-color: var(--bg-paper);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: var(--fs-md);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-main);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Первый экран (в пределах 1440x900) */
+    .hero {
+      padding: 40px 0 52px;
+      background-color: var(--bg-paper);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.24fr) minmax(300px, 0.76fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-meta-line {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: var(--fs-xl);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--ink-main);
+      margin-bottom: 22px;
+      max-width: 17ch;
+    }
+
+    .hero-lead {
+      font-size: var(--fs-md);
+      line-height: 1.5;
+      color: var(--ink-main);
+      max-width: 56ch;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      background-color: var(--accent);
+      color: var(--ink-light);
+      font-size: var(--fs-base);
+      font-weight: 600;
+      border: 1px solid var(--accent);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .link-editorial {
+      font-size: var(--fs-base);
+      font-weight: 600;
+      color: var(--ink-main);
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--line-dark-strong);
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .link-editorial:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Архитектурная линейка ключевых условий на первом экране */
+    .hero-ledger {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line-dark-strong);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .ledger-cell {
+      padding: 16px 18px 16px 0;
+    }
+
+    .ledger-cell + .ledger-cell {
+      padding-left: 18px;
+      border-left: 1px solid var(--line-dark);
+    }
+
+    .ledger-label {
+      display: block;
+      font-size: var(--fs-sm);
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .ledger-value {
+      display: block;
+      font-size: var(--fs-base);
+      font-weight: 600;
+      color: var(--ink-main);
+      line-height: 1.4;
+    }
+
+    /* Портрет в архитектурной раме с арочным акцентом */
+    .hero-figure {
+      margin: 0;
+      position: relative;
+      padding: 14px 0 0 14px;
+    }
+
+    .hero-figure::before {
+      content: "";
+      position: absolute;
+      inset: 0 14px 14px 0;
+      border: 1px solid var(--line-dark-strong);
+      border-top-left-radius: var(--radius-arch);
+      pointer-events: none;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      overflow: hidden;
+      border-top-left-radius: var(--radius-arch);
+      background-color: var(--bg-stone);
+      aspect-ratio: 3 / 4;
+      max-height: 620px;
+      width: 100%;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+
+    .hero-caption {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: var(--fs-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Тёмный контрастный разворот: Интерактивный разбор ситуаций */
+    .surface-dark {
+      background-color: var(--bg-slate);
+      color: var(--ink-light);
+    }
+
+    .situations-section {
+      padding: 88px 0 96px;
+    }
+
+    .section-head-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: end;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--line-light);
+      margin-bottom: 44px;
+    }
+
+    .section-kicker {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 12px;
+    }
+
+    .section-kicker--dark {
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: var(--fs-lg);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .section-intro {
+      font-size: var(--fs-base);
+      color: var(--ink-light-muted);
+      max-width: 52ch;
+    }
+
+    .lens-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .situation-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .situation-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line-light);
+      padding: 20px 16px 20px 0;
+      color: var(--ink-light-muted);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .situation-btn:hover {
+      color: var(--ink-light);
+      background-color: rgba(243, 239, 231, 0.04);
+    }
+
+    .situation-btn[aria-selected="true"] {
+      color: var(--ink-light);
+      background-color: var(--bg-slate-elev);
+      border-bottom-color: var(--accent-light);
+      padding-left: 18px;
+    }
+
+    .situation-btn-title {
+      font-family: var(--font-serif);
+      font-size: var(--fs-md);
+      font-weight: 500;
+      line-height: 1.35;
+      display: block;
+    }
+
+    .situation-btn-mark {
+      font-size: var(--fs-sm);
+      color: var(--accent-light);
+      opacity: 0;
+      flex-shrink: 0;
+      padding-top: 4px;
+      transition: opacity 0.25s ease;
+    }
+
+    .situation-btn[aria-selected="true"] .situation-btn-mark {
+      opacity: 1;
+    }
+
+    /* Интерактивная панель разбора + SVG-схема цикла контакта */
+    .lens-stage {
+      background-color: var(--bg-slate-elev);
+      border: 1px solid var(--line-light);
+      padding: 36px;
+    }
+
+    .lens-diagram {
+      width: 100%;
+      height: auto;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .diagram-line {
+      stroke: rgba(243, 239, 231, 0.28);
+      stroke-width: 1.25;
+      fill: none;
+    }
+
+    .diagram-arc-active {
+      stroke: var(--accent-light);
+      stroke-width: 2;
+      fill: none;
+      transition: stroke-dashoffset 0.55s var(--ease);
+    }
+
+    .diagram-node {
+      fill: var(--bg-slate);
+      stroke: var(--accent-light);
+      stroke-width: 2;
+    }
+
+    .diagram-node-dot {
+      fill: var(--accent-light);
+    }
+
+    .diagram-label {
+      fill: var(--ink-light-muted);
+      font-family: var(--font-sans);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+    }
+
+    .lens-content {
+      transition: opacity 0.28s ease;
+    }
+
+    .lens-content.is-switching {
+      opacity: 0;
+    }
+
+    .lens-quote {
+      font-family: var(--font-serif);
+      font-size: var(--fs-md);
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--ink-light);
+      margin-bottom: 24px;
+    }
+
+    .lens-steps {
+      display: grid;
+      gap: 20px;
+    }
+
+    .lens-step {
+      padding-left: 18px;
+      border-left: 2px solid var(--line-light-strong);
+    }
+
+    .lens-step--work {
+      border-left-color: var(--accent-light);
+    }
+
+    .lens-step-label {
+      display: block;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--accent-light);
+      margin-bottom: 6px;
+    }
+
+    .lens-step p {
+      font-size: var(--fs-base);
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    .lens-footnote {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-light);
+      font-size: var(--fs-sm);
+      color: var(--ink-light-muted);
+    }
+
+    /* Секция 3: Биография, кабинет, образование и проверка ФИС ФРДО */
+    .about-section {
+      padding: 96px 0;
+      background-color: var(--bg-paper);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 64px;
+      align-items: start;
+    }
+
+    .cabinet-figure {
+      margin: 0;
+      position: sticky;
+      top: 32px;
+    }
+
+    .cabinet-frame {
+      overflow: hidden;
+      border: 1px solid var(--line-dark);
+      background-color: var(--bg-stone);
+    }
+
+    .cabinet-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .cabinet-caption {
+      margin-top: 12px;
+      font-size: var(--fs-sm);
+      color: var(--ink-muted);
+    }
+
+    .about-bio {
+      margin-top: 20px;
+      font-size: var(--fs-base);
+      color: var(--ink-main);
+    }
+
+    .editorial-callout {
+      margin: 30px 0 36px;
+      padding: 22px 0 22px 24px;
+      border-left: 3px solid var(--accent);
+      font-family: var(--font-serif);
+      font-size: var(--fs-md);
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink-main);
+    }
+
+    .edu-block {
+      padding-top: 28px;
+      border-top: 1px solid var(--line-dark-strong);
+    }
+
+    .edu-block h3 {
+      font-size: var(--fs-md);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .edu-list {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .edu-list li {
+      font-size: var(--fs-base);
+      color: var(--ink-main);
+    }
+
+    .edu-list strong {
+      font-weight: 600;
+    }
+
+    /* Видимая подсказка про проверку диплома в ФИС ФРДО */
+    .frdo-note {
+      padding: 16px 20px;
+      background-color: var(--bg-stone);
+      border-left: 2px solid var(--ink-main);
+      font-size: var(--fs-sm);
+      color: var(--ink-main);
+      margin-bottom: 18px;
+    }
+
+    .frdo-note strong {
+      font-weight: 600;
+    }
+
+    /* Второстепенные подробности в аккуратном раскрытии */
+    .subtle-details {
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .subtle-details summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      transition: color 0.25s ease;
+    }
+
+    .subtle-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .subtle-details summary:hover {
+      color: var(--accent-hover);
+    }
+
+    .subtle-details summary::after {
+      content: "+";
+      font-size: var(--fs-md);
+      line-height: 1;
+      font-weight: 400;
+    }
+
+    .subtle-details[open] summary::after {
+      content: "−";
+    }
+
+    .details-body {
+      padding: 0 0 18px;
+      font-size: var(--fs-base);
+      color: var(--ink-muted);
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Секция 4: Порядок работы и условия на тёплом травертине */
+    .process-section {
+      padding: 92px 0;
+      background-color: var(--bg-stone);
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .process-header {
+      max-width: 60ch;
+      margin-bottom: 44px;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+      margin-bottom: 64px;
+    }
+
+    .process-step {
+      padding-top: 20px;
+      border-top: 2px solid var(--ink-main);
+    }
+
+    .process-step:nth-child(2) {
+      border-top-color: var(--accent);
+    }
+
+    .process-step h3 {
+      font-size: var(--fs-md);
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--ink-main);
+    }
+
+    .process-step p {
+      font-size: var(--fs-base);
+      color: var(--ink-muted);
+    }
+
+    /* Открытый блок стоимости и формата */
+    .terms-panel {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-dark-strong);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .terms-prices {
+      display: grid;
+      gap: 24px;
+    }
+
+    .price-row {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .price-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .price-amount {
+      font-family: var(--font-serif);
+      font-size: var(--fs-lg);
+      font-weight: 600;
+      color: var(--ink-main);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .price-desc {
+      font-size: var(--fs-base);
+      color: var(--ink-muted);
+    }
+
+    .terms-logistics h3 {
+      font-size: var(--fs-md);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .terms-logistics p {
+      margin-bottom: 22px;
+      color: var(--ink-main);
+    }
+
+    /* Секция 5: Контрастный сплит «С чем я не работаю» и «Этика» */
+    .boundaries-section {
+      padding: 88px 0;
+      background-color: var(--bg-paper);
+    }
+
+    .boundaries-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .surface-umber {
+      background-color: var(--bg-umber);
+      color: var(--ink-light);
+      padding: 44px;
+    }
+
+    .surface-umber h2 {
+      font-size: var(--fs-lg);
+      margin-bottom: 18px;
+      color: var(--ink-light);
+    }
+
+    .surface-umber .lead-boundary {
+      color: var(--ink-light);
+      margin-bottom: 22px;
+    }
+
+    .boundary-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 12px;
+      color: var(--ink-light-muted);
+    }
+
+    .boundary-list li::marker {
+      color: var(--accent-light);
+    }
+
+    .ethics-card {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-dark-strong);
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .ethics-card h2 {
+      font-size: var(--fs-lg);
+      margin-bottom: 18px;
+      color: var(--ink-main);
+    }
+
+    .ethics-card p {
+      color: var(--ink-main);
+    }
+
+    .ethics-signoff {
+      padding-top: 20px;
+      border-top: 1px solid var(--line-dark);
+      font-family: var(--font-serif);
+      font-size: var(--fs-md);
+      color: var(--accent);
+    }
+
+    /* Секция 6: Контакты и юридическая строка (без внешних переходов и форм) */
+    .contacts-section {
+      padding: 88px 0 56px;
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 56px;
+      align-items: start;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .contacts-copy h2 {
+      font-size: var(--fs-lg);
+      margin-bottom: 18px;
+      color: var(--ink-light);
+    }
+
+    .contacts-copy p {
+      color: var(--ink-light-muted);
+      max-width: 46ch;
+    }
+
+    .contact-list {
+      display: grid;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line-light);
+      flex-wrap: wrap;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: var(--fs-sm);
+      color: var(--ink-light-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-family: var(--font-serif);
+      font-size: var(--fs-md);
+      font-weight: 500;
+      color: var(--ink-light);
+      user-select: all;
+    }
+
+    .btn-copy {
+      padding: 10px 18px;
+      background-color: transparent;
+      color: var(--ink-light);
+      border: 1px solid var(--line-light-strong);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--bg-slate-elev);
+      border-color: var(--accent-light);
+      color: var(--accent-light);
+    }
+
+    .btn-copy.is-copied {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--ink-light);
+    }
+
+    .legal-bar {
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px 32px;
+      flex-wrap: wrap;
+      font-size: var(--fs-sm);
+      color: var(--ink-light-muted);
+    }
+
+    /* Адаптив от 1440px до 360px */
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .section-head-split,
+      .lens-grid,
+      .about-grid,
+      .terms-panel,
+      .boundaries-grid,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hero-figure {
+        max-width: 440px;
+      }
+
+      .cabinet-figure {
+        position: static;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .wrap {
+        padding: 0 20px;
+      }
+
+      .header-inner {
+        padding: 14px 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .nav {
+        gap: 16px;
+      }
+
+      .hero {
+        padding: 28px 0 44px;
+      }
+
+      .hero-ledger {
+        grid-template-columns: 1fr;
+      }
+
+      .ledger-cell {
+        padding: 14px 0;
+      }
+
+      .ledger-cell + .ledger-cell {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--line-dark);
+      }
+
+      .situations-section,
+      .about-section,
+      .process-section,
+      .boundaries-section,
+      .contacts-section {
+        padding: 56px 0;
+      }
+
+      .lens-stage,
+      .terms-panel,
+      .surface-umber,
+      .ethics-card {
+        padding: 24px 20px;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-bottom: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">Дмитрий Карпов</a>
+      <nav class="nav" aria-label="Разделы страницы">
+        <a href="#situations">С чем приходят</a>
+        <a href="#about">Образование</a>
+        <a href="#process">Формат и цены</a>
+        <a href="#boundaries">Этика</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Первый экран -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="hero-meta-line">Санкт-Петербург · м.&nbsp;«Чернышевская» · Онлайн</p>
+          <h1>Дмитрий Карпов&nbsp;— психолог, гештальт-терапевт</h1>
+          <p class="hero-lead">
+            Помогаю разобраться в&nbsp;отношениях, пройти через кризисы и&nbsp;вернуть живой контакт с&nbsp;собственными чувствами&nbsp;— в&nbsp;том числе со&nbsp;злостью, тревогой и&nbsp;усталостью. Работаю со&nbsp;взрослыми очно в&nbsp;Санкт-Петербурге и&nbsp;онлайн: спокойно, на&nbsp;равных, без готовых рецептов и&nbsp;давления.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#contacts">Записаться на встречу</a>
+            <a class="link-editorial" href="#situations">С чем приходят</a>
+          </div>
+          <div class="hero-ledger" aria-label="Основные условия работы">
+            <div class="ledger-cell">
+              <span class="ledger-label">Стоимость сессии</span>
+              <span class="ledger-value">6 000 ₽ · 50 минут</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="ledger-label">Тариф на 4 встречи</span>
+              <span class="ledger-value">22 000 ₽</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="ledger-label">Частная практика</span>
+              <span class="ledger-value">8 лет · СПбГУ, МГИ</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="hero-photo-frame">
+            <img
+              src="assets/dmitry-karpov-portrait.webp"
+              alt="Дмитрий Карпов, психолог и гештальт-терапевт, в кабинете у окна"
+              width="864"
+              height="1152"
+              decoding="async"
+            >
+          </div>
+          <figcaption class="hero-caption">
+            <span>Очно в Петербурге и онлайн</span>
+            <span>Индивидуальные встречи 18+</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Контрастный тёмный разворот с интерактивом -->
+    <section id="situations" class="surface-dark situations-section">
+      <div class="wrap">
+        <div class="section-head-split reveal">
+          <div>
+            <p class="section-kicker">С чем приходят</p>
+            <h2 class="section-title">Узнаваемые ситуации и&nbsp;как мы с&nbsp;ними работаем</h2>
+          </div>
+          <p class="section-intro">
+            Выберите формулировку, которая ближе к&nbsp;вашему состоянию сейчас&nbsp;— справа откроется разбор того, почему привычный способ реагирования удерживает напряжение и&nbsp;что мы делаем на&nbsp;встречах.
+          </p>
+        </div>
+
+        <div class="lens-grid reveal">
+          <div class="situation-list" role="tablist" aria-label="Узнаваемые ситуации">
+            <button type="button" class="situation-btn" role="tab" id="tab-0" aria-selected="true" aria-controls="lens-panel" data-index="0">
+              <span class="situation-btn-title">«В отношениях всё время повторяется один и&nbsp;тот же сценарий»</span>
+              <span class="situation-btn-mark" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="situation-btn" role="tab" id="tab-1" aria-selected="false" aria-controls="lens-panel" data-index="1">
+              <span class="situation-btn-title">«Внешне всё нормально, но внутри пустота и&nbsp;ощущение тупика»</span>
+              <span class="situation-btn-mark" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="situation-btn" role="tab" id="tab-2" aria-selected="false" aria-controls="lens-panel" data-index="2">
+              <span class="situation-btn-title">«Я либо всё терплю, либо срываюсь»</span>
+              <span class="situation-btn-mark" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="situation-btn" role="tab" id="tab-3" aria-selected="false" aria-controls="lens-panel" data-index="3">
+              <span class="situation-btn-title">«Нет ощущения опоры под ногами»</span>
+              <span class="situation-btn-mark" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="situation-btn" role="tab" id="tab-4" aria-selected="false" aria-controls="lens-panel" data-index="4">
+              <span class="situation-btn-title">«Сложно пережить перемены или потерю»</span>
+              <span class="situation-btn-mark" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="lens-stage" id="lens-panel" role="tabpanel" aria-labelledby="tab-0" aria-live="polite">
+            <svg class="lens-diagram" viewBox="0 0 560 94" aria-hidden="true">
+              <path class="diagram-line" d="M 48 40 C 140 10, 210 10, 280 40 C 350 70, 420 70, 512 40" />
+              <path id="diagram-arc" class="diagram-arc-active" d="M 48 40 C 140 10, 210 10, 280 40 C 350 70, 420 70, 512 40" stroke-dasharray="480" stroke-dashoffset="0" />
+              <circle class="diagram-node" cx="48" cy="40" r="9" />
+              <circle class="diagram-node-dot" cx="48" cy="40" r="3" />
+              <circle class="diagram-node" cx="280" cy="40" r="9" />
+              <circle class="diagram-node-dot" cx="280" cy="40" r="3" />
+              <circle class="diagram-node" cx="512" cy="40" r="9" />
+              <circle class="diagram-node-dot" cx="512" cy="40" r="3" />
+              <text class="diagram-label" x="48" y="78" text-anchor="middle">Ситуация</text>
+              <text class="diagram-label" x="280" y="78" text-anchor="middle">Почему держится</text>
+              <text class="diagram-label" x="512" y="78" text-anchor="middle">На встрече</text>
+            </svg>
+
+            <div class="lens-content" id="lens-content">
+              <p class="lens-quote" id="lens-quote">«В отношениях всё время повторяется один и&nbsp;тот же сценарий»</p>
+              <div class="lens-steps">
+                <div class="lens-step">
+                  <span class="lens-step-label">Что происходит</span>
+                  <p id="lens-now">Ссоры по кругу, страх сближаться или, наоборот, растворение в партнёре, усталость от недосказанности.</p>
+                </div>
+                <div class="lens-step">
+                  <span class="lens-step-label">Почему держится</span>
+                  <p id="lens-why">Привычные способы справляться с&nbsp;трудностями&nbsp;— замолчать, всё контролировать, уйти в&nbsp;работу или обесценить свои чувства&nbsp;— когда-то действительно помогали. Но со временем они перестают подходить и начинают забирать силы.</p>
+                </div>
+                <div class="lens-step lens-step--work">
+                  <span class="lens-step-label">Что делаем на встрече</span>
+                  <p id="lens-work">На сессиях мы не ищем «правильных» советов. Мы внимательно исследуем, как именно вы реагируете в сложных моментах, что чувствуете и чего избегаете. Постепенно появляется ясность и возможность выбирать другие, более подходящие для вашей нынешней жизни способы действовать.</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="lens-footnote">
+              Разбор носит ознакомительный характер и&nbsp;не является диагностикой&nbsp;— конкретный запрос мы обсуждаем лично на&nbsp;первой встрече.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Биография, кабинет и образование -->
+    <section id="about" class="about-section">
+      <div class="wrap about-grid">
+        <figure class="cabinet-figure reveal">
+          <div class="cabinet-frame">
+            <img
+              src="assets/cabinet-chernyshevskaya.webp"
+              alt="Кабинет психолога Дмитрия Карпова в Санкт-Петербурге рядом с метро Чернышевская"
+              width="1152"
+              height="864"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <figcaption class="cabinet-caption">
+            Очные встречи проходят в&nbsp;кабинете в&nbsp;7 минутах от&nbsp;м.&nbsp;«Чернышевская» в&nbsp;Санкт-Петербурге.
+          </figcaption>
+        </figure>
+
+        <div class="reveal">
+          <p class="section-kicker section-kicker--dark">О специалисте</p>
+          <h2 class="section-title">Спокойный контакт без оценок и&nbsp;поучений</h2>
+          <p class="about-bio">
+            Мне 39 лет, в&nbsp;частной практике&nbsp;— 8 лет. Работаю в&nbsp;гештальт-подходе, опираясь на&nbsp;интегративные методы.
+          </p>
+          <blockquote class="editorial-callout">
+            В&nbsp;сессиях для меня важен прямой человеческий контакт: без оценок, поучений и&nbsp;искусственной дистанции.
+          </blockquote>
+
+          <div class="edu-block">
+            <h3>Образование и&nbsp;профессиональная база</h3>
+            <ul class="edu-list">
+              <li>
+                <strong>Базовое образование:</strong> Санкт-Петербургский государственный университет (СПбГУ), факультет психологии.
+              </li>
+              <li>
+                <strong>Специализация в&nbsp;методе:</strong> Московский Гештальт Институт (МГИ), программа подготовки гештальт-терапевтов (1-я и&nbsp;2-я ступени).
+              </li>
+            </ul>
+
+            <p class="frdo-note">
+              <strong>Проверка диплома в&nbsp;ФИС ФРДО:</strong> подлинность диплома о&nbsp;высшем образовании СПбГУ можно проверить в&nbsp;Федеральном реестре сведений о&nbsp;документах об&nbsp;образовании (ФИС ФРДО)&nbsp;— реквизиты документа я&nbsp;предоставляю по&nbsp;запросу.
+            </p>
+
+            <details class="subtle-details">
+              <summary>Подробнее о&nbsp;специализации, личной терапии и&nbsp;супервизии</summary>
+              <div class="details-body">
+                <p><strong>Специализация МГИ:</strong> «Работа с&nbsp;кризисами и&nbsp;травматическим опытом».</p>
+                <p><strong>Личная терапия и&nbsp;супервизия:</strong> более 200 часов личной терапии, регулярная индивидуальная и&nbsp;групповая супервизия (более 150 часов).</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Порядок работы, формат и стоимость -->
+    <section id="process" class="process-section">
+      <div class="wrap">
+        <div class="process-header reveal">
+          <p class="section-kicker section-kicker--dark">Порядок работы</p>
+          <h2 class="section-title">Как устроен процесс от&nbsp;первого сообщения до&nbsp;завершения</h2>
+        </div>
+
+        <div class="process-grid reveal">
+          <article class="process-step">
+            <h3>Первое сообщение</h3>
+            <p>Вы пишете мне в&nbsp;Telegram&nbsp;— достаточно пары предложений о&nbsp;том, что сейчас беспокоит, и&nbsp;удобного формата (очно или онлайн). Мы подбираем время для первой встречи.</p>
+          </article>
+          <article class="process-step">
+            <h3>Первая сессия</h3>
+            <p>Знакомимся, обсуждаем ваш запрос и&nbsp;текущую ситуацию. Я&nbsp;рассказываю, как устроена работа и&nbsp;сеттинг, отвечаю на&nbsp;вопросы. К&nbsp;концу встречи вы решаете, комфортно ли вам продолжать со&nbsp;мной.</p>
+          </article>
+          <article class="process-step">
+            <h3>Регулярные встречи</h3>
+            <p>Обычно мы встречаемся раз в&nbsp;неделю в&nbsp;закреплённый день и&nbsp;час. Регулярность помогает удерживать фокус на&nbsp;важных темах и&nbsp;не терять темп.</p>
+          </article>
+          <article class="process-step">
+            <h3>Сверка и&nbsp;завершение</h3>
+            <p>Время от&nbsp;времени мы останавливаемся, чтобы обсудить, что меняется в&nbsp;вашей жизни, куда движется работа и&nbsp;что сейчас актуально. Завершение терапии мы тоже планируем заранее, чтобы спокойно подвести итоги.</p>
+          </article>
+        </div>
+
+        <div class="terms-panel reveal">
+          <div class="terms-prices">
+            <div class="price-row">
+              <p class="price-amount">6 000 ₽</p>
+              <p class="price-desc">Индивидуальная сессия длительностью 50 минут (очно или онлайн).</p>
+            </div>
+            <div class="price-row">
+              <p class="price-amount">22 000 ₽</p>
+              <p class="price-desc">Тариф на&nbsp;4 индивидуальные встречи.</p>
+            </div>
+          </div>
+
+          <div class="terms-logistics">
+            <h3>Формат встреч</h3>
+            <p>
+              Очно в&nbsp;Санкт-Петербурге (кабинет в&nbsp;7 минутах от&nbsp;м.&nbsp;«Чернышевская») и&nbsp;онлайн из&nbsp;любой точки мира.
+            </p>
+            <details class="subtle-details">
+              <summary>Правило отмены и&nbsp;переноса встречи</summary>
+              <div class="details-body">
+                <p>Перенести или отменить встречу без оплаты можно не&nbsp;позднее чем за&nbsp;24 часа до&nbsp;начала. При более поздней отмене сессия оплачивается полностью&nbsp;— это время закреплено за&nbsp;вами.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контрастный сплит: С чем не работаю и Этика -->
+    <section id="boundaries" class="boundaries-section">
+      <div class="wrap boundaries-grid">
+        <article class="surface-umber reveal">
+          <p class="section-kicker">Границы практики</p>
+          <h2>С чем я&nbsp;не работаю</h2>
+          <p class="lead-boundary">
+            Я&nbsp;психолог без медицинской лицензии: не&nbsp;ставлю медицинских диагнозов, не&nbsp;назначаю препараты и&nbsp;не занимаюсь врачебным лечением. Я&nbsp;не беру в&nbsp;работу:
+          </p>
+          <ul class="boundary-list">
+            <li>химические зависимости (алкогольную, наркотическую);</li>
+            <li>острые психотические состояния и&nbsp;ситуации с&nbsp;высоким суицидальным риском (в этих случаях необходима помощь врача-психиатра);</li>
+            <li>детей и&nbsp;подростков до&nbsp;18 лет.</li>
+          </ul>
+        </article>
+
+        <article class="ethics-card reveal">
+          <div>
+            <p class="section-kicker section-kicker--dark">Приватность</p>
+            <h2>Этика и&nbsp;конфиденциальность</h2>
+            <p>
+              На&nbsp;этом сайте нет отзывов клиентов. Я&nbsp;сознательно не&nbsp;прошу людей делиться публичными оценками нашей работы: терапия требует защищённого пространства, и&nbsp;сохранение вашей приватности для меня важнее маркетинга.
+            </p>
+          </div>
+          <p class="ethics-signoff">
+            Всё, что обсуждается на&nbsp;сессиях, остаётся строго между нами.
+          </p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Контакты и юридическая информация -->
+  <footer id="contacts" class="surface-dark contacts-section">
+    <div class="wrap">
+      <div class="contacts-grid reveal">
+        <div class="contacts-copy">
+          <p class="section-kicker">Контакты</p>
+          <h2>Написать напрямую</h2>
+          <p>
+            Записаться на&nbsp;первую встречу или задать вопрос о&nbsp;формате работы можно напрямую в&nbsp;мессенджере или по&nbsp;почте. Можно написать без звонка&nbsp;— я&nbsp;отвечаю в&nbsp;течение дня.
+          </p>
+        </div>
+
+        <div class="contact-list">
+          <div class="contact-item">
+            <div>
+              <span class="contact-label">Telegram</span>
+              <span class="contact-value">@dkarpov_psy</span>
+            </div>
+            <button type="button" class="btn-copy" data-copy="@dkarpov_psy">Скопировать</button>
+          </div>
+
+          <div class="contact-item">
+            <div>
+              <span class="contact-label">Почта</span>
+              <span class="contact-value">hello@karpov-psy.ru</span>
+            </div>
+            <button type="button" class="btn-copy" data-copy="hello@karpov-psy.ru">Скопировать</button>
+          </div>
+
+          <div class="contact-item">
+            <div>
+              <span class="contact-label">Профиль на b17.ru</span>
+              <span class="contact-value">b17.ru/karpov_dmitry</span>
+            </div>
+            <button type="button" class="btn-copy" data-copy="b17.ru/karpov_dmitry">Скопировать</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="legal-bar">
+        <p>Дмитрий Карпов, самозанятый (НПД), ИНН 781429384712.</p>
+        <p>Психологическое консультирование не&nbsp;является медицинской услугой.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var situations = [
+        {
+          quote: '«В отношениях всё время повторяется один и\u00a0тот же сценарий»',
+          now: 'Ссоры по кругу, страх сближаться или, наоборот, растворение в партнёре, усталость от недосказанности.',
+          why: 'Привычные способы справляться с трудностями\u00a0— замолчать, всё контролировать, уйти в работу или обесценить свои чувства\u00a0— когда-то действительно помогали. Но со временем они перестают подходить и начинают забирать силы.',
+          work: 'На сессиях мы не ищем «правильных» советов. Мы внимательно исследуем, как именно вы реагируете в сложных моментах, что чувствуете и чего избегаете. Постепенно появляется ясность и возможность выбирать другие, более подходящие для вашей нынешней жизни способы действовать.'
+        },
+        {
+          quote: '«Внешне всё нормально, но внутри пустота и\u00a0ощущение тупика»',
+          now: 'Возрастной кризис, потеря интереса к работе и привычной жизни, вопрос «чего я вообще хочу на самом деле».',
+          why: 'Когда долго опираешься на привычку всё контролировать, уходить в работу или обесценивать собственные чувства, контакт с желаниями ослабевает\u00a0— прежние способы справляться перестают подходить и забирают силы.',
+          work: 'Вместо готовых рецептов мы внимательно исследуем, что именно вы чувствуете в точке тупика и чего избегаете. Постепенно возвращается ясность и возможность опираться на свои реальные ориентиры.'
+        },
+        {
+          quote: '«Я либо всё терплю, либо срываюсь»',
+          now: 'Сложность со злостью и раздражением, привычка сглаживать углы, чувство вины за отказ и невозможность отстоять свои границы.',
+          why: 'Привычка замолчать или обесценить свои чувства раньше могла защищать от конфликтов, но накопленное напряжение всё равно ищет выход и в итоге забирает силы.',
+          work: 'Мы не ищем «правильных» способов быть удобным. На встречах исследуем, как рождается злость, что останавливает вас перед отказом и как можно обозначать свои границы без срыва и вины.'
+        },
+        {
+          quote: '«Нет ощущения опоры под ногами»',
+          now: 'Постоянные сомнения в собственных решениях, зависимость от чужой оценки, тревога перед переменами и ответственностью.',
+          why: 'Попытка всё контролировать или сверяться только с внешними ожиданиями когда-то снижала тревогу, но со временем перестаёт подходить и усиливает неуверенность.',
+          work: 'На сессиях мы внимательно разбираем, как вы реагируете в моменты выбора, что чувствуете и чего избегаете\u00a0— так постепенно появляется ясность и возможность выбирать подходящие для вашей нынешней жизни действия.'
+        },
+        {
+          quote: '«Сложно пережить перемены или потерю»',
+          now: 'Развод, переезд, смена профессии или завершение важного этапа, когда старые ориентиры уже не работают, а новых ещё нет.',
+          why: 'В период утраты привычные способы справляться\u00a0— уйти в работу, всё контролировать или не замечать свои чувства\u00a0— не дают прожить изменения и только забирают силы.',
+          work: 'Без давления и спешки мы внимательно исследуем, что вы переживаете в этом переходе, что осталось позади и на что можно опереться сейчас, чтобы постепенно находить новые способы действовать.'
+        }
+      ];
+
+      var tabs = document.querySelectorAll('.situation-btn');
+      var panel = document.getElementById('lens-panel');
+      var content = document.getElementById('lens-content');
+      var quoteEl = document.getElementById('lens-quote');
+      var nowEl = document.getElementById('lens-now');
+      var whyEl = document.getElementById('lens-why');
+      var workEl = document.getElementById('lens-work');
+      var arcEl = document.getElementById('diagram-arc');
+      var switchTimer = null;
+
+      function selectSituation(index) {
+        var item = situations[index];
+        if (!item) return;
+
+        tabs.forEach(function (btn, i) {
+          btn.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        });
+        panel.setAttribute('aria-labelledby', 'tab-' + index);
+
+        if (switchTimer) clearTimeout(switchTimer);
+        content.classList.add('is-switching');
+        if (arcEl) {
+          arcEl.style.strokeDashoffset = '480';
+        }
+
+        switchTimer = setTimeout(function () {
+          quoteEl.textContent = item.quote;
+          nowEl.textContent = item.now;
+          whyEl.textContent = item.why;
+          workEl.textContent = item.work;
+          content.classList.remove('is-switching');
+          if (arcEl) {
+            arcEl.style.strokeDashoffset = '0';
+          }
+        }, 180);
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = parseInt(btn.getAttribute('data-index'), 10);
+          selectSituation(idx);
+        });
+
+        btn.addEventListener('keydown', function (e) {
+          var idx = parseInt(btn.getAttribute('data-index'), 10);
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            var next = (idx + 1) % tabs.length;
+            tabs[next].focus();
+            selectSituation(next);
+          } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            var prev = (idx - 1 + tabs.length) % tabs.length;
+            tabs[prev].focus();
+            selectSituation(prev);
+          }
+        });
+      });
+
+      /* Копирование контактов без внешних переходов */
+      var copyButtons = document.querySelectorAll('.btn-copy');
+      copyButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy');
+          if (!text) return;
+
+          function markCopied() {
+            btn.textContent = 'Скопировано';
+            btn.classList.add('is-copied');
+            setTimeout(function () {
+              btn.textContent = 'Скопировать';
+              btn.classList.remove('is-copied');
+            }, 2000);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+              fallbackCopy(text, markCopied);
+            });
+          } else {
+            fallbackCopy(text, markCopied);
+          }
+        });
+      });
+
+      function fallbackCopy(text, done) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand('copy');
+          done();
+        } catch (err) {
+          /* молчаливый откат, значение доступно для выделения */
+        }
+        document.body.removeChild(area);
+      }
+
+      /* Тактильное появление блоков при прокрутке */
+      var revealNodes = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealNodes.forEach(function (node) {
+          observer.observe(node);
+        });
+      } else {
+        revealNodes.forEach(function (node) {
+          node.classList.add('is-visible');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

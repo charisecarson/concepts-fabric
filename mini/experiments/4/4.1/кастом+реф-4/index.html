@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дмитрий Карпов — психолог в Санкт-Петербурге и онлайн</title>
+<style>
+@font-face{font-family:Manrope;src:url(assets/400.ttf)}@font-face{font-family:Manrope;src:url(assets/700.ttf);font-weight:700}
+*{box-sizing:border-box}
+:root{--ink:#103b3b;--teal:#145958;--paper:#faf9f3;--line:#c5d4ce;--orange:#ff804a;scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 Manrope,sans-serif;letter-spacing:-.025em}
+.wrap{width:min(87%,1200px);margin:auto}header,nav,.brand,.btn,.meta,.foot,summary,.row{display:flex;align-items:center}
+header,.foot,summary,.row{justify-content:space-between}
+header{height:96px;border-bottom:1px solid var(--line);font-size:16px}
+.brand{gap:10px;font-weight:bold;font-size:20px;letter-spacing:-.045em}.brand img{width:53px}
+nav{gap:clamp(22px,3vw,50px)}a,button,summary{color:inherit;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,opacity .2s}
+:focus-visible{outline:3px solid #bc491f;outline-offset:4px}
+a:hover,summary:hover{color:#a43913}a:active,button:active,summary:active{opacity:.7}
+.btn{justify-content:center;gap:24px;border-radius:60px;padding:0 24px;height:48px;font-weight:bold;border:1px solid var(--teal);width:fit-content}
+.btn:hover,.primary{background:var(--teal);color:white}.primary{height:62px;padding:0 32px;gap:34px}.primary:hover{background:#093c3c}
+.arr{width:16px;height:16px;position:relative;display:inline-block;background:linear-gradient(currentColor,currentColor) right top/14px 2px no-repeat,linear-gradient(currentColor,currentColor) right top/2px 14px no-repeat}
+.arr:after{content:'';position:absolute;background:currentColor;width:20px;height:2px;transform:rotate(-45deg);top:7px;right:-2px}
+.hero{display:grid;grid-template-columns:51% 49%;align-items:center;padding:54px 0 76px}
+.eyebrow{font-size:16px;display:flex;align-items:center;gap:11px;font-weight:bold;color:var(--teal)}
+.eyebrow:before{content:'';height:10px;width:10px;background:#f57039;border-radius:50%}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1;letter-spacing:-.065em}
+h1{font-size:clamp(76px,7.6vw,106px);margin:22px 0 52px;line-height:.98}
+h1 span{position:relative}h1 svg{position:absolute;width:104%;left:0;bottom:-7%;height:17%}
+.lead{font-size:clamp(20px,1.6vw,23px);max-width:22em;line-height:1.42;letter-spacing:-.033em;text-wrap:pretty}
+.meta{gap:15px;margin:26px 0;font-weight:bold;font-size:17px}
+.meta b{height:18px;width:1px;background:#98b3ad}
+.photo{position:relative}.photo img{display:block;width:100%;aspect-ratio:1/1.01;object-fit:cover;border-radius:36% 32px 36% 32px}
+.photo:before{position:absolute;content:'';width:16%;aspect-ratio:1.1;background:url(assets/rays.svg) center/contain no-repeat;top:2%;left:1%}
+.loop{position:absolute;width:43%;right:-5%;bottom:0;fill:none;stroke:#ff854d;stroke-linecap:round;stroke-width:5}
+.tint{background:#e0f0ec;padding:70px 0}
+h2{font-size:clamp(46px,4.2vw,62px);line-height:1.09}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:36px 0 26px}
+button{font:inherit;letter-spacing:inherit;border:none;text-align:left}
+.card{background:var(--paper);border-radius:24px;padding:18px 20px 24px;display:flex;flex-direction:column;align-items:stretch;gap:8px;position:relative}
+.art{width:85%;aspect-ratio:1;background:url(assets/stories.webp) 0 0/200% auto;margin:-6px auto 2px;mix-blend-mode:multiply}
+.card:nth-of-type(2) .art{background-position:100% 0}.card:nth-of-type(3) .art{background-position:0 100%}.card:nth-of-type(4) .art{background-position:100% 100%}
+.card strong,h3,summary{font-size:22px;font-weight:bold;letter-spacing:-.04em;line-height:1.24}
+.card small{font-size:16px;line-height:1.45}
+.plus{width:34px;height:34px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;flex:none;transition:.2s}
+.plus:before,.plus:after{content:'';width:14px;height:2px;background:currentColor;grid-area:1/1}.plus:after{transform:rotate(90deg)}
+.card .plus{position:absolute;top:16px;right:16px}
+.card:is(:hover,[aria-expanded=true]) .plus,summary:hover .plus{color:white;background:var(--teal)}
+[open] .plus,[aria-expanded=true] .plus{transform:rotate(45deg)}
+.answer{grid-column:1/-1;grid-row:2;background:var(--teal);color:white;padding:34px;border-radius:22px}
+.answer:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:6%;animation:appear .24s ease-out}
+@keyframes appear{from{opacity:.35;transform:translateY(4px)}}
+h3{margin-bottom:12px}.limits{font-size:16px;max-width:61ch}
+.split{display:grid;grid-template-columns:43% 52%;justify-content:space-between;padding:84px 0}
+p+p,h2+p{margin-top:18px}details{border-block:1px solid var(--line)}
+summary{list-style:none;padding:22px 0;gap:10px}summary::-webkit-details-marker{display:none}
+details p{font-size:17px;margin-bottom:22px;animation:appear .25s}
+.check{margin-top:22px;display:flex;gap:14px;font-size:16px}.check svg{width:30px;flex:none;color:var(--teal)}
+.work{border-top:1px solid var(--line);padding:72px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin:40px 0}
+.steps article:before{content:attr(data-step);display:block;font-size:18px;font-weight:bold;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:20px;color:#a73c12}
+.steps p{font-size:17px}
+.ethics{background:#f4ebde;padding:30px 34px;border-radius:22px;display:grid;grid-template-columns:32% 1fr;gap:4%}
+.dark{background:#103f40;color:var(--paper)}.price{font-size:38px;letter-spacing:-.05em;font-weight:bold}
+.dark p{max-width:41ch}.links{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.links a{border-color:#a6c7c2;font-size:16px;gap:16px}
+.links a:first-child,.links a:hover{background:#ff8957;color:#142f2e;border-color:transparent}.links a:first-child:hover{background:#ffab86}
+.foot{border-top:1px solid #628383;padding:24px 0;font-size:14px;gap:10px}.foot a:hover{color:#ffa77e}
+@media(max-width:1080px){
+.wrap{width:91%}nav{gap:20px}header{font-size:14px}.card{padding:14px}.card strong{font-size:19px}.hero{grid-template-columns:53% 46%;justify-content:space-between}.lead{max-width:94%}.meta{font-size:15px;gap:10px}.photo img{aspect-ratio:.84}.cards{gap:10px}
+}
+@media(max-width:900px){nav{display:none}.cards{grid-template-columns:1fr 1fr}.card:nth-of-type(n+3)+.answer{grid-row:3}.art{width:60%}.meta{flex-wrap:wrap;gap:6px 10px}.meta b{display:none}.meta span:first-child{width:100%}.split{grid-template-columns:40% 55%}.steps{gap:3%}.hero h1{font-size:68px}.eyebrow{font-size:14px}}
+@media(max-width:740px){
+body{font-size:16px}.wrap{width:89%;max-width:520px}header{height:70px}.brand{font-size:16px;gap:5px}.brand img{width:36px}header .btn{height:40px;padding:0 14px;gap:12px}.arr{scale:.82}
+.hero{grid-template-columns:1fr;padding:26px 0 42px}.intro{display:contents}.hero h1{font-size:clamp(50px,15vw,76px);margin:10px 0 28px}.photo{grid-row:3;margin-bottom:21px}.photo img{aspect-ratio:1.26;object-position:center 20%;border-radius:30% 20px 30% 20px}.photo:before{width:14%}.loop{width:38%}
+.lead{max-width:none;font-size:19px;line-height:1.38}.meta{margin:18px 0;line-height:1.3;font-size:16px;gap:6px}.primary{width:100%;height:55px;font-size:17px}
+.tint,.split,.work{padding:44px 0}h2{font-size:clamp(36px,10.2vw,46px)}.cards,.split,.steps,.ethics,.answer:not([hidden]){grid-template-columns:1fr;gap:22px}
+.cards{margin:24px 0;gap:10px}.card{display:grid;grid-template-columns:26% 1fr 28px;align-items:center;gap:5px 10px;padding:17px 12px 17px 5px;border-radius:16px}
+.card strong{align-self:end;font-size:18px}.card small{font-size:14px;align-self:start}.art{width:100%;grid-row:1/3;margin:0}.card .plus{position:static;grid-column:3;grid-row:1/3;width:28px;height:28px}.cards .card+.answer{grid-row:auto;padding:22px;border-radius:16px}
+.limits{font-size:15px}h3,summary{font-size:20px}h3{margin-bottom:7px}.steps{margin:26px 0}.steps article{display:grid;grid-template-columns:32px 1fr;gap:0 10px}.steps article:before{grid-row:1/3;border:0;margin:0;padding:0}.steps p,details p{font-size:16px}.ethics{padding:22px;gap:4px}.price{font-size:32px}.dark .split{gap:38px}.links{display:grid}.links a{width:100%;justify-content:space-between}.foot{flex-wrap:wrap}.foot span{max-width:70%}
+}
+@media(max-width:360px){.brand{font-size:14px}.brand img{width:30px}header .btn{padding:0 10px;gap:6px}.eyebrow{gap:6px;font-size:14px}.card{grid-template-columns:21% 1fr 26px;gap:6px}}
+</style></head>
+<body id="top">
+<header class="wrap"><a href="#top" class="brand"><img alt="" src="assets/mark.svg">Дмитрий Карпов</a>
+<nav><a href="#topics">С чем приходят</a><a href="#about">Обо мне</a><a href="#work">Как я работаю</a><a href="#price">Стоимость</a></nav>
+<a class="btn" href="#contact">Связаться <i class="arr"></i></a></header>
+<main>
+<section class="wrap hero">
+<div class="intro"><div class="eyebrow">Психолог · Гештальт-терапевт</div>
+<h1>Дмитрий<br><span>Карпов<svg aria-hidden="true" viewBox="0 0 350 18" preserveAspectRatio="none"><path fill="#f57840" d="M2 14Q105 -7 334 5Q363 7 339 12Q160 5 6 18Z"/></svg></span></h1>
+<p class="lead">Помогаю разобраться в отношениях, научиться выражать злость и найти опору, когда жизнь меняется.</p>
+<div class="meta"><span>Санкт-Петербург и онлайн</span><b></b><span>5 500 ₽  /  50 минут</span></div>
+<a href="#contact" class="btn primary">Записаться на встречу <i class="arr"></i></a></div>
+<div class="photo"><img src="assets/dmitry.webp" alt="Дмитрий Карпов в кабинете"><svg class="loop" aria-hidden="true" viewBox="0 0 260 153"><path d="M5 138C72 140 183 62 142 39C97 13 72 221 253 9"/></svg></div>
+</section>
+<section class="tint" id="topics"><div class="wrap"><h2>С чем приходят</h2>
+<div class="cards">
+<button class="card" aria-expanded="false" aria-controls="a1"><span class="art"></span><strong>Отношения</strong><small>Ссоримся об одном и том же, потом молчим по три дня.</small><span class="plus"></span></button>
+<div hidden class="answer" id="a1"><div><h3>Почему по кругу</h3>Хочется близости, но страшно попросить. Вместо просьбы звучит упрёк. Партнёр отдаляется, и одиночество становится ещё острее.</div><div><h3>Что делаем</h3>Вспомним последнюю ссору и найдём момент, когда стало обидно. Попробуем сказать, чего тогда хотелось от партнёра, и подберём слова для разговора дома.</div></div>
+<button class="card" aria-expanded="false" aria-controls="a2"><span class="art"></span><strong>Возрастные кризисы</strong><small>Мне уже сорок. Всё вроде на месте, а дальше куда?</small><span class="plus"></span></button>
+<div hidden class="answer" id="a2"><div><h3>Почему трудно решиться</h3>Прежние цели уже не радуют. Кажется, что для перемен придётся бросить всё, чего удалось добиться. Так решение снова откладывается.</div><div><h3>Что делаем</h3>Разберём обычную неделю. Что хочется сохранить, а что вы делаете по инерции? Выберем одно изменение, которое можно опробовать без резких шагов.</div></div>
+<button class="card" aria-expanded="false" aria-controls="a3"><span class="art"></span><strong>Злость и чувства</strong><small>Долго терплю, а потом срываюсь из-за мелочи.</small><span class="plus"></span></button>
+<div hidden class="answer" id="a3"><div><h3>Как копится злость</h3>Если любое несогласие кажется началом ссоры, проще промолчать. Раздражение растёт, а близкие по-прежнему думают, что всё в порядке.</div><div><h3>Что делаем</h3>Заметим ранние признаки злости, например напряжение в челюсти. На встрече потренируемся обозначать границу вслух, пока ещё можно говорить спокойно.</div></div>
+<button class="card" aria-expanded="false" aria-controls="a4"><span class="art"></span><strong>Внутренняя опора</strong><small>Спрашиваю совета у всех, а своему решению не верю.</small><span class="plus"></span></button>
+<div hidden class="answer" id="a4"><div><h3>Откуда сомнения</h3>Чужое одобрение ненадолго успокаивает. Чем чаще выбор остаётся за другими, тем меньше шансов узнать, что подходит именно вам.</div><div><h3>Что делаем</h3>Возьмём одно решение, которое вы откладываете. Отделим ваши доводы от ожиданий близких и посмотрим, какой выбор вы готовы сделать даже без их согласия.</div></div>
+</div>
+<p class="limits"><strong>С чем не работаю.</strong> Не веду пары и не принимаю детей. Я психолог, не врач. Не ставлю диагнозы, не назначаю лечение и не оказываю экстренную помощь.</p></div></section>
+<section id="about" class="wrap split"><div><h2>Обо мне</h2>
+<p>Мне 40 лет. Восемь лет я работаю со взрослыми один на один.</p>
+<p>Основа моей практики — гештальт. Я замечаю, что происходит между нами прямо на встрече. Например, если вы улыбаетесь, рассказывая об обиде, я спрошу, что вы сейчас чувствуете.</p>
+<p>У меня интегративный подход. Если трудно разобраться в чувствах, я могу предложить записать, что произошло, о чём вы подумали и как отреагировали. Так легче заметить связь между мыслями и эмоциями.</p></div>
+<div><details><summary>Образование и опыт <span class="plus"></span></summary>
+<p><strong>Базовое образование · 2010</strong><br>Санкт-Петербургский государственный университет, факультет психологии, специальность «Психология».</p>
+<p><strong>Подготовка в методе · 2016–2020</strong><br>Программа «Московский Гештальт Институт», базовый курс «Теория и практика гештальт-терапии».</p>
+<p><strong>Частная практика с 2018 года</strong><br>Дважды в месяц обсуждаю работу на супервизии. Прохожу личную терапию, чтобы лучше различать собственные переживания и чувства клиента.</p></details>
+<div class="check"><svg viewBox="0 0 32 32" height="32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 2L28 7V15Q28 24 16 30Q4 24 4 15V7Z"/><path d="M10 15L14 19L22 11"/></svg><div><h3>Как проверить диплом</h3>Напишите мне, и я пришлю реквизиты диплома СПбГУ. По ним можно найти запись в ФИС ФРДО на сайте Рособрнадзора.</div></div></div></section>
+<section id="work" class="wrap work"><h2>Как проходят встречи</h2><div class="steps">
+<article data-step="01"><h3>Знакомимся</h3><p>В первые минуты обсудим конфиденциальность и ваши вопросы. Потом я спрошу, что привело вас именно сейчас. Можно начать с одного эпизода. Вместе решим, что хотелось бы изменить.</p></article>
+<article data-step="02"><h3>Договариваемся</h3><p>В конце первой встречи я поделюсь наблюдениями. Вы решите, хотите ли продолжать. Обычно встречаемся раз в неделю в одно время, в кабинете в Петербурге или по видеосвязи.</p></article>
+<article data-step="03"><h3>Сверяем изменения</h3><p>Раз в четыре встречи возвращаемся к вашей цели. Если раньше после ссоры вы молчали три дня, удаётся ли теперь начать разговор в тот же вечер? Если изменений нет, обсудим, что стоит делать иначе.</p></article>
+</div>
+<div class="ethics"><h3>Этика и конфиденциальность</h3><p>Я не записываю встречи и не публикую истории клиентов. На супервизии обсуждаю только обезличенные ситуации. Вы можете отказаться от любого упражнения, взять паузу или завершить работу.</p></div></section>
+</main>
+<footer class="dark"><div class="wrap split">
+<section id="price"><h2>Стоимость</h2><p class="price">5 500 ₽ / 50 минут</p><p>Очно и онлайн цена одинаковая. Отменить или перенести встречу бесплатно можно за 24 часа или раньше. При более поздней отмене или переносе встреча оплачивается полностью.</p></section>
+<section id="contact"><h2>Связаться со мной</h2><p>Можно написать без звонка. Укажите, когда вам удобно встретиться и какой формат вы предпочитаете. Я предложу свободное время.</p>
+<div class="links"><a class="btn" role="link" tabindex="0">Telegram <i class="arr"></i></a><a class="btn" role="link" tabindex="0">Почта <i class="arr"></i></a><a class="btn" role="link" tabindex="0">b17.ru <i class="arr"></i></a></div></section></div>
+<div class="wrap foot"><span>© Дмитрий Карпов · Самозанятый</span><a href="#top">Наверх ↑</a></div></footer>
+<script>
+const cards = document.querySelectorAll('.card');
+cards.forEach(card => card.addEventListener('click', () => {
+  const open = card.getAttribute('aria-expanded') === 'false';
+  const top = card.getBoundingClientRect().top;
+  cards.forEach(item => {
+    const show = item === card && open;
+    item.setAttribute('aria-expanded', String(show));
+    item.nextElementSibling.hidden = !show;
+  });
+  const shift = card.getBoundingClientRect().top - top;
+  if (shift) window.scrollBy({top: shift, behavior:'instant'});
+  if (open && card.nextElementSibling.getBoundingClientRect().bottom > innerHeight)
+    card.scrollIntoView({block:'start'});
+}));
+</script></body></html>
