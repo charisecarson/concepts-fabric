@@ -43,14 +43,13 @@ export function PersonasView({ personas }: PersonasViewProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#e4e2dc] pb-6">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#e6e4de] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#191918]">
-            Реестр ФИО и фото персонажей
+          <h1 className="text-2xl font-semibold tracking-tight text-[#1c1b19]">
+            ФИО и фото персонажей
           </h1>
-          <p className="text-sm text-[#5e5c56] mt-1">
-            Учёт в <span className="font-mono text-xs text-[#191918]">catalog/personas.md</span> и{' '}
-            <span className="font-mono text-xs text-[#191918]">shared/photos/</span> — чтобы имена и лица не повторялись в каталоге. Имя «Вера» уже занято в 3 из 4 проектов на сайте и исключено из нового пула.
+          <p className="text-sm text-[#5c5a54] mt-1">
+            Учёт имён и портретов, чтобы они не повторялись в демо. Имя «Вера» закрыто для новых концептов.
           </p>
         </div>
 

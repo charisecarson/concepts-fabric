@@ -54,15 +54,13 @@ export function ArchetypesView({ archetypes, miniPromptText }: ArchetypesViewPro
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#e4e2dc] pb-6">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#e6e4de] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#191918]">
-            Каталог типажей психологов
+          <h1 className="text-2xl font-semibold tracking-tight text-[#1c1b19]">
+            Типажи психологов (29)
           </h1>
-          <p className="text-sm text-[#5e5c56] mt-1">
-            29 проработанных архетипов из онлайн-офиса (сохранены в{' '}
-            <span className="font-mono text-xs text-[#191918]">catalog/archetypes.md</span> и{' '}
-            <span className="font-mono text-xs text-[#191918]">archetypes.json</span>).
+          <p className="text-sm text-[#5c5a54] mt-1">
+            База архетипов с готовыми брифами для Mini и Medium (<span className="font-mono text-xs text-[#1c1b19]">catalog/archetypes.md</span>).
           </p>
         </div>
 

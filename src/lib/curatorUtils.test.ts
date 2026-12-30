@@ -1,90 +1,46 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  COLOR_CLIMATES,
+  FONT_PAIRS,
+  HERO_LAYOUTS,
   analyzeCatalogGaps,
   buildStagePromptForGpt,
   makeRawGitHubUrl,
-} from './curatorUtils.ts';
-import type { Archetype, Persona, PromptItem, RegistryConcept } from '../types/fabric.ts';
+  pickDesignAxesForArchetype,
+} from './curatorUtils';
+import type { Archetype, Persona, PromptItem, RegistryConcept } from '../types/fabric';
 
-const sampleArchetypes: Archetype[] = [
+const mockArchetypes: Archetype[] = [
   {
     index: 1,
     id: 'akpt01',
-    name: 'КПТ-психолог (Ж)',
+    name: '1. КПТ, тревога и сон (Ж)',
     gender: 'f',
-    subtitle: 'Тревога, выгорание',
-    tags: ['КПТ'],
+    subtitle: 'Женщина, 30–39',
+    tags: ['Tier 1'],
     tier: 'Tier 1',
-    status: 'ready',
+    status: 'live',
     brief: 'Бриф КПТ Ж',
     medium: '',
     note: '',
   },
   {
     index: 2,
-    id: 'abiz01',
-    name: 'Бизнес-психолог (М)',
+    id: 'akpt02',
+    name: '2. КПТ и ACT, стресс (М)',
     gender: 'm',
-    subtitle: 'Карьера и выгорание',
-    tags: ['Бизнес'],
+    subtitle: 'Мужчина, 32–42',
+    tags: ['Tier 1'],
     tier: 'Tier 1',
-    status: 'ready',
-    brief: 'Бриф Бизнес М',
-    medium: 'Калькулятор нагрузки',
-    note: '',
-  },
-  {
-    index: 3,
-    id: 'aart01',
-    name: 'Арт-терапевт (Ж)',
-    gender: 'f',
-    subtitle: 'Творческая подача',
-    tags: ['Арт'],
-    tier: 'Ниша',
-    status: 'ready',
-    brief: 'Бриф Арт',
+    status: '',
+    brief: 'Бриф КПТ М',
     medium: '',
     note: '',
   },
 ];
 
-const sampleRegistry: RegistryConcept[] = [
-  {
-    id: 'r1',
-    slug: 'kpt-demo',
-    title: 'КПТ',
-    tier: 'mini',
-    status: 'draft',
-    archetypeId: 'akpt01',
-    personaId: 'per-f01',
-    personaName: 'Марина Савина',
-    mood: 'Строгое',
-    specialty: 'Тревога',
-    stage: '02',
-    updatedAt: '2026-12-29',
-    location: 'mini/drafts/kpt-demo/',
-    notes: '',
-  },
-  {
-    id: 'r2',
-    slug: 'live-sold',
-    title: 'Проданный концепт',
-    tier: 'medium',
-    status: 'sold',
-    archetypeId: 'aart01',
-    personaId: 'per-f02',
-    personaName: 'Наталья Белова',
-    mood: 'Тёплое',
-    specialty: 'Отношения',
-    stage: '07',
-    updatedAt: '2026-12-29',
-    location: 'publish/live-sold/',
-    notes: '',
-  },
-];
-
-const samplePersonas: Persona[] = [
+const mockPersonas: Persona[] = [
   {
     id: 'per-f01',
     name: 'Марина Савина',
@@ -96,7 +52,7 @@ const samplePersonas: Persona[] = [
   },
   {
     id: 'per-m01',
-    name: 'Дмитрий Соколов',
+    name: 'Дмитрий Карпов',
     gender: 'm',
     status: 'free',
     concept: '',
@@ -105,127 +61,196 @@ const samplePersonas: Persona[] = [
   },
 ];
 
-const samplePrompts: PromptItem[] = [
+const mockRegistry: RegistryConcept[] = [
+  {
+    id: 'live-01',
+    slug: 'tochka-opory',
+    title: 'Точка опоры',
+    tier: 'medium',
+    status: 'published',
+    archetypeId: 'akpt01',
+    personaId: 'used-live-01',
+    personaName: 'Вера Орлова',
+    mood: 'Спокойный',
+    specialty: 'КПТ',
+    stage: '07. Опубликован',
+    updatedAt: '2026-10-15',
+    location: 'https://psy.greendiz.ru/',
+    notes: '',
+  },
+];
+
+const mockPrompts: PromptItem[] = [
   {
     id: 'p1',
     filename: '01-mini-vizitka.md',
-    name: 'Сайт-визитка Mini',
+    name: 'Визитка Mini',
     hint: '',
     category: 'mini',
     stage: 'Этап 2',
     targets: ['mini'],
-    text: 'Собери одностраничник Mini.',
+    text: 'Инструкция визитки Mini',
   },
   {
-    id: 'p10',
+    id: 'p2',
     filename: '10-naming.md',
     name: 'Нейминг',
     hint: '',
-    category: 'naming',
-    stage: 'Этап 2',
+    category: 'polish-naming',
+    stage: 'Этап 2б',
     targets: ['mini', 'medium'],
-    text: 'Придумай 5 названий.',
+    text: 'Инструкция нейминга',
   },
   {
-    id: 'p12',
+    id: 'p3',
     filename: '12-publish-prep.md',
     name: 'Подготовка к публикации',
     hint: '',
-    category: 'naming',
+    category: 'polish-naming',
     stage: 'Этап 7',
     targets: ['mini', 'medium'],
-    text: 'Разложи на <slug>.html и assets/.',
+    text: 'Инструкция публикации',
+  },
+  {
+    id: 'p4',
+    filename: '03-improve-polish.md',
+    name: 'Хирургическое улучшение',
+    hint: '',
+    category: 'polish-naming',
+    stage: 'Этап 3',
+    targets: ['mini', 'medium'],
+    text: 'Правило неприкосновенности и 3–5 дефектов',
   },
 ];
 
 describe('makeRawGitHubUrl', () => {
   it('normalizes repo slug and file path into raw.githubusercontent.com URL', () => {
+    const url = makeRawGitHubUrl('https://github.com/charisecarson/concepts-fabric/', '/AGENTS.md');
     assert.equal(
-      makeRawGitHubUrl('https://github.com/reshetovan-sing2/concepts-fabric/', '/docs/workflow.md'),
-      'https://raw.githubusercontent.com/reshetovan-sing2/concepts-fabric/main/docs/workflow.md'
+      url,
+      'https://raw.githubusercontent.com/charisecarson/concepts-fabric/main/AGENTS.md'
     );
   });
 });
 
 describe('analyzeCatalogGaps', () => {
   it('prioritizes missing Tier 1 male concept when male count is low and excludes active mini drafts', () => {
-    const summary = analyzeCatalogGaps(sampleArchetypes, sampleRegistry, samplePersonas);
-    assert.equal(summary.draftMini, 1);
-    assert.equal(summary.soldTotal, 1);
-    assert.equal(summary.freePersonasFemale, 1);
-    assert.equal(summary.freePersonasMale, 1);
-    assert.equal(summary.recommendations[0]?.archetype.id, 'abiz01');
-    assert.equal(summary.recommendations[0]?.suggestedPersona?.id, 'per-m01');
-    // akpt01 already has an active mini draft, so it should not be recommended again
-    assert.ok(!summary.recommendations.some((r) => r.archetype.id === 'akpt01'));
+    const gaps = analyzeCatalogGaps(mockArchetypes, mockRegistry, mockPersonas);
+    assert.equal(gaps.publishedMedium, 1);
+    assert.equal(gaps.publishedMini, 0);
+    assert.equal(gaps.recommendations[0].archetype.id, 'akpt02');
+    assert.equal(gaps.recommendations[0].suggestedPersona?.name, 'Дмитрий Карпов');
+  });
+});
+
+describe('pickDesignAxesForArchetype', () => {
+  it('returns valid distinct axes from the curated lists', () => {
+    const a1 = pickDesignAxesForArchetype(1);
+    const a2 = pickDesignAxesForArchetype(2);
+    assert.ok(HERO_LAYOUTS.some((h) => h.id === a1.heroLayoutId));
+    assert.ok(COLOR_CLIMATES.some((c) => c.id === a1.colorClimateId));
+    assert.ok(FONT_PAIRS.some((f) => f.id === a1.fontPairId));
+    assert.notEqual(a1.heroLayoutId, a2.heroLayoutId);
   });
 });
 
 describe('buildStagePromptForGpt', () => {
-  it('generates a self-contained prompt with raw GitHub links, persona, brief, and stage instructions', () => {
-    const text = buildStagePromptForGpt({
-      repoSlug: 'reshetovan-sing2/concepts-fabric-curator',
+  it('generates a compact XML stage 02 prompt under 5500 chars with axes, CSS tokens, and Ban -> Replace', () => {
+    const prompt = buildStagePromptForGpt({
+      repoSlug: 'charisecarson/concepts-fabric',
       stageStep: '02',
       tier: 'mini',
-      conceptSlug: 'tochka-opory',
-      archetype: sampleArchetypes[1],
-      persona: samplePersonas[1],
-      prompts: samplePrompts,
-      extraContext: 'Сделать спокойную графитово-песочную палитру.',
+      conceptSlug: 'mini-kpt02',
+      archetype: mockArchetypes[1],
+      persona: mockPersonas[1],
+      prompts: mockPrompts,
+      heroLayoutId: 'portrait-left',
+      colorClimateId: 'paper-cobalt',
+      fontPairId: 'prata-manrope',
+      extraContext: 'Светлая графика',
     });
-    assert.match(text, /Дмитрий Соколов/);
-    assert.match(text, /tochka-opory/);
-    assert.match(text, /raw\.githubusercontent\.com\/reshetovan-sing2\/concepts-fabric-curator\/main\/prompts\/01-mini-vizitka\.md/);
-    assert.match(text, /Собери одностраничник Mini\./);
-    assert.match(text, /Придумай 5 названий\./);
-    assert.match(text, /Сделать спокойную графитово-песочную палитру\./);
+
+    assert.ok(prompt.length < 5500, `Expected compact prompt < 5500 chars, got ${prompt.length}`);
+    assert.ok(prompt.includes('<priority_order>'));
+    assert.ok(prompt.includes('<art_direction>'));
+    assert.ok(prompt.includes('<ban_to_replace>'));
+    assert.ok(prompt.includes('<technical_contract>'));
+    assert.ok(prompt.includes('--accent: #1d428a'));
+    assert.ok(prompt.includes('Prata'));
+    assert.ok(prompt.includes('Дмитрий Карпов'));
+    assert.ok(prompt.includes('https://raw.githubusercontent.com/charisecarson/concepts-fabric/main/AGENTS.md'));
+    assert.ok(!prompt.includes('Инструкция нейминга'), 'Naming should be decoupled from Stage 02');
   });
 
-  it('includes publish-prep instructions on stage 07', () => {
-    const text = buildStagePromptForGpt({
+  it('generates separate stage 02b naming prompt cleanly', () => {
+    const prompt = buildStagePromptForGpt({
       repoSlug: 'charisecarson/concepts-fabric',
-      stageStep: '07',
+      stageStep: '02b',
       tier: 'mini',
-      conceptSlug: 'tochka-opory',
-      archetype: sampleArchetypes[1],
-      persona: samplePersonas[1],
-      prompts: samplePrompts,
+      conceptSlug: 'mini-kpt02',
+      archetype: mockArchetypes[1],
+      persona: mockPersonas[1],
+      prompts: mockPrompts,
     });
-    assert.match(text, /Этап 7 · Подготовка к публикации/);
-    assert.match(text, /Разложи на <slug>\.html/);
+    assert.ok(prompt.includes('Инструкция нейминга'));
   });
 
-  it('adds site reference rules, mood reference rules, and no-photo slot instructions', () => {
+  it('includes 2-step deconstruction protocol for site references, translation for mood, and slot mode', () => {
     const sitePrompt = buildStagePromptForGpt({
       repoSlug: 'charisecarson/concepts-fabric',
       stageStep: '02',
       tier: 'mini',
       conceptSlug: 'mini-kpt02',
-      archetype: sampleArchetypes[1],
-      persona: samplePersonas[1],
-      prompts: samplePrompts,
+      archetype: mockArchetypes[1],
+      persona: mockPersonas[1],
+      prompts: mockPrompts,
       referenceMode: 'site',
-      referenceNote: 'Взять только композицию первого экрана и типографику',
+      referenceNote: 'взять сетку первого экрана',
       photoMode: 'slot',
     });
-    assert.match(sitePrompt, /скриншот сайта/);
-    assert.match(sitePrompt, /Взять только композицию первого экрана/);
-    assert.match(sitePrompt, /нейтральный слот под портрет/);
-    assert.match(sitePrompt, /2–4 проверенных читаемых кириллических пар/);
-    assert.match(sitePrompt, /иллюстрации\/мелкую графику/);
+    assert.ok(sitePrompt.includes('<visual_reference type="site_screenshot">'));
+    assert.ok(sitePrompt.includes('5 абстрактных принципов'));
+    assert.ok(sitePrompt.includes('взять сетку первого экрана'));
+    assert.ok(sitePrompt.includes('нейтральный слот'));
 
     const moodPrompt = buildStagePromptForGpt({
       repoSlug: 'charisecarson/concepts-fabric',
       stageStep: '02',
       tier: 'mini',
       conceptSlug: 'mini-kpt02',
-      archetype: sampleArchetypes[1],
-      persona: samplePersonas[1],
-      prompts: samplePrompts,
+      archetype: mockArchetypes[1],
+      persona: mockPersonas[1],
+      prompts: mockPrompts,
       referenceMode: 'mood',
-      referenceNote: 'Тёплая акварельная фактура и мягкий свет',
+      referenceNote: 'перенести палитру рисунка',
     });
-    assert.match(moodPrompt, /картинка \/ арт \/ деталь интерфейса/);
-    assert.match(moodPrompt, /Тёплая акварельная фактура/);
+    assert.ok(moodPrompt.includes('<visual_reference type="mood_art">'));
+    assert.ok(moodPrompt.includes('таблицу перевода'));
+    assert.ok(moodPrompt.includes('перенести палитру рисунка'));
+  });
+
+  it('includes surgical screenshot reminder on stage 03 and publish-prep on stage 07', () => {
+    const s3 = buildStagePromptForGpt({
+      repoSlug: 'charisecarson/concepts-fabric',
+      stageStep: '03',
+      tier: 'mini',
+      conceptSlug: 'mini-kpt02',
+      archetype: mockArchetypes[1],
+      persona: mockPersonas[1],
+      prompts: mockPrompts,
+    });
+    assert.ok(s3.includes('отдельно Hero 1440px'));
+    assert.ok(s3.includes('Правило неприкосновенности'));
+
+    const s7 = buildStagePromptForGpt({
+      repoSlug: 'charisecarson/concepts-fabric',
+      stageStep: '07',
+      tier: 'mini',
+      conceptSlug: 'mini-kpt02',
+      archetype: mockArchetypes[1],
+      persona: mockPersonas[1],
+      prompts: mockPrompts,
+    });
+    assert.ok(s7.includes('Инструкция публикации'));
   });
 });

@@ -136,4 +136,10 @@ export interface FabricData {
   migrationAudit: MigrationRow[];
 }
 
-export type ActiveTab = 'curator' | 'registry' | 'archetypes' | 'personas' | 'prompts';
+export type ActiveTab =
+  | 'curator'
+  | 'map'
+  | 'registry'
+  | 'archetypes'
+  | 'personas'
+  | 'prompts';
