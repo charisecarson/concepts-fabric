@@ -7,6 +7,7 @@ import type {
 
 export type ReferenceMode = 'none' | 'site' | 'mood';
 export type PhotoMode = 'attach' | 'slot';
+export type ContentSourceMode = 'matrix' | 'brief';
 
 export interface DesignAxisOption {
   id: string;
@@ -47,69 +48,30 @@ export const HERO_LAYOUTS: DesignAxisOption[] = [
   },
 ];
 
-export const COLOR_CLIMATES: DesignAxisOption[] = [
-  {
-    id: 'limestone-terracotta',
-    label: 'Известняк + графит + терракота',
-    promptSpec:
-      'Палитра «Известняк + графит + сухая терракота»: `:root { --bg: #f4f1ea; --surface: #ebe6dc; --ink: #1e1d1b; --muted: #5c5852; --accent: #9c4a32; --border: #d9d2c5; --radius: 2px; }`',
-  },
-  {
-    id: 'paper-cobalt',
-    label: 'Холодная бумага + кобальт',
-    promptSpec:
-      'Палитра «Холодная бумага + глубокий кобальт»: `:root { --bg: #f6f7f9; --surface: #eceff4; --ink: #161b26; --muted: #525b6e; --accent: #1d428a; --border: #d7dde8; --radius: 4px; }`',
-  },
-  {
-    id: 'linen-pine',
-    label: 'Небелёный лён + хвоя',
-    promptSpec:
-      'Палитра «Небелёный лён + хвойный зелёный»: `:root { --bg: #f5f4ef; --surface: #eae8e0; --ink: #1a211c; --muted: #545e57; --accent: #1f4d3a; --border: #d8d5ca; --radius: 6px; }`',
-  },
-  {
-    id: 'chalk-burgundy',
-    label: 'Чистый мел + уголь + винный',
-    promptSpec:
-      'Палитра «Чистый мел + угольный + приглушённый винный»: `:root { --bg: #faf9f8; --surface: #f1eeec; --ink: #1b1919; --muted: #5e5757; --accent: #722f37; --border: #e2dcdc; --radius: 0px; }`',
-  },
-  {
-    id: 'mineral-slate',
-    label: 'Минеральный серый + сланец',
-    promptSpec:
-      'Палитра «Минеральный серый + чернильный сланец»: `:root { --bg: #f2f3f2; --surface: #e6e8e7; --ink: #182026; --muted: #525e66; --accent: #2c4a52; --border: #cfd4d6; --radius: 4px; }`',
-  },
-  {
-    id: 'dark-slate-sand',
-    label: 'Тёмный сланец + тёплый песок',
-    promptSpec:
-      'Палитра «Тёмный сланец + тёплый песок (dark mode)»: `:root { --bg: #161a1d; --surface: #20262b; --ink: #f0ece4; --muted: #b0aaa0; --accent: #c89d66; --border: #323a41; --radius: 2px; }`',
-  },
-];
-
 export const FONT_PAIRS: DesignAxisOption[] = [
   {
     id: 'prata-manrope',
     label: 'Prata + Manrope',
     promptSpec:
-      'Шрифтовая пара (из 4 утверждённых кириллических): заголовки `Prata` (400), основной текст `Manrope` (400/600). Без посторонних шрифтов.',
+      'Шрифтовая пара: заголовки `Prata` (400), основной текст `Manrope` (400/600). Другие шрифты не подключать.',
   },
   {
     id: 'cormorant-manrope',
     label: 'Cormorant Garamond + Manrope',
     promptSpec:
-      'Шрифтовая пара (из 4 утверждённых кириллических): заголовки `Cormorant Garamond` (500/600, допустим курсив для 1–2 смысловых слов), набор `Manrope` (400/600).',
+      'Шрифтовая пара: заголовки `Cormorant Garamond` (500/600, допустим курсив на 1–2 смысловых словах), набор `Manrope` (400/600).',
   },
   {
     id: 'literata-manrope',
     label: 'Literata + Manrope',
     promptSpec:
-      'Шрифтовая пара (из 4 утверждённых кириллических): заголовки `Literata` (500/600), основной текст `Manrope` (400/600) — спокойный книжный ритм.',
+      'Шрифтовая пара: заголовки `Literata` (500/600), основной текст `Manrope` (400/600) — спокойный книжный ритм.',
   },
   {
     id: 'golos-ibm',
     label: 'Golos Text + IBM Plex Mono',
     promptSpec:
-      'Шрифтовая пара (из 4 утверждённых кириллических): заголовки и набор `Golos Text` (400/600), цены и нумерация разделов `IBM Plex Mono` (400/500).',
+      'Шрифтовая пара: заголовки и набор `Golos Text` (400/600), цены, метаданные и подписи `IBM Plex Mono` (400/500).',
   },
 ];
 
@@ -134,7 +96,7 @@ export interface CatalogGapSummary {
 }
 
 export interface StagePromptInput {
-  repoSlug: string;
+  repoSlug?: string;
   branch?: string;
   stageStep: string;
   tier: 'mini' | 'medium';
@@ -145,84 +107,74 @@ export interface StagePromptInput {
   referenceMode?: ReferenceMode;
   referenceNote?: string;
   photoMode?: PhotoMode;
+  contentSourceMode?: ContentSourceMode;
   heroLayoutId?: string;
-  colorClimateId?: string;
   fontPairId?: string;
   extraContext?: string;
 }
 
-export const GENERATOR_STAGE_OPTIONS: Array<{ step: string; label: string }> = [
-  { step: '01', label: '01. Персонаж, фото и контент-матрица' },
-  { step: '02', label: '02. Сборка черновика (компактный XML)' },
-  { step: '02b', label: '02б. Нейминг по готовому экрану' },
-  { step: '03', label: '03. Хирургическое улучшение по скринам' },
-  { step: '04', label: '04. Русская типографика и редактура' },
-  { step: '05', label: '05. Автопроверка и совместимость' },
-  { step: '06', label: '06. Обложка каталога (1600×1000)' },
-  { step: '07', label: '07. Подготовка к публикации на хостинг' },
-];
+export interface GeneratorStageOption {
+  step: string;
+  label: string;
+  nextStepHint: string;
+}
 
-const STAGE_FILES_MAP: Record<
-  string,
-  { label: string; promptFiles: string[]; refPaths: string[] }
-> = {
-  '01': {
-    label: 'Этап 1 · Персонаж, фото и контент-матрица',
-    promptFiles: ['05-photo-portrait.md', '06-photo-second-frame.md'],
-    refPaths: [
-      'docs/workflow.md',
-      'catalog/personas.md',
-      'shared/style-library/palettes.md',
-    ],
+export const GENERATOR_STAGE_OPTIONS: GeneratorStageOption[] = [
+  {
+    step: '01',
+    label: 'Контент-матрица (тексты и биография)',
+    nextStepHint:
+      'Дальше: скачай выданный .md-файл (или скопируй готовый блок) → переключи шаг на «Сборка сайта» и вставь текст в поле «Готовые тексты» (или прикрепи файл в новый чат сборки).',
   },
-  '02': {
-    label: 'Этап 2 · Сборка черновика (чистый HTML/CSS/JS)',
-    promptFiles: ['01-mini-vizitka.md'],
-    refPaths: [
-      'AGENTS.md',
-      'shared/style-library/anti-ai-checklist.md',
-      'shared/style-library/palettes.md',
-      'mini/block-catalog.md',
-    ],
+  {
+    step: '01-photo',
+    label: 'Промпт на фото-портрет психолога',
+    nextStepHint:
+      'Дальше: сгенерируй портрет, сохрани в shared/photos/unsorted/ (или сразу прикрепи файл к новому чату «Сборка сайта»).',
   },
-  '02b': {
-    label: 'Этап 2б · Нейминг концепта по готовому экрану',
-    promptFiles: ['10-naming.md'],
-    refPaths: ['prompts/10-naming.md', 'catalog/registry.md'],
+  {
+    step: '02',
+    label: 'Сборка сайта (первая версия)',
+    nextStepHint:
+      'Дальше: открой новый чистый чат GPT, вставь этот промпт (при необходимости прикрепи фото/референс) и сохрани готовый index.html в mini/experiments/.',
   },
-  '03': {
-    label: 'Этап 3 · Хирургическое улучшение по скриншотам 1440 / 390',
-    promptFiles: ['03-improve-polish.md'],
-    refPaths: [
-      'shared/style-library/anti-ai-checklist.md',
-      'shared/style-library/surfaces-and-patterns.md',
-    ],
+  {
+    step: '02b',
+    label: 'Нейминг по готовому экрану',
+    nextStepHint:
+      'Дальше: приложи скриншот готового первого экрана + этот промпт и выбери финальное название концепта для каталога.',
   },
-  '04': {
-    label: 'Этап 4 · Русская типографика и шеф-редактура',
-    promptFiles: [],
-    refPaths: ['AGENTS.md', 'shared/style-library/typography.md'],
+  {
+    step: '03',
+    label: 'Улучшение дизайна по скриншотам',
+    nextStepHint:
+      'Дальше: приложи нарезанные скриншоты (отдельно Hero 1440px, середина/низ и мобильный 390px) + текущий HTML — получишь точечный патч без лишнего декора.',
   },
-  '05': {
-    label: 'Этап 5 · Автопроверка и совместимость с psy.greendiz.ru',
-    promptFiles: [],
-    refPaths: [
-      'docs/workflow.md',
-      'shared/tools/check_site.py',
-      'shared/tools/check-site.js',
-    ],
+  {
+    step: '04',
+    label: 'Русская типографика и редактура',
+    nextStepHint:
+      'Дальше: отправь этот промпт вместе с HTML-файлом, чтобы вычистить кавычки, тире, висячие предлоги и речевые штампы.',
   },
-  '06': {
-    label: 'Этап 6 · Обложка для каталога (1600×1000 webp)',
-    promptFiles: ['11-cover.md'],
-    refPaths: ['docs/workflow.md', 'catalog/matrix.md'],
+  {
+    step: '05',
+    label: 'Финальная проверка перед обложкой',
+    nextStepHint:
+      'Дальше: прогони чеклист на готовом HTML перед тем, как снимать обложку каталога.',
   },
-  '07': {
-    label: 'Этап 7 · Подготовка к публикации (хостинг + описание + мета-поля)',
-    promptFiles: ['12-publish-prep.md'],
-    refPaths: ['docs/workflow.md', 'publish/README.md', 'catalog/registry.md'],
+  {
+    step: '06',
+    label: 'Обложка каталога (1600×1000)',
+    nextStepHint:
+      'Дальше: сними чистый кадр первого экрана 1600×1000 webp (до 180 КБ) без рамок и плашек.',
   },
-};
+  {
+    step: '07',
+    label: 'Подготовка к публикации на хостинг',
+    nextStepHint:
+      'Дальше: разложи выданные файлы в publish/<слаг>/ (<слаг>.html + assets/ + cover + page-copy.md) и загружай на psy.greendiz.ru.',
+  },
+];
 
 export function makeRawGitHubUrl(
   repoSlug: string,
@@ -244,14 +196,63 @@ export function suggestSlugFromArchetype(archetype: Archetype): string {
 
 export function pickDesignAxesForArchetype(archetypeIndex: number): {
   heroLayoutId: string;
-  colorClimateId: string;
   fontPairId: string;
 } {
   const safeIndex = Math.max(0, archetypeIndex - 1);
   return {
     heroLayoutId: HERO_LAYOUTS[safeIndex % HERO_LAYOUTS.length].id,
-    colorClimateId: COLOR_CLIMATES[(safeIndex * 2) % COLOR_CLIMATES.length].id,
     fontPairId: FONT_PAIRS[safeIndex % FONT_PAIRS.length].id,
+  };
+}
+
+export function extractVisualBriefForPhoto(
+  archetype: Archetype,
+  persona: Persona | null
+): {
+  subjectLine: string;
+  wardrobeAndSpace: string;
+  photoCharacter: string;
+  medicalGuard: string;
+} {
+  const brief = archetype.brief || '';
+  const genderLabel =
+    (persona?.gender ?? archetype.gender) === 'm' ? 'Мужчина' : 'Женщина';
+
+  // Extract honest age range if present (e.g., "32–42 года" or "35–43")
+  const ageMatch =
+    brief.match(/(\d{2}\s*[–-]\s*\d{2}\s*(?:лет|год[а-я]*)?)/i) ??
+    archetype.subtitle.match(/(\d{2}\s*[–-]\s*\d{2})/);
+  const ageText = ageMatch ? ageMatch[1].trim() : '34–42 года';
+
+  // Extract "Характер фото:" sentence cleanly
+  const photoMatch = brief.match(/Характер фото:\s*([^\n]+)/i);
+  const photoCharacter = photoMatch
+    ? photoMatch[1].trim().replace(/\.$/, '')
+    : 'спокойный живой портрет в естественном дневном свете кабинета, без офисного официоза и без шаблонной «шатенки ~35 лет на бежевом диване»';
+
+  // Detect business/premium vs standard segment strictly for wardrobe & interior styling (no prices/rubles in output!)
+  const isBusinessOrLux = /бизнес|коуч|люкс|гламур|дубай|9\s*000|10\s*000|12\s*000|15\s*000/i.test(
+    `${archetype.name} ${brief}`
+  );
+  const isMedical = /врач-психотерапевт|медицинск(?:им|ое)\s+образован|медлиценз/i.test(
+    `${archetype.name} ${brief}`
+  ) && !/без медицинской лицензии/i.test(brief);
+
+  const wardrobeAndSpace = isBusinessOrLux
+    ? 'Современный светлый архитектурный кабинет с натуральным деревом и матовыми поверхностями; сдержанный smart casual из качественных натуральных тканей (структурный жакет, плотный хлопок, трикотаж или кашемир).'
+    : 'Спокойный светлый кабинет или уютное жилое пространство в Москве/Петербурге (матовые стены нейтрального тона, дерево, текстиль, немного зелени); повседневная аккуратная одежда из натуральных тканей (рубашка, спокойный трикотаж, мягкий пиджак без офисной строгости).';
+
+  const medicalGuard = isMedical
+    ? 'Врачебный статус допустим, но без больничной стерильности и без белого халата в кадре — живой кабинетный портрет.'
+    : 'Никакой медицинской эстетики: без белых халатов, больничной мебели, фонендоскопов и клиник.';
+
+  const subjectLine = `${genderLabel}, около середины диапазона ${ageText} (честный живой возраст с естественной мимикой и текстурой кожи, без глянца и омоложения), современный специалист из России.`;
+
+  return {
+    subjectLine,
+    wardrobeAndSpace,
+    photoCharacter,
+    medicalGuard,
   };
 }
 
@@ -372,8 +373,8 @@ function buildReferenceXmlBlock(mode: ReferenceMode, note?: string): string {
     return [
       '<visual_reference type="site_screenshot">',
       'К сообщению приложен скриншот сайта (возможно, из другой ниши). НЕ копируй его буквально.',
-      'Сначала мысленно выдели ровно 5 абстрактных принципов: (1) пропорции и плотность сетки, (2) контраст кеглей, (3) характер границ/линий, (4) распределение цветов 70/20/10, (5) ритм чередования блоков.',
-      'СТРОГОЕ ОГРАНИЧЕНИЕ: полностью игнорируй чужую навигацию, виджеты, формы и структуру чужой ниши. Сверстай сайт психолога с нуля строго по этим 5 принципам и <content_blueprint>.',
+      'Сначала мысленно выдели ровно 5 абстрактных принципов: (1) пропорции и плотность сетки, (2) контраст кеглей, (3) характер границ и линий, (4) распределение цветов 70/20/10, (5) ритм чередования блоков.',
+      'Полностью игнорируй чужую навигацию, виджеты, формы и структуру чужой ниши. Сверстай сайт психолога с нуля строго по этим 5 принципам и <content_blueprint>.',
       trimmedNote ? `Фокус от дизайнера: ${trimmedNote}` : '',
       '</visual_reference>',
     ]
@@ -394,17 +395,11 @@ function buildReferenceXmlBlock(mode: ReferenceMode, note?: string): string {
       .join('\n');
   }
 
-  return [
-    '<visual_reference type="none">',
-    'Референс не приложен — строго исполняй дизайн-оси и CSS-токены из <art_direction>.',
-    '</visual_reference>',
-  ].join('\n');
+  return '';
 }
 
 export function buildStagePromptForGpt(input: StagePromptInput): string {
   const {
-    repoSlug,
-    branch = 'main',
     stageStep,
     tier,
     conceptSlug,
@@ -414,184 +409,263 @@ export function buildStagePromptForGpt(input: StagePromptInput): string {
     referenceMode = 'none',
     referenceNote,
     photoMode = 'attach',
+    contentSourceMode = 'matrix',
     heroLayoutId,
-    colorClimateId,
     fontPairId,
     extraContext,
   } = input;
 
-  const meta = STAGE_FILES_MAP[stageStep] ?? STAGE_FILES_MAP['02'];
   const slug = conceptSlug || suggestSlugFromArchetype(archetype);
+  const cleanArchetypeTitle = archetype.name.replace(/^\d+\.\s*/, '');
 
   const defaultAxes = pickDesignAxesForArchetype(archetype.index);
   const heroAxis =
     HERO_LAYOUTS.find((h) => h.id === (heroLayoutId ?? defaultAxes.heroLayoutId)) ??
     HERO_LAYOUTS[0];
-  const colorAxis =
-    COLOR_CLIMATES.find(
-      (c) => c.id === (colorClimateId ?? defaultAxes.colorClimateId)
-    ) ?? COLOR_CLIMATES[0];
   const fontAxis =
     FONT_PAIRS.find((f) => f.id === (fontPairId ?? defaultAxes.fontPairId)) ??
     FONT_PAIRS[0];
 
-  const personaLine = persona
-    ? `${persona.name} (${persona.gender === 'f' ? 'Ж' : 'М'}, ID: ${persona.id}, папка фото: ${persona.photo})`
-    : 'Выбрать свободное ФИО из catalog/personas.md (имя «Вера» запрещено)';
+  const specialistNameLine = persona
+    ? `${persona.name} (${persona.gender === 'f' ? 'женщина' : 'мужчина'})`
+    : 'Подбери правдоподобное русское имя и фамилию (имя «Вера» запрещено)';
 
   const photoLine =
     photoMode === 'slot'
-      ? 'Фото НЕ приложено: сделай аккуратный нейтральный слот нужных пропорций (без нарисованного человека/силуэта) и в конце ответа дай короткий промпт для генерации портрета под этот макет (не стандартную шатенку ~35 лет на диване).'
-      : 'Фото приложено (подключать по относительному пути из assets/).';
+      ? 'Фото не приложено: сделай аккуратный нейтральный слот под портрет нужных пропорций (без нарисованного человека, силуэта и служебных подписей вроде «здесь будет фото»).'
+      : 'Фото приложено (подключай по относительному пути из папки assets/).';
 
-  const tierLine =
+  const tierDescription =
     tier === 'mini'
-      ? 'Mini («Сайт-визитка»: одна страница, без формы обратной связи и 152-ФЗ, связь через мессенджеры)'
-      : 'Medium («Многостраничный сайт»: разделы/блог, 1–2 Zero-Gate интерактива, демо-форма с 152-ФЗ)';
+      ? 'Одностраничный сайт-визитка (без формы обратной связи и 152-ФЗ, запись через мессенджеры)'
+      : 'Многостраничный сайт (навигация по разделам/блогу, 1–2 лёгких Zero-Gate интерактива, короткая демо-форма с отдельным чекбоксом 152-ФЗ)';
 
-  // Stage 02: Compact XML architecture (~4 200–5 000 chars) optimized for 2026 reasoning models
-  if (stageStep === '02') {
-    const stageLinks = meta.refPaths.map(
-      (p) => `- ${p}: ${makeRawGitHubUrl(repoSlug, p, branch)}`
-    );
-
-    const blocks: string[] = [
-      `# ${meta.label} (${slug})`,
+  // 1. Content Matrix (clean text ready for copy or .md download, zero placeholder comments!)
+  if (stageStep === '01') {
+    return [
+      'Подготовь компактную контент-матрицу (готовые финальные тексты и биографию) для сайта частного психолога в России. Код и вёрстку на этом шаге писать НЕ нужно.',
       '',
-      '<priority_order>',
-      '1. Композиционная сетка, Hero в 100svh и визуальная иерархия из <art_direction>.',
-      '2. Чистый статический HTML5/CSS/JS без сборщиков, фреймворков и внешних CDN.',
-      '3. Живой русский язык специалиста, соблюдение медстатуса и правил Greendiz Psy.',
-      'При конфликте между «добавить декор» и «сохранить воздух и читаемость» всегда выбирай воздух и читаемость.',
-      '</priority_order>',
+      '<input>',
+      `- Формат сайта: ${tierDescription}`,
+      `- Имя специалиста: ${specialistNameLine}`,
+      `- Профиль: ${cleanArchetypeTitle} — ${archetype.subtitle}`,
       '',
-      '<art_direction>',
-      `- Геометрия Hero: ${heroAxis.promptSpec}`,
-      `- ${colorAxis.promptSpec}`,
-      `- ${fontAxis.promptSpec}`,
-      '- Разнообразие и иллюстрации: уникальность создаём через композицию, палитру, уместную мелкую редакционную графику/инфографику и живой ракурс портрета (не выходим за 2–4 проверенные шрифтовые пары).',
-      '- Инварианты ритма: контейнер 1140–1280px, ширина текстовой колонки 58ch–66ch, базовый шаг 8px, межсекционные паузы на десктопе ≥ 96–112px; на 390px всё складывается в 1 колонку без горизонтального скролла.',
-      '</art_direction>',
-      '',
-      buildReferenceXmlBlock(referenceMode, referenceNote),
-      '',
-      '<content_blueprint>',
-      `- Тариф: ${tierLine}`,
-      `- Рабочий слаг: ${slug}`,
-      `- Типаж: ${archetype.name} (${archetype.id}, ${archetype.tier}) — ${archetype.subtitle}`,
-      `- Персонаж: ${personaLine} (имя «Вера» запрещено)`,
-      `- Фото: ${photoLine}`,
-      '',
-      'Бриф типажа:',
+      'Бриф специалиста:',
       archetype.brief,
       tier === 'medium' && archetype.medium
-        ? `\nРасширение для Medium:\n${archetype.medium}`
+        ? `\nДополнительно для многостраничной версии:\n${archetype.medium}`
         : '',
-      extraContext?.trim()
-        ? `\nДоп. пожелания дизайнера:\n${extraContext.trim()}`
-        : '',
-      '</content_blueprint>',
+      extraContext?.trim() ? `\nПожелания:\n${extraContext.trim()}` : '',
+      '</input>',
       '',
-      '<ban_to_replace>',
-      '- BAN: Пилюли-бейджи (border-radius: 999px) над заголовками → REPLACE: Плоский индекс или мета-строка через «·» с линией 1px.',
-      '- BAN: Одинаковые белые карточки 3 в ряд с тенью и radius 16px → REPLACE: Открытая вёрстка на фоне страницы, разделение воздухом и линиями 1px (или 1 асимметричный блок на страницу).',
-      '- BAN: Иконки-кружочки и эмодзи у пунктов → REPLACE: Типографическая нумерация (01 / 02 / 03), тире или точечная графика.',
-      '- BAN: Три залитые кнопки подряд → REPLACE: Одна главная кнопка действия + вторичная текстовая ссылка.',
-      '- BAN: Штампы («бережно», «экологично», «ресурс», «путь к себе», «проработка») → REPLACE: Конкретные бытовые ситуации клиентов и ясный порядок первой встречи.',
-      '</ban_to_replace>',
+      '<output_structure>',
+      'Выдай чистый готовый текст в формате Markdown (если среда умеет отдавать файлы — дополнительно прикрепи готовый файл `content-matrix.md` для скачивания):',
+      '1. Биография и образование слоями: реальный российский вуз, программа в методе, супервизия/личная терапия, стаж, город/онлайн, открытая стоимость сессии в ₽ (длительность + правило отмены за 24 ч).',
+      '2. Первый экран: H1 + 1–2 предложения сути практики на бытовом языке клиента.',
+      '3. «С чем приходят»: 4–5 конкретных узнаваемых ситуаций словами клиента + короткое объяснение, почему проблема держится и что делаем на встречах + 2–3 пункта «С чем не работаю».',
+      '4. Порядок работы: 3–4 понятных шага от первого сообщения до отслеживания прогресса.',
+      '5. Блок контактов: правдоподобные контакты по фамилии специалиста (Telegram-ник, почта, профиль b17.ru, подпись «можно написать без звонка», статус самозанятый или ИП в подвале).',
+      '</output_structure>',
       '',
-      '<technical_contract>',
-      tier === 'mini'
-        ? '- Состав Mini: (1) Hero в 100svh (портрет/слот, имя, суть практики, город/онлайн, цена, переход к контактам), (2) «С чем приходят» (инфографика или лёгкий интерактив: почему держится проблема + что делаем + коротко «С чем не работаю»), (3) Образование слоями в компактном раскрытии + видимая подсказка проверки диплома в ФИС ФРДО вне раскрытия, (4) Порядок работы и прогресс, (5) Стоимость (длительность, отмена за 24 ч), (6) Контакты-заглушки (Telegram, почта, b17.ru, подпись «можно написать без звонка», статус самозанятый/ИП в подвале; БЕЗ формы обратной связи и БЕЗ 152-ФЗ).'
-        : '- Состав Medium: многостраничная структура с навигацией/блогом, 1–2 Zero-Gate интерактивами (без клинических опросников по памяти, с пометкой «не диагноз»), образованием слоями + ФИС ФРДО и короткой демо-формой (2–3 поля + отдельный чекбокс 152-ФЗ).',
-      '- Строго: слово «пакет» запрещено (только «тариф»); без медлицензии запрещены «лечу», диагнозы и гарантии результата; отзывы не выдумывать.',
-      '- Русская типографика: «ёлочки», длинное тире — с неразрывным пробелом, `text-wrap: balance` на заголовках, основной текст ≥ 16px, контраст WCAG AA ≥ 4.5:1.',
-      '- Совместимость с `psy.greendiz.ru`: без cookie-плашки, контакты — заглушки без переходов, относительные пути к медиа только в HTML/CSS (не в `<script>` и без `fetch()`), `Escape` не блокируется, `hover` без сдвига и `scale`, не добавлять `prefers-reduced-motion`.',
-      '- Формат выдачи: один статический `index.html` (<head> + <body>, CSS/JS внутри) + папка `assets/`. Нейминг делать НЕ нужно (вынесен в отдельный шаг после просмотра скриншота).',
-      '</technical_contract>',
-      '',
-      'Ссылки на справочники в репозитории (raw):',
-      ...stageLinks,
-    ];
-
-    return blocks.filter((line) => line !== undefined).join('\n');
+      '<rules>',
+      '- Пиши живым взрослым голосом специалиста без штампов («бережно», «экологично», «в ресурсе», «путь к себе», «проработка», «трансформация»).',
+      '- Слово «пакет» не использовать — только «тариф».',
+      '- Строго соблюдай медстатус из брифа (без медлицензии запрещены «лечу», диагнозы как услуги и гарантии результата); отзывы клиентов и имена коллег не выдумывать.',
+      '- ВАЖНО: текст пойдёт напрямую в следующий чат на вёрстку — НЕ пиши никаких служебных пометок, скобок и оговорок вроде «заменить на реальные контакты», «[ваш ник]», «пример», «демо» или комментариев для разработчика. Всё должно выглядеть как финальный текст реального сайта.',
+      '</rules>',
+    ]
+      .filter((line) => line !== undefined)
+      .join('\n');
   }
 
-  // Other stages (01, 02b, 03, 04, 05, 06, 07): crisp targeted instructions
-  const promptFiles = meta.promptFiles;
-  const matchedPrompts = promptFiles
-    .map((fname) => prompts.find((p) => p.filename === fname))
-    .filter((p): p is PromptItem => Boolean(p));
-
-  const links = Array.from(
-    new Set([...meta.refPaths, ...promptFiles.map((f) => `prompts/${f}`)])
-  ).map((p) => `- ${p}: ${makeRawGitHubUrl(repoSlug, p, branch)}`);
-
-  const sections: string[] = [
-    `# ${meta.label}`,
-    '',
-    '<context>',
-    `- Тариф: ${tierLine}`,
-    `- Рабочий слаг: ${slug}`,
-    `- Типаж: ${archetype.name} (${archetype.id}, ${archetype.tier}) — ${archetype.subtitle}`,
-    `- Персонаж: ${personaLine}`,
-    stageStep === '01' ? `- Выбранные оси: Hero «${heroAxis.label}» · Палитра «${colorAxis.label}» · Шрифты «${fontAxis.label}»` : '',
-    stageStep === '03'
-      ? '- Важно по скриншотам: приложи отдельно Hero 1440px, отдельно середину/низ и отдельно мобильный экран 390px (не склеивай в 1 сверхдлинный full-page кадр).'
-      : '',
-    extraContext?.trim() ? `- Контекст от дизайнера: ${extraContext.trim()}` : '',
-    '</context>',
-  ].filter(Boolean);
-
-  if (stageStep === '01') {
-    sections.push(
+  // 1-photo. Clean visual-only photo generation prompt (ZERO mentions of reviews, intonation, rubles, or therapy methods!)
+  if (stageStep === '01-photo') {
+    const visual = extractVisualBriefForPhoto(archetype, persona);
+    return [
+      'Сгенерируй реалистичную редакционную фотографию-портрет для первого экрана сайта. Вертикальный кадр 4:5, поясной или погрудный портрет с небольшим запасом воздуха сверху и по бокам для удобного кадрирования.',
       '',
-      '<content_matrix_task>',
-      'Подготовь компактный `content_blueprint` перед сборкой кода (код на этом этапе НЕ пишем):',
-      '1. Уточни живую биографию специалиста (реальный российский вуз, программа в методе, стаж, цена в ₽) строго без выдуманных отзывов и с соблюдением медстатуса.',
-      '2. Напиши черновики ключевых текстов: H1 + подзаголовок первого экрана (бытовой язык клиента), 4–5 конкретных ситуаций в «С чем приходят», 2–3 пункта «С чем не работаю», 3–4 шага порядка работы.',
-      '3. Подготовь промпты для фото персонажа (живой естественный портрет, НЕ шаблонная шатенка ~35 лет с каре на диване).',
-      '</content_matrix_task>',
+      'Кого снимаем:',
+      `— ${visual.subjectLine}`,
+      `— Образ и настроение кадра: ${visual.photoCharacter}.`,
+      `— Одежда и пространство: ${visual.wardrobeAndSpace}`,
+      `— ${visual.medicalGuard}`,
       '',
-      'Бриф типажа:',
-      archetype.brief
-    );
+      'Свет, оптика и естественность:',
+      '— Естественный, внимательный, спокойный взгляд в камеру без натянутой «стоковой» улыбки во все зубы и без скрещённых рук.',
+      '— Полнокадровая камера, объектив 85 мм, диафрагма около f/2.2: лицо в резкости, фон мягко размыт, но читается как настоящая комната.',
+      '— Мягкий рассеянный дневной свет из бокового окна (как в спокойный светлый день), без студийных вспышек, цветных подсветок и «киношных» фильтров.',
+      '— Настоящая текстура кожи, естественные лёгкие складки на одежде, спокойная приглушённая цветовая палитра, едва заметное естественное зерно.',
+      '— На изображении не должно быть никакого текста, надписей, логотипов, бейджей, графиков и включённых экранов.',
+      extraContext?.trim() ? `\nДополнительно:\n${extraContext.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
   }
 
+  // 2. Stage 02: Self-contained compact XML build prompt (zero dead tags, zero duplicate brief when matrix is attached)
+  if (stageStep === '02') {
+    const referenceBlock = buildReferenceXmlBlock(referenceMode, referenceNote);
+    const trimmedExtra = extraContext?.trim() ?? '';
+
+    const contentBlueprintBlock =
+      contentSourceMode === 'matrix'
+        ? [
+            '<content_blueprint>',
+            `- Формат: ${tierDescription}`,
+            trimmedExtra
+              ? '- Тексты, биография, цены и контакты указаны ниже — используй их как единственный источник фактов и ничего не придумывай от себя.'
+              : '- Тексты, биография, цены и контакты приложены в файле content-matrix.md — используй их как единственный источник фактов и ничего не придумывай от себя.',
+            `- Фото: ${photoLine}`,
+            ...(trimmedExtra ? ['', trimmedExtra] : []),
+            '</content_blueprint>',
+          ].join('\n')
+        : [
+            '<content_blueprint>',
+            `- Формат: ${tierDescription}`,
+            `- Специалист: ${specialistNameLine}`,
+            `- Профиль: ${cleanArchetypeTitle} — ${archetype.subtitle}`,
+            `- Фото: ${photoLine}`,
+            '',
+            'Бриф специалиста:',
+            archetype.brief,
+            ...(tier === 'medium' && archetype.medium
+              ? ['', 'Особенности многостраничной версии:', archetype.medium]
+              : []),
+            ...(trimmedExtra ? ['', 'Пожелания:', trimmedExtra] : []),
+            '</content_blueprint>',
+          ].join('\n');
+
+    const blocks = [
+      `Собери статический ${tier === 'mini' ? 'одностраничный сайт-визитку' : 'многостраничный сайт'} частного психолога в России.`,
+      [
+        '<priority_order>',
+        '1. Композиционная сетка, первый экран в 100svh и визуальная иерархия из <art_direction>.',
+        '2. Чистый статический HTML5/CSS/JS без сборщиков, фреймворков и внешних CDN.',
+        '3. Живой русский язык специалиста, соблюдение медстатуса и правил доверия.',
+        'При конфликте между «добавить декор» и «сохранить воздух и читаемость» всегда выбирай воздух и читаемость.',
+        '</priority_order>',
+      ].join('\n'),
+      [
+        '<art_direction>',
+        `- Геометрия Hero: ${heroAxis.promptSpec}`,
+        referenceMode === 'none'
+          ? '- Палитра (:root): подбери собственную сложную матовую палитру под характер этого специалиста (без кислотных градиентов и без заезженного «бежевый + шалфей»); оформи её в `:root` (`--bg`, `--surface`, `--ink`, `--muted`, `--accent`, `--border`) по правилу 70/20/10 с контрастом текста ≥ 4.5:1.'
+          : '- Палитра (:root): выстрой цветовую систему на основе приложенного референса (фон, поверхность, основной и вторичный текст, 1 акцент, линии 1px), проверь контраст текста ≥ 4.5:1 и зафиксируй в CSS-переменных `:root`.',
+        `- ${fontAxis.promptSpec}`,
+        '- Фирменная деталь: найди одну сдержанную авторскую деталь (особую подачу фото, типографический приём, характер линий или мелкую редакционную графику) и проведи её через всю страницу, чтобы секции выглядели одной семьёй.',
+        '- Ритм и адаптив: контейнер 1140–1280px, не больше 4–5 размеров текста (основной ≥ 16px, мелкий ≥ 14px), ширина текстовой колонки 58ch–66ch, межсекционные паузы на десктопе ≥ 96–112px; на 390px всё складывается в 1 колонку без горизонтального скролла.',
+        '</art_direction>',
+      ].join('\n'),
+      referenceBlock,
+      contentBlueprintBlock,
+      [
+        '<ban_to_replace>',
+        '- BAN: Пилюли-бейджи (border-radius: 999px) над заголовками → REPLACE: Спокойная плоская строка-метаданные через «·» или тонкая линейка 1px.',
+        '- BAN: Одинаковые белые карточки 3 в ряд с тенью, иконками и radius 16px → REPLACE: Открытая вёрстка на фоне страницы, разделение воздухом и линиями 1px (допустим максимум 1 асимметричный карточный блок на страницу).',
+        '- BAN: Нумерация разделов страницы (01 / 02 / 03), бегущие строки, блок «цифры в ряд» и клише-метафоры (карта местности, маршрут, лабиринт, клубок, листья) → REPLACE: Живые заголовки по смыслу и спокойная редакционная структура.',
+        '- BAN: Три залитые кнопки подряд → REPLACE: Одна главная кнопка действия в зоне видимости + вторичная текстовая ссылка.',
+        '- BAN: Штампы («бережно», «экологично», «ресурс», «путь к себе», «проработка») → REPLACE: Конкретные бытовые ситуации клиентов и ясный порядок первой встречи.',
+        '</ban_to_replace>',
+      ].join('\n'),
+      [
+        '<technical_contract>',
+        tier === 'mini'
+          ? '- Блоки визитки (компактно, без простыни — подробности образования, условия и длинные описания прячь в раскрытия/вкладки): (1) Hero в 100svh (портрет/слот, имя, суть практики, город/онлайн, цена, переход к контактам), (2) «С чем приходят» (инфографика или лёгкий интерактив: почему проблема держится + что делаем + коротко «С чем не работаю»), (3) Образование слоями в раскрытии + видимая подсказка проверки диплома в ФИС ФРДО вне раскрытия, (4) Порядок работы и прогресс, (5) Стоимость (длительность, отмена за 24 ч), (6) Контакты (Telegram, почта, b17.ru, «можно написать без звонка», статус самозанятый/ИП в подвале; БЕЗ формы обратной связи и БЕЗ 152-ФЗ).'
+          : '- Блоки многостраничника: навигация по разделам/блогу, 1–2 лёгких Zero-Gate интерактива (без клинических опросников по памяти, с пометкой «не диагноз»), образование слоями + видимая подсказка ФИС ФРДО и короткая демо-форма (2–3 поля + отдельный чекбокс 152-ФЗ).',
+        '- Язык и этика: слово «пакет» запрещено (только «тариф»); без медлицензии запрещены «лечу», диагнозы и гарантии результата; отзывы не выдумывать; никаких служебных приписок вроде «демо» или «заменить на реальные».',
+        '- Русская типографика: «ёлочки», длинное тире — с неразрывным пробелом, `text-wrap: balance` на заголовках, контраст WCAG AA ≥ 4.5:1.',
+        '- Встраивание и техника: без cookie-плашки, контакты оформляй без внешних переходов (статичный текст или якорная ссылка), относительные пути к медиа только в HTML/CSS (не в `<script>` и без `fetch()`), клавиша `Escape` не блокируется, `hover` без сдвига и `scale`, не добавлять `prefers-reduced-motion`.',
+        '- Порядок ответа: сначала коротко в 5–7 строках опиши концепцию (кто специалист, главная визуальная идея, фирменная деталь, ритм блоков), затем сразу выдай готовый статический `index.html` целиком (<head> + <body>, CSS/JS внутри) и опиши файлы `assets/`.',
+        '</technical_contract>',
+      ].join('\n'),
+    ].filter(Boolean);
+
+    return blocks.join('\n\n');
+  }
+
+  // 2b. Naming by final screenshot
+  if (stageStep === '02b') {
+    const namingPrompt = prompts.find((p) => p.filename === '10-naming.md');
+    const body = namingPrompt ? namingPrompt.text.trim() : '';
+    return [
+      body,
+      '',
+      `Контекст специалиста: ${cleanArchetypeTitle} (${archetype.subtitle}).`,
+      'Выдай чистые готовые названия без служебных пометок, скобок вроде «заменить позже» и лишних вступлений.',
+      extraContext?.trim() ? `Дополнительно: ${extraContext.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  }
+
+  // 3. Stage 03: Surgical design polish by cropped screenshots
+  if (stageStep === '03') {
+    const improvePrompt = prompts.find((p) => p.filename === '03-improve-polish.md');
+    const body = improvePrompt ? improvePrompt.text.trim() : '';
+    return [
+      body,
+      '',
+      `Контекст: ${tier === 'mini' ? 'визитка (без формы)' : 'многостраничник'} · ${cleanArchetypeTitle} · ${specialistNameLine}.`,
+      extraContext?.trim() ? `На что обратить особое внимание: ${extraContext.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  }
+
+  // 4. Stage 04: Russian typography & copy editor
   if (stageStep === '04') {
-    sections.push(
+    return [
+      'Проверь тексты и вёрстку этого сайта как шеф-редактор и корректор русского языка:',
       '',
-      '<ru_typography_and_copy_audit>',
-      'Проверь тексты и вёрстку как шеф-редактор и корректор русского языка:',
       '1. Замени прямые кавычки на «ёлочки», дефисы в роли тире — на длинное тире (—) с неразрывным пробелом (`&nbsp;`) перед ним.',
       '2. Расставь `&nbsp;` после коротких предлогов и союзов (в, на, с, к, и, а, но, о, у, по, из, не) в заголовках и коротких абзацах, чтобы убрать висячие предлоги на 1440px и 390px.',
       '3. Убери инфобизнес-штампы («бережно», «экологично», «ресурс», «трансформация», «проработка», «путь к себе») и слово «пакет» (только «тариф»).',
-      '4. Проверь медстатус (без «лечу»/диагнозов без лицензии), образование слоями + видимую подсказку ФИС ФРДО и спокойный взрослый тон.',
-      '5. Выдай короткий список правок и обновлённый HTML целиком.',
-      '</ru_typography_and_copy_audit>'
-    );
+      '4. Проверь медстатус из брифа (без «лечу» и диагнозов без лицензии), образование слоями + видимую подсказку проверки диплома в ФИС ФРДО и спокойный взрослый тон.',
+      '5. Выдай короткий список внесённых правок и обновлённый HTML-файл целиком.',
+      extraContext?.trim() ? `\nДополнительные замечания:\n${extraContext.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
   }
 
+  // 5. Stage 05: QA & compatibility check
   if (stageStep === '05') {
-    sections.push(
+    return [
+      'Проведи финальную техническую и редакторскую проверку готового HTML-файла:',
       '',
-      '<qa_checklist>',
-      '1. Проверь вёрстку на 1440px и 390px: 0 горизонтального скролла, Hero помещается в 100svh, нет узкой колонки на десктопе, длина строки 58ch–66ch.',
-      '2. Проверь совместимость с `concept-shell` на `psy.greendiz.ru`: без cookie-плашки, `Escape` не блокируется, относительные пути к медиа только в HTML/CSS (не в `<script>` и без `fetch()`), контакты-заглушки.',
-      '3. Прогони правила Greendiz Psy: нет «пакет», нет имени «Вера», есть ФИС ФРДО вне раскрытия, hover без сдвига/scale.',
-      '4. Выдай короткий отчёт: «Критично исправить» / «Усилить» / «Готово к обложке».',
-      '</qa_checklist>'
-    );
+      '1. Адаптив на 1440px и 390px: нет горизонтального скролла, первый экран помещается в 100svh, на десктопе полноценная сетка (не узкая колонка), длина строки 58ch–66ch.',
+      '2. Встраивание в оболочку сайта: без cookie-плашки, клавиша `Escape` не блокируется, относительные пути к медиа только в HTML/CSS (не в `<script>` и без `fetch()`), контакты — заглушки без переходов.',
+      '3. Контент и правила: нет слова «пакет» (только «тариф»), соблюдён медстатус, нет выдуманных отзывов, подсказка ФИС ФРДО видна вне раскрытия, `hover` без сдвига и `scale`.',
+      '4. Выдай короткий отчёт по 3 группам: «Критично исправить» / «Усилить» / «Готово к обложке».',
+      extraContext?.trim() ? `\nПроверить отдельно:\n${extraContext.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
   }
 
-  if (matchedPrompts.length > 0) {
-    sections.push('', '## Инструкция этапа (вшита целиком)');
-    for (const p of matchedPrompts) {
-      sections.push('', `### ${p.name} (\`prompts/${p.filename}\`)`, '', p.text.trim());
-    }
+  // 6. Stage 06: Cover 1600x1000
+  if (stageStep === '06') {
+    const coverPrompt = prompts.find((p) => p.filename === '11-cover.md');
+    const body = coverPrompt ? coverPrompt.text.trim() : '';
+    return [
+      body,
+      '',
+      `Концепт: ${cleanArchetypeTitle} · ${specialistNameLine}.`,
+      extraContext?.trim() ? `Уточнения: ${extraContext.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
   }
 
-  sections.push('', 'Ссылки на файлы в репозитории (raw):', ...links);
-
-  return sections.join('\n');
+  // 7. Stage 07: Publish prep (ONLY stage where slug is actually needed for hosting file naming!)
+  const publishPrompt = prompts.find((p) => p.filename === '12-publish-prep.md');
+  const body = publishPrompt ? publishPrompt.text.trim() : '';
+  return [
+    body,
+    '',
+    `Параметры публикации: слаг страницы \`${slug}\` (итоговый HTML назвать \`${slug}.html\`, сложить в \`publish/${slug}/\`), тариф ${tier === 'mini' ? 'Mini' : 'Medium'}, специализация: ${cleanArchetypeTitle}.`,
+    extraContext?.trim() ? `Дополнительно: ${extraContext.trim()}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
 }

@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, Check, Copy, Shuffle } from 'lucide-react';
 import type { ActiveTab, FabricData } from '../types/fabric';
 import {
-  COLOR_CLIMATES,
   FONT_PAIRS,
   GENERATOR_STAGE_OPTIONS,
   HERO_LAYOUTS,
@@ -10,6 +9,7 @@ import {
   buildStagePromptForGpt,
   pickDesignAxesForArchetype,
   suggestSlugFromArchetype,
+  type ContentSourceMode,
   type GapRecommendation,
   type PhotoMode,
   type ReferenceMode,
@@ -23,7 +23,6 @@ interface CuratorHomeViewProps {
 
 export function CuratorHomeView({
   data,
-  repoSlug,
   onNavigate,
 }: CuratorHomeViewProps) {
   const gaps = useMemo(
@@ -35,30 +34,28 @@ export function CuratorHomeView({
   const initialArchetype = defaultRec?.archetype ?? data.archetypes[0];
   const initialAxes = pickDesignAxesForArchetype(initialArchetype?.index ?? 1);
 
-  const freePersonas = useMemo(
-    () => data.personas.filter((p) => p.status === 'free'),
+  const selectablePersonas = useMemo(
+    () => data.personas.filter((p) => p.status === 'free' || p.status === 'reserved'),
     [data.personas]
   );
 
-  const [selectedStage, setSelectedStage] = useState<string>('02');
+  const [selectedStage, setSelectedStage] = useState<string>('01');
   const [selectedTier, setSelectedTier] = useState<'mini' | 'medium'>('mini');
   const [selectedArchetypeId, setSelectedArchetypeId] = useState<string>(
     initialArchetype?.id ?? ''
   );
   const [selectedPersonaId, setSelectedPersonaId] = useState<string>(
-    defaultRec?.suggestedPersona?.id ?? freePersonas[0]?.id ?? ''
+    defaultRec?.suggestedPersona?.id ?? selectablePersonas[0]?.id ?? ''
   );
   const [conceptSlug, setConceptSlug] = useState<string>(
     defaultRec ? suggestSlugFromArchetype(defaultRec.archetype) : 'mini-new'
   );
   const [heroLayoutId, setHeroLayoutId] = useState<string>(initialAxes.heroLayoutId);
-  const [colorClimateId, setColorClimateId] = useState<string>(
-    initialAxes.colorClimateId
-  );
   const [fontPairId, setFontPairId] = useState<string>(initialAxes.fontPairId);
   const [referenceMode, setReferenceMode] = useState<ReferenceMode>('none');
   const [referenceNote, setReferenceNote] = useState<string>('');
   const [photoMode, setPhotoMode] = useState<PhotoMode>('slot');
+  const [contentSourceMode, setContentSourceMode] = useState<ContentSourceMode>('matrix');
   const [extraContext, setExtraContext] = useState<string>('');
   const [showAllRecs, setShowAllRecs] = useState<boolean>(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
@@ -78,7 +75,6 @@ export function CuratorHomeView({
   const generatedPrompt = useMemo(() => {
     if (!selectedArchetype) return '';
     return buildStagePromptForGpt({
-      repoSlug,
       stageStep: selectedStage,
       tier: selectedTier,
       conceptSlug,
@@ -88,13 +84,12 @@ export function CuratorHomeView({
       referenceMode,
       referenceNote,
       photoMode,
+      contentSourceMode,
       heroLayoutId,
-      colorClimateId,
       fontPairId,
       extraContext,
     });
   }, [
-    repoSlug,
     selectedStage,
     selectedTier,
     conceptSlug,
@@ -104,8 +99,8 @@ export function CuratorHomeView({
     referenceMode,
     referenceNote,
     photoMode,
+    contentSourceMode,
     heroLayoutId,
-    colorClimateId,
     fontPairId,
     extraContext,
   ]);
@@ -119,17 +114,14 @@ export function CuratorHomeView({
     }
     const axes = pickDesignAxesForArchetype(rec.archetype.index);
     setHeroLayoutId(axes.heroLayoutId);
-    setColorClimateId(axes.colorClimateId);
     setFontPairId(axes.fontPairId);
-    setSelectedStage('02');
+    setSelectedStage('01');
   };
 
   const handleRotateAxes = () => {
     const hIdx = HERO_LAYOUTS.findIndex((h) => h.id === heroLayoutId);
-    const cIdx = COLOR_CLIMATES.findIndex((c) => c.id === colorClimateId);
     const fIdx = FONT_PAIRS.findIndex((f) => f.id === fontPairId);
     setHeroLayoutId(HERO_LAYOUTS[(hIdx + 1) % HERO_LAYOUTS.length].id);
-    setColorClimateId(COLOR_CLIMATES[(cIdx + 1) % COLOR_CLIMATES.length].id);
     setFontPairId(FONT_PAIRS[(fIdx + 1) % FONT_PAIRS.length].id);
   };
 
@@ -150,33 +142,33 @@ export function CuratorHomeView({
     ? gaps.recommendations
     : gaps.recommendations.slice(0, 3);
 
-  const showVisualAxes = selectedStage === '01' || selectedStage === '02';
+  const showVisualAxes = selectedStage === '02';
+  const showSlugInput = selectedStage === '07';
+  const showArchetypeAndPersona =
+    selectedStage !== '02' || contentSourceMode === 'brief';
+  const showTierToggle =
+    selectedStage === '01' ||
+    selectedStage === '02' ||
+    selectedStage === '03' ||
+    selectedStage === '07';
+
+  const currentStageMeta = useMemo(
+    () =>
+      GENERATOR_STAGE_OPTIONS.find((s) => s.step === selectedStage) ??
+      GENERATOR_STAGE_OPTIONS[0],
+    [selectedStage]
+  );
 
   return (
     <div className="space-y-7">
-      {/* Focused Page Header with Single Primary CTA */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e6e4de] pb-5">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#1c1b19]">
-            Генератор промпта для GPT
-          </h1>
-          <p className="text-sm text-[#5c5a54] mt-1">
-            Компактный XML-промпт (~4–5 тыс. зн.) с дизайн-осями, CSS-токенами, свободным ФИО и ссылками на репо.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={handleCopyPrompt}
-          className="inline-flex items-center justify-center gap-2 bg-[#1f4d3a] text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-[#173b2c] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          {copiedPrompt ? (
-            <Check className="w-4 h-4" aria-hidden="true" />
-          ) : (
-            <Copy className="w-4 h-4" aria-hidden="true" />
-          )}
-          {copiedPrompt ? 'Промпт скопирован' : 'Скопировать промпт'}
-        </button>
+      {/* Focused Page Header */}
+      <div className="border-b border-[#e6e4de] pb-5">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#1c1b19]">
+          Генератор промпта для GPT
+        </h1>
+        <p className="text-sm text-[#5c5a54] mt-1">
+          Самодостаточный промпт «скопировал и вставил» — без ссылок на репо, внутренних ID и ручных заглушек.
+        </p>
       </div>
 
       {/* Compact Single-Row Status Summary Strip */}
@@ -284,7 +276,7 @@ export function CuratorHomeView({
         <div className="lg:col-span-5 bg-white border border-[#e6e4de] rounded-xl p-5 space-y-4">
           <div className="space-y-1.5">
             <label htmlFor="stage-select" className="block text-xs font-medium text-[#5c5a54]">
-              Этап разработки (для отдельного чата)
+              Что делаем в этом чате
             </label>
             <select
               id="stage-select"
@@ -300,95 +292,144 @@ export function CuratorHomeView({
             </select>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          {(showTierToggle || showSlugInput) && (
+            <div className={`grid gap-3 ${showTierToggle && showSlugInput ? 'grid-cols-2' : 'grid-cols-1'}`}>
+              {showTierToggle && (
+                <div className="space-y-1.5">
+                  <span className="block text-xs font-medium text-[#5c5a54]">Формат сайта</span>
+                  <div
+                    className="inline-flex w-full p-1 bg-[#f0eee8] rounded-lg gap-0.5"
+                    role="group"
+                    aria-label="Выбор тарифа"
+                  >
+                    {(['mini', 'medium'] as const).map((tier) => (
+                      <button
+                        key={tier}
+                        type="button"
+                        onClick={() => setSelectedTier(tier)}
+                        aria-pressed={selectedTier === tier}
+                        className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                          selectedTier === tier
+                            ? 'bg-white text-[#1c1b19] shadow-2xs'
+                            : 'text-[#5c5a54] hover:text-[#1c1b19]'
+                        }`}
+                      >
+                        {tier === 'mini' ? 'Mini (визитка)' : 'Medium (многостр.)'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {showSlugInput && (
+                <div className="space-y-1.5">
+                  <label htmlFor="slug-input" className="block text-xs font-medium text-[#5c5a54]">
+                    Слаг страницы на хостинге
+                  </label>
+                  <input
+                    id="slug-input"
+                    type="text"
+                    value={conceptSlug}
+                    onChange={(e) => setConceptSlug(e.target.value)}
+                    className="w-full px-3 py-1.5 text-sm font-mono bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
+                  />
+                </div>
+              )}
+            </div>
+          )}
+
+          {selectedStage === '02' && (
             <div className="space-y-1.5">
-              <span className="block text-xs font-medium text-[#5c5a54]">Тариф</span>
+              <span className="block text-xs font-medium text-[#5c5a54]">
+                Источник текстов и биографии
+              </span>
               <div
                 className="inline-flex w-full p-1 bg-[#f0eee8] rounded-lg gap-0.5"
                 role="group"
-                aria-label="Выбор тарифа"
+                aria-label="Источник текстов специалиста"
               >
-                {(['mini', 'medium'] as const).map((tier) => (
+                {(
+                  [
+                    ['matrix', 'Приложу матрицу (шаг 1)'],
+                    ['brief', 'Взять бриф типажа'],
+                  ] as const
+                ).map(([mode, label]) => (
                   <button
-                    key={tier}
+                    key={mode}
                     type="button"
-                    onClick={() => setSelectedTier(tier)}
-                    aria-pressed={selectedTier === tier}
-                    className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                      selectedTier === tier
+                    onClick={() => setContentSourceMode(mode)}
+                    aria-pressed={contentSourceMode === mode}
+                    className={`flex-1 py-1.5 px-2 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                      contentSourceMode === mode
                         ? 'bg-white text-[#1c1b19] shadow-2xs'
                         : 'text-[#5c5a54] hover:text-[#1c1b19]'
                     }`}
                   >
-                    {tier === 'mini' ? 'Mini' : 'Medium'}
+                    {label}
                   </button>
                 ))}
               </div>
+              {contentSourceMode === 'matrix' && (
+                <p className="text-[11px] text-[#7c7971] leading-snug">
+                  Типаж и ФИО берутся из матрицы и в промпт не дублируются. Если собираешь без матрицы — переключи на «Взять бриф типажа».
+                </p>
+              )}
             </div>
+          )}
 
-            <div className="space-y-1.5">
-              <label htmlFor="slug-input" className="block text-xs font-medium text-[#5c5a54]">
-                Рабочий слаг
-              </label>
-              <input
-                id="slug-input"
-                type="text"
-                value={conceptSlug}
-                onChange={(e) => setConceptSlug(e.target.value)}
-                className="w-full px-3 py-1.5 text-sm font-mono bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
-              />
-            </div>
-          </div>
+          {showArchetypeAndPersona && (
+            <>
+              <div className="space-y-1.5">
+                <label htmlFor="archetype-select" className="block text-xs font-medium text-[#5c5a54]">
+                  Типаж психолога
+                </label>
+                <select
+                  id="archetype-select"
+                  value={selectedArchetypeId}
+                  onChange={(e) => {
+                    const id = e.target.value;
+                    setSelectedArchetypeId(id);
+                    const found = data.archetypes.find((a) => a.id === id);
+                    if (found) {
+                      setConceptSlug(suggestSlugFromArchetype(found));
+                      const axes = pickDesignAxesForArchetype(found.index);
+                      setHeroLayoutId(axes.heroLayoutId);
+                      setFontPairId(axes.fontPairId);
+                    }
+                  }}
+                  className="w-full px-3 py-2 text-sm bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
+                >
+                  {data.archetypes.map((a) => (
+                    <option key={a.id} value={a.id}>
+                      {a.name} ({a.tier})
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-          <div className="space-y-1.5">
-            <label htmlFor="archetype-select" className="block text-xs font-medium text-[#5c5a54]">
-              Типаж психолога
-            </label>
-            <select
-              id="archetype-select"
-              value={selectedArchetypeId}
-              onChange={(e) => {
-                const id = e.target.value;
-                setSelectedArchetypeId(id);
-                const found = data.archetypes.find((a) => a.id === id);
-                if (found) {
-                  setConceptSlug(suggestSlugFromArchetype(found));
-                  const axes = pickDesignAxesForArchetype(found.index);
-                  setHeroLayoutId(axes.heroLayoutId);
-                  setColorClimateId(axes.colorClimateId);
-                  setFontPairId(axes.fontPairId);
-                }
-              }}
-              className="w-full px-3 py-2 text-sm bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
-            >
-              {data.archetypes.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.name} ({a.tier})
-                </option>
-              ))}
-            </select>
-          </div>
+              <div className="space-y-1.5">
+                <label htmlFor="persona-select" className="block text-xs font-medium text-[#5c5a54]">
+                  Имя психолога (свободные и в резерве)
+                </label>
+                <select
+                  id="persona-select"
+                  value={selectedPersonaId}
+                  onChange={(e) => setSelectedPersonaId(e.target.value)}
+                  className="w-full px-3 py-2 text-sm bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
+                >
+                  <option value="">Придумать новое имя (без «Веры»)</option>
+                  {selectablePersonas.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name} ({p.gender === 'f' ? 'Ж' : 'М'})
+                      {p.status === 'reserved' ? ' · в резерве' : ''}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </>
+          )}
 
-          <div className="space-y-1.5">
-            <label htmlFor="persona-select" className="block text-xs font-medium text-[#5c5a54]">
-              Свободное ФИО и фото
-            </label>
-            <select
-              id="persona-select"
-              value={selectedPersonaId}
-              onChange={(e) => setSelectedPersonaId(e.target.value)}
-              className="w-full px-3 py-2 text-sm bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
-            >
-              <option value="">Подобрать вручную</option>
-              {freePersonas.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name} ({p.gender === 'f' ? 'Ж' : 'М'}) · {p.id}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Design Axes (only shown on stages 01 & 02 to prevent AI template clones) */}
+          {/* Design Axes (only shown on Stage 02 build) */}
           {showVisualAxes && (
             <div className="space-y-3 pt-2.5 border-t border-[#f0eee8]">
               <div className="flex items-center justify-between gap-2">
@@ -424,42 +465,22 @@ export function CuratorHomeView({
                   </select>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <div className="space-y-1">
-                    <label htmlFor="color-axis-select" className="block text-[11px] font-medium text-[#6c6962]">
-                      Палитра (:root)
-                    </label>
-                    <select
-                      id="color-axis-select"
-                      value={colorClimateId}
-                      onChange={(e) => setColorClimateId(e.target.value)}
-                      className="w-full px-2.5 py-1.5 text-xs bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
-                    >
-                      {COLOR_CLIMATES.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="space-y-1">
-                    <label htmlFor="font-axis-select" className="block text-[11px] font-medium text-[#6c6962]">
-                      Шрифты (4 пары)
-                    </label>
-                    <select
-                      id="font-axis-select"
-                      value={fontPairId}
-                      onChange={(e) => setFontPairId(e.target.value)}
-                      className="w-full px-2.5 py-1.5 text-xs bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
-                    >
-                      {FONT_PAIRS.map((f) => (
-                        <option key={f.id} value={f.id}>
-                          {f.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                <div className="space-y-1">
+                  <label htmlFor="font-axis-select" className="block text-[11px] font-medium text-[#6c6962]">
+                    Шрифты (4 пары)
+                  </label>
+                  <select
+                    id="font-axis-select"
+                    value={fontPairId}
+                    onChange={(e) => setFontPairId(e.target.value)}
+                    className="w-full px-3 py-1.5 text-xs bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
+                  >
+                    {FONT_PAIRS.map((f) => (
+                      <option key={f.id} value={f.id}>
+                        {f.label}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
             </div>
@@ -469,7 +490,7 @@ export function CuratorHomeView({
             <>
               <div className="space-y-2 pt-2.5 border-t border-[#f0eee8]">
                 <span className="block text-xs font-medium text-[#5c5a54]">
-                  Референс (2-шаговая деконструкция)
+                  Референс к сообщению
                 </span>
                 <div
                   className="grid grid-cols-3 p-1 bg-[#f0eee8] rounded-lg gap-0.5"
@@ -550,32 +571,57 @@ export function CuratorHomeView({
 
           <div className="space-y-1.5">
             <label htmlFor="extra-context" className="block text-xs font-medium text-[#5c5a54]">
-              Доп. пожелания (необязательно)
+              {selectedStage === '02' && contentSourceMode === 'matrix'
+                ? 'Текст матрицы или доп. пожелания (оставь пустым, если прикрепляешь .md-файл)'
+                : 'Доп. пожелания (необязательно)'}
             </label>
             <textarea
               id="extra-context"
-              rows={2}
+              rows={3}
               value={extraContext}
               onChange={(e) => setExtraContext(e.target.value)}
-              placeholder="Например: светлая графика, без тёмных полос..."
+              placeholder={
+                selectedStage === '02' && contentSourceMode === 'matrix'
+                  ? 'Можно вставить тексты из шага 1 сюда или оставить пустым и прикрепить файл content-matrix.md в чат...'
+                  : 'Например: акцент на спокойную графику, без тёмных полос...'
+              }
               className="w-full px-3 py-2 text-sm bg-[#faf9f7] border border-[#dad7cf] rounded-lg text-[#1c1b19] placeholder:text-[#8c8981] focus:outline-none focus:border-[#1f4d3a]"
             />
           </div>
         </div>
 
-        {/* Right: Sticky Live Prompt Output */}
-        <div className="lg:col-span-7 lg:sticky lg:top-6 bg-white border border-[#e6e4de] rounded-xl p-5 space-y-3">
+        {/* Right: Sticky Live Prompt Output with Copy Action & Next-Step Guidance */}
+        <div className="lg:col-span-7 lg:sticky lg:top-6 bg-white border border-[#e6e4de] rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between gap-2 text-xs text-[#5c5a54]">
             <span className="font-medium text-[#1c1b19]">
-              Готовый текст для нового чата GPT
+              Готовый промпт для чата GPT
             </span>
-            <span className="font-mono tabular-nums text-[#1f4d3a] font-medium">
+            <span className="font-mono tabular-nums text-[#7c7971]">
               {generatedPrompt.length.toLocaleString('ru-RU')} зн.
             </span>
           </div>
-          <pre className="text-[12.5px] leading-relaxed text-[#2b2926] whitespace-pre-wrap font-sans bg-[#faf9f7] border border-[#f0eee8] rounded-lg p-4 max-h-[580px] overflow-y-auto">
+
+          <pre className="text-[12.5px] leading-relaxed text-[#2b2926] whitespace-pre-wrap font-sans bg-[#faf9f7] border border-[#f0eee8] rounded-lg p-4 max-h-[370px] overflow-y-auto">
             {generatedPrompt}
           </pre>
+
+          <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-xs text-[#5c5a54] leading-relaxed">
+              {currentStageMeta.nextStepHint}
+            </p>
+            <button
+              type="button"
+              onClick={handleCopyPrompt}
+              className="inline-flex items-center justify-center gap-2 bg-[#1f4d3a] text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-[#173b2c] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {copiedPrompt ? (
+                <Check className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Copy className="w-4 h-4" aria-hidden="true" />
+              )}
+              {copiedPrompt ? 'Промпт скопирован' : 'Скопировать промпт'}
+            </button>
+          </div>
         </div>
       </section>
     </div>

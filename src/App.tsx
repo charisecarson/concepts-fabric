@@ -210,7 +210,7 @@ export default function App() {
               className="w-full px-2.5 py-1.5 text-xs font-mono bg-white border border-[#dad7cf] rounded-md text-[#1c1b19] focus:outline-none focus:border-[#1f4d3a]"
             />
             <p className="text-[11px] text-[#7c7971] leading-snug">
-              Обновляет raw-ссылки в промптах.
+              Имя синхронизированного репо.
             </p>
           </div>
         ) : (
