@@ -56,28 +56,45 @@
     });
   }
 
+  const artwork = document.querySelectorAll('.identity, .loop, .steps, .bio blockquote, #contacts h2');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.add('tracing');
+        observer.unobserve(target);
+      });
+    });
+    artwork.forEach((element) => observer.observe(element));
+  } else {
+    artwork.forEach((element) => element.classList.add('tracing'));
+  }
+
   const list = document.querySelector('.tabs');
   if (!list) return;
 
   const buttons = Array.from(list.querySelectorAll('button'));
   const panels = buttons.map((button) => document.getElementById(button.getAttribute('aria-controls')));
 
+  const plans = panels.map((panel) => document.querySelector(panel.querySelector('.plan-link').getAttribute('href')));
+
   function select(index) {
     buttons.forEach((button, i) => {
       const active = i === index;
       button.tabIndex = active ? 0 : -1;
       button.setAttribute('aria-selected', String(active));
-      if (panels[i]) panels[i].hidden = !active;
+      panels[i].hidden = !active;
+      plans[i].hidden = !active;
     });
   }
 
   list.setAttribute('role', 'tablist');
   buttons.forEach((button, index) => {
     button.setAttribute('role', 'tab');
-    if (panels[index]) {
-      panels[index].setAttribute('role', 'tabpanel');
-      panels[index].setAttribute('aria-labelledby', button.id);
-    }
+    const panel = panels[index];
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', button.id);
+    panel.querySelector('.plan-link').setAttribute('href', '#process');
     button.addEventListener('click', () => select(index));
     button.addEventListener('keydown', (event) => {
       const count = buttons.length;
@@ -95,5 +112,6 @@
   });
 
   select(0);
+  document.getElementById('hint').hidden = false;
   list.hidden = false;
 })();
