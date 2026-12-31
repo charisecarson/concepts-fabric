@@ -16,7 +16,7 @@
 | `per-10` | Ева Ракитина | Ж | `used_draft (в черновике)` | archive/early-drafts/psychologist-landing (7).html | `—` | Ранний черновик |
 | `per-11` | Илья Северин | М | `used_draft (в черновике)` | archive/early-drafts/psychologist-landing (8).html | `—` | Ранний черновик (КПТ) |
 | `per-12` | Елена Орлова | Ж | `used_draft (в черновике)` | archive/early-drafts/site/index.html | `—` | Ранний черновик (врач-психиатр) |
-| `per-f01` | Марина Савина | Ж | `reserved (в работе)` | kpt-arhitektura | `shared/photos/per-f01/` | Закреплена за mini/drafts/kpt-arhitektura/ (замена повторяющейся «Анны Левиной») |
+| `per-f01` | Марина Савина | Ж | `reserved (в работе)` | kpt-arhitektura | `shared/photos/per-f01/marina.webp` | Готов в publish/kpt-arhitektura/ (перевести в used_live после публикации на сайте) |
 | `per-f02` | Наталья Белова | Ж | `free (свободен)` | — | `shared/photos/per-f02/` | Свободно · подходит под тёплый гештальт / интегративный (34–41) |
 | `per-f03` | Ольга Доронина | Ж | `free (свободен)` | — | `shared/photos/per-f03/` | Свободно · подходит под бизнес-психолога / карьеру (34–43) |
 | `per-f04` | Ирина Мельникова | Ж | `free (свободен)` | — | `shared/photos/per-f04/` | Свободно · подходит под врача-психотерапевта (34–46) |

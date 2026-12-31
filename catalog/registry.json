@@ -146,18 +146,18 @@
   {
     "id": "c-mini-top-05",
     "slug": "kpt-arhitektura",
-    "title": "КПТ-психолог онлайн, строгий ритм (Топ-5 Mini)",
+    "title": "Без лишнего шума — КПТ-психолог онлайн: тревога, паника и сон",
     "tier": "mini",
-    "status": "draft",
+    "status": "ready",
     "archetypeId": "akpt01",
     "personaId": "per-f01",
-    "personaName": "Марина Савина (замена «Левиной»)",
+    "personaName": "Марина Савина",
     "mood": "Строгое · Минималистичное",
-    "specialty": "Тревога и страхи",
-    "stage": "03 · Улучшение дизайна + замена ФИО",
-    "updatedAt": "2026-12-29",
-    "location": "mini/drafts/kpt-arhitektura/",
-    "notes": "Удачная архитектурная композиция (портрет слева), 0 техфлагов. Заменить «Анну Левину» на Марину Савину и сделать нейминг."
+    "specialty": "Тревога и страхи · Стресс и жизненные трудности",
+    "stage": "07 · Готов в publish/kpt-arhitektura/",
+    "updatedAt": "2026-12-30",
+    "location": "publish/kpt-arhitektura/",
+    "notes": "Собран под выкладку на хостинг: kpt-arhitektura.html + раздельные assets/ + cover-1600x1000.webp + page-copy.md. Персонаж обновлён на Марину Савину с монограммой МС."
   },
   {
     "id": "c-mini-exp-04",

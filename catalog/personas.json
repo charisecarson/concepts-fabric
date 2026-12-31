@@ -113,8 +113,8 @@
     "gender": "f",
     "status": "reserved",
     "concept": "kpt-arhitektura",
-    "photo": "shared/photos/per-f01/",
-    "note": "Закреплена за mini/drafts/kpt-arhitektura/ (замена повторяющейся «Анны Левиной»)"
+    "photo": "shared/photos/per-f01/marina.webp",
+    "note": "Готов в publish/kpt-arhitektura/ (перевести в used_live после публикации на сайте)"
   },
   {
     "id": "per-f02",

@@ -3,7 +3,7 @@
   "zipUrl": "/concepts-fabric.zip",
   "zipFileName": "concepts-fabric.zip",
   "stats": {
-    "totalFiles": 459,
+    "totalFiles": 474,
     "uncompressedBytes": 29018306,
     "zipBytes": 4125558,
     "archetypesCount": 29,
@@ -72,6 +72,21 @@
       "path": "AGENTS.md",
       "folder": "(корень)",
       "size": 5305
+    },
+    {
+      "path": "MAP.md",
+      "folder": "(корень)",
+      "size": 4170
+    },
+    {
+      "path": "README.md",
+      "folder": "(корень)",
+      "size": 1629
+    },
+    {
+      "path": "STATUS.md",
+      "folder": "(корень)",
+      "size": 2092
     },
     {
       "path": "archive/early-drafts/door.html",
@@ -294,14 +309,9 @@
       "size": 7230
     },
     {
-      "path": "MAP.md",
-      "folder": "(корень)",
-      "size": 4170
-    },
-    {
-      "path": "medium/drafts/odna-nit/index.html",
+      "path": "medium/PLAN-legacy.md",
       "folder": "medium",
-      "size": 595284
+      "size": 9931
     },
     {
       "path": "medium/drafts/odna-nit/README.md",
@@ -309,9 +319,9 @@
       "size": 10420
     },
     {
-      "path": "medium/drafts/scrapbooking/index.html",
+      "path": "medium/drafts/odna-nit/index.html",
       "folder": "medium",
-      "size": 171086
+      "size": 595284
     },
     {
       "path": "medium/drafts/scrapbooking/README.md",
@@ -319,9 +329,9 @@
       "size": 10743
     },
     {
-      "path": "medium/drafts/teplyj-vhod/index.html",
+      "path": "medium/drafts/scrapbooking/index.html",
       "folder": "medium",
-      "size": 325536
+      "size": 171086
     },
     {
       "path": "medium/drafts/teplyj-vhod/README.md",
@@ -329,9 +339,9 @@
       "size": 9878
     },
     {
-      "path": "medium/PLAN-legacy.md",
+      "path": "medium/drafts/teplyj-vhod/index.html",
       "folder": "medium",
-      "size": 9931
+      "size": 325536
     },
     {
       "path": "medium/research/almost-ready.md",
@@ -364,9 +374,19 @@
       "size": 334
     },
     {
+      "path": "mini/PROJECT_STATUS_v04.md",
+      "folder": "mini",
+      "size": 5397
+    },
+    {
       "path": "mini/block-catalog.md",
       "folder": "mini",
       "size": 59797
+    },
+    {
+      "path": "mini/demos/README.md",
+      "folder": "mini",
+      "size": 2427
     },
     {
       "path": "mini/demos/calm/index.html",
@@ -379,19 +399,19 @@
       "size": 33954
     },
     {
-      "path": "mini/demos/README.md",
-      "folder": "mini",
-      "size": 2427
-    },
-    {
       "path": "mini/demos/warm/index.html",
       "folder": "mini",
       "size": 27724
     },
     {
-      "path": "mini/drafts/art-terapiya/assets/cormorant-garamond-OFL.txt",
+      "path": "mini/drafts/README.md",
       "folder": "mini",
-      "size": 4387
+      "size": 575
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/CormorantGaramond_400Regular.woff",
+      "folder": "mini",
+      "size": 106144
     },
     {
       "path": "mini/drafts/art-terapiya/assets/CormorantGaramond_400Regular_Italic.woff",
@@ -399,9 +419,14 @@
       "size": 74188
     },
     {
-      "path": "mini/drafts/art-terapiya/assets/CormorantGaramond_400Regular.woff",
+      "path": "mini/drafts/art-terapiya/assets/Manrope_400Regular.woff",
       "folder": "mini",
-      "size": 106144
+      "size": 23976
+    },
+    {
+      "path": "mini/drafts/art-terapiya/assets/cormorant-garamond-OFL.txt",
+      "folder": "mini",
+      "size": 4387
     },
     {
       "path": "mini/drafts/art-terapiya/assets/deckle.svg",
@@ -417,11 +442,6 @@
       "path": "mini/drafts/art-terapiya/assets/grain.svg",
       "folder": "mini",
       "size": 304
-    },
-    {
-      "path": "mini/drafts/art-terapiya/assets/Manrope_400Regular.woff",
-      "folder": "mini",
-      "size": 23976
     },
     {
       "path": "mini/drafts/art-terapiya/assets/manrope-OFL.txt",
@@ -484,19 +504,9 @@
       "size": 32502
     },
     {
-      "path": "mini/drafts/kpt-arhitektura/assets/anna.jpg",
-      "folder": "mini",
-      "size": 317708
-    },
-    {
       "path": "mini/drafts/kpt-arhitektura/assets/Caveat-Regular.woff",
       "folder": "mini",
       "size": 134460
-    },
-    {
-      "path": "mini/drafts/kpt-arhitektura/assets/initials.svg",
-      "folder": "mini",
-      "size": 359
     },
     {
       "path": "mini/drafts/kpt-arhitektura/assets/Manrope-Bold.woff",
@@ -519,6 +529,16 @@
       "size": 43888
     },
     {
+      "path": "mini/drafts/kpt-arhitektura/assets/anna.jpg",
+      "folder": "mini",
+      "size": 317708
+    },
+    {
+      "path": "mini/drafts/kpt-arhitektura/assets/initials.svg",
+      "folder": "mini",
+      "size": 359
+    },
+    {
       "path": "mini/drafts/kpt-arhitektura/assets/return.svg",
       "folder": "mini",
       "size": 237
@@ -539,9 +559,9 @@
       "size": 1104659
     },
     {
-      "path": "mini/drafts/README.md",
+      "path": "mini/drafts/sdvg-liza/assets/OFL.txt",
       "folder": "mini",
-      "size": 575
+      "size": 4459
     },
     {
       "path": "mini/drafts/sdvg-liza/assets/arrow.svg",
@@ -629,11 +649,6 @@
       "size": 333
     },
     {
-      "path": "mini/drafts/sdvg-liza/assets/OFL.txt",
-      "folder": "mini",
-      "size": 4459
-    },
-    {
       "path": "mini/drafts/sdvg-liza/assets/phone.svg",
       "folder": "mini",
       "size": 399
@@ -689,19 +704,9 @@
       "size": 792091
     },
     {
-      "path": "mini/experiments/1/1.1/assets/anna.jpg",
-      "folder": "mini",
-      "size": 317708
-    },
-    {
       "path": "mini/experiments/1/1.1/assets/Caveat-Regular.woff",
       "folder": "mini",
       "size": 134460
-    },
-    {
-      "path": "mini/experiments/1/1.1/assets/initials.svg",
-      "folder": "mini",
-      "size": 359
     },
     {
       "path": "mini/experiments/1/1.1/assets/Manrope-Bold.woff",
@@ -722,6 +727,16 @@
       "path": "mini/experiments/1/1.1/assets/Oswald-Regular.woff",
       "folder": "mini",
       "size": 43888
+    },
+    {
+      "path": "mini/experiments/1/1.1/assets/anna.jpg",
+      "folder": "mini",
+      "size": 317708
+    },
+    {
+      "path": "mini/experiments/1/1.1/assets/initials.svg",
+      "folder": "mini",
+      "size": 359
     },
     {
       "path": "mini/experiments/1/1.1/assets/return.svg",
@@ -809,24 +824,9 @@
       "size": 792091
     },
     {
-      "path": "mini/experiments/11/11.1/assets/arrow.svg",
-      "folder": "mini",
-      "size": 255
-    },
-    {
-      "path": "mini/experiments/11/11.1/assets/burnout.svg",
-      "folder": "mini",
-      "size": 371
-    },
-    {
       "path": "mini/experiments/11/11.1/assets/Caveat_400Regular.woff",
       "folder": "mini",
       "size": 114780
-    },
-    {
-      "path": "mini/experiments/11/11.1/assets/CormorantGaramond_400Regular_Italic.woff",
-      "folder": "mini",
-      "size": 61416
     },
     {
       "path": "mini/experiments/11/11.1/assets/CormorantGaramond_400Regular.woff",
@@ -834,14 +834,9 @@
       "size": 85332
     },
     {
-      "path": "mini/experiments/11/11.1/assets/font-licenses.txt",
+      "path": "mini/experiments/11/11.1/assets/CormorantGaramond_400Regular_Italic.woff",
       "folder": "mini",
-      "size": 13159
-    },
-    {
-      "path": "mini/experiments/11/11.1/assets/heart.svg",
-      "folder": "mini",
-      "size": 468
+      "size": 61416
     },
     {
       "path": "mini/experiments/11/11.1/assets/Manrope_400Regular.woff",
@@ -852,6 +847,26 @@
       "path": "mini/experiments/11/11.1/assets/Manrope_700Bold.woff",
       "folder": "mini",
       "size": 24104
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/arrow.svg",
+      "folder": "mini",
+      "size": 255
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/burnout.svg",
+      "folder": "mini",
+      "size": 371
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/font-licenses.txt",
+      "folder": "mini",
+      "size": 13159
+    },
+    {
+      "path": "mini/experiments/11/11.1/assets/heart.svg",
+      "folder": "mini",
+      "size": 468
     },
     {
       "path": "mini/experiments/11/11.1/assets/monogram.svg",
@@ -949,11 +964,6 @@
       "size": 119034
     },
     {
-      "path": "mini/experiments/14/14.1/assets/fonts/cormorant-garamond.txt",
-      "folder": "mini",
-      "size": 4387
-    },
-    {
       "path": "mini/experiments/14/14.1/assets/fonts/CormorantGaramond_400Italic.woff",
       "folder": "mini",
       "size": 34264
@@ -972,6 +982,11 @@
       "path": "mini/experiments/14/14.1/assets/fonts/Manrope_700Bold.woff",
       "folder": "mini",
       "size": 23252
+    },
+    {
+      "path": "mini/experiments/14/14.1/assets/fonts/cormorant-garamond.txt",
+      "folder": "mini",
+      "size": 4387
     },
     {
       "path": "mini/experiments/14/14.1/assets/fonts/manrope.txt",
@@ -1014,24 +1029,9 @@
       "size": 42382
     },
     {
-      "path": "mini/experiments/21/21.1/assets/anna.webp",
-      "folder": "mini",
-      "size": 224864
-    },
-    {
-      "path": "mini/experiments/21/21.1/assets/cabinet.webp",
-      "folder": "mini",
-      "size": 263458
-    },
-    {
       "path": "mini/experiments/21/21.1/assets/Caveat_400Regular.woff",
       "folder": "mini",
       "size": 98188
-    },
-    {
-      "path": "mini/experiments/21/21.1/assets/flight.svg",
-      "folder": "mini",
-      "size": 428
     },
     {
       "path": "mini/experiments/21/21.1/assets/Lora_400Regular.woff",
@@ -1049,14 +1049,29 @@
       "size": 23804
     },
     {
-      "path": "mini/experiments/21/21.1/assets/meadow.webp",
-      "folder": "mini",
-      "size": 168492
-    },
-    {
       "path": "mini/experiments/21/21.1/assets/OFL.txt",
       "folder": "mini",
       "size": 13195
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/anna.webp",
+      "folder": "mini",
+      "size": 224864
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/cabinet.webp",
+      "folder": "mini",
+      "size": 263458
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/flight.svg",
+      "folder": "mini",
+      "size": 428
+    },
+    {
+      "path": "mini/experiments/21/21.1/assets/meadow.webp",
+      "folder": "mini",
+      "size": 168492
     },
     {
       "path": "mini/experiments/21/21.1/assets/sign.svg",
@@ -1082,6 +1097,11 @@
       "path": "mini/experiments/21/21.1/index.html",
       "folder": "mini",
       "size": 32634
+    },
+    {
+      "path": "mini/experiments/22/22.1/assets/OFL.txt",
+      "folder": "mini",
+      "size": 4387
     },
     {
       "path": "mini/experiments/22/22.1/assets/cabinet.webp",
@@ -1114,11 +1134,6 @@
       "size": 23548
     },
     {
-      "path": "mini/experiments/22/22.1/assets/OFL.txt",
-      "folder": "mini",
-      "size": 4387
-    },
-    {
       "path": "mini/experiments/22/22.1/assets/portrait.webp",
       "folder": "mini",
       "size": 249636
@@ -1144,9 +1159,9 @@
       "size": 32565
     },
     {
-      "path": "mini/experiments/23/23.1/assets/cormorant-garamond-OFL.txt",
+      "path": "mini/experiments/23/23.1/assets/CormorantGaramond_400Regular.woff",
       "folder": "mini",
-      "size": 4387
+      "size": 106144
     },
     {
       "path": "mini/experiments/23/23.1/assets/CormorantGaramond_400Regular_Italic.woff",
@@ -1154,9 +1169,14 @@
       "size": 74188
     },
     {
-      "path": "mini/experiments/23/23.1/assets/CormorantGaramond_400Regular.woff",
+      "path": "mini/experiments/23/23.1/assets/Manrope_400Regular.woff",
       "folder": "mini",
-      "size": 106144
+      "size": 23976
+    },
+    {
+      "path": "mini/experiments/23/23.1/assets/cormorant-garamond-OFL.txt",
+      "folder": "mini",
+      "size": 4387
     },
     {
       "path": "mini/experiments/23/23.1/assets/deckle.svg",
@@ -1172,11 +1192,6 @@
       "path": "mini/experiments/23/23.1/assets/grain.svg",
       "folder": "mini",
       "size": 304
-    },
-    {
-      "path": "mini/experiments/23/23.1/assets/Manrope_400Regular.woff",
-      "folder": "mini",
-      "size": 23976
     },
     {
       "path": "mini/experiments/23/23.1/assets/manrope-OFL.txt",
@@ -1237,6 +1252,11 @@
       "path": "mini/experiments/23/23.1/index.html",
       "folder": "mini",
       "size": 32502
+    },
+    {
+      "path": "mini/experiments/26/assets/OFL.txt",
+      "folder": "mini",
+      "size": 4459
     },
     {
       "path": "mini/experiments/26/assets/arrow.svg",
@@ -1322,11 +1342,6 @@
       "path": "mini/experiments/26/assets/noise.svg",
       "folder": "mini",
       "size": 333
-    },
-    {
-      "path": "mini/experiments/26/assets/OFL.txt",
-      "folder": "mini",
-      "size": 4459
     },
     {
       "path": "mini/experiments/26/assets/phone.svg",
@@ -1479,6 +1494,11 @@
       "size": 1104659
     },
     {
+      "path": "mini/experiments/8/8.1/assets/OFL.txt",
+      "folder": "mini",
+      "size": 8770
+    },
+    {
       "path": "mini/experiments/8/8.1/assets/anna.webp",
       "folder": "mini",
       "size": 98944
@@ -1499,11 +1519,6 @@
       "size": 482
     },
     {
-      "path": "mini/experiments/8/8.1/assets/OFL.txt",
-      "folder": "mini",
-      "size": 8770
-    },
-    {
       "path": "mini/experiments/8/8.1/assets/plane.svg",
       "folder": "mini",
       "size": 663
@@ -1522,6 +1537,11 @@
       "path": "mini/experiments/8/8.1/index.html",
       "folder": "mini",
       "size": 30112
+    },
+    {
+      "path": "mini/experiments/README.md",
+      "folder": "mini",
+      "size": 3161
     },
     {
       "path": "mini/experiments/bench-01/antigravity/index.html",
@@ -1569,14 +1589,9 @@
       "size": 10183
     },
     {
-      "path": "mini/experiments/README.md",
+      "path": "mini/prompts-builder/README.md",
       "folder": "mini",
-      "size": 3161
-    },
-    {
-      "path": "mini/PROJECT_STATUS_v04.md",
-      "folder": "mini",
-      "size": 5397
+      "size": 2833
     },
     {
       "path": "mini/prompts-builder/_rules.md",
@@ -1634,9 +1649,9 @@
       "size": 3694
     },
     {
-      "path": "mini/prompts-builder/README.md",
+      "path": "mini/refs-README.md",
       "folder": "mini",
-      "size": 2833
+      "size": 4404
     },
     {
       "path": "mini/refs-a/app-1.html",
@@ -1814,11 +1829,6 @@
       "size": 1711
     },
     {
-      "path": "mini/refs-README.md",
-      "folder": "mini",
-      "size": 4404
-    },
-    {
       "path": "prompts/00-curator.md",
       "folder": "prompts",
       "size": 3868
@@ -1894,9 +1904,79 @@
       "size": 1428
     },
     {
-      "path": "README.md",
-      "folder": "(корень)",
-      "size": 1629
+      "path": "publish/kpt-arhitektura/assets/css/kpt-arhitektura.css",
+      "folder": "publish",
+      "size": 20312
+    },
+    {
+      "path": "publish/kpt-arhitektura/assets/fonts/Caveat-Regular.woff",
+      "folder": "publish",
+      "size": 134460
+    },
+    {
+      "path": "publish/kpt-arhitektura/assets/fonts/Manrope-Bold.woff",
+      "folder": "publish",
+      "size": 42516
+    },
+    {
+      "path": "publish/kpt-arhitektura/assets/fonts/Manrope-Regular.woff",
+      "folder": "publish",
+      "size": 42476
+    },
+    {
+      "path": "publish/kpt-arhitektura/assets/fonts/OFL.txt",
+      "folder": "publish",
+      "size": 4557
+    },
+    {
+      "path": "publish/kpt-arhitektura/assets/fonts/Oswald-Regular.woff",
+      "folder": "publish",
+      "size": 43888
+    },
+    {
+      "path": "publish/kpt-arhitektura/assets/img/initials.svg",
+      "folder": "publish",
+      "size": 445
+    },
+    {
+      "path": "publish/kpt-arhitektura/assets/img/marina.webp",
+      "folder": "publish",
+      "size": 132504
+    },
+    {
+      "path": "publish/kpt-arhitektura/assets/img/return.svg",
+      "folder": "publish",
+      "size": 237
+    },
+    {
+      "path": "publish/kpt-arhitektura/assets/img/studio.webp",
+      "folder": "publish",
+      "size": 117148
+    },
+    {
+      "path": "publish/kpt-arhitektura/assets/js/kpt-arhitektura.js",
+      "folder": "publish",
+      "size": 3103
+    },
+    {
+      "path": "publish/kpt-arhitektura/cover-1600x1000.webp",
+      "folder": "publish",
+      "size": 92944
+    },
+    {
+      "path": "publish/kpt-arhitektura/kpt-arhitektura.html",
+      "folder": "publish",
+      "size": 20275
+    },
+    {
+      "path": "publish/kpt-arhitektura/page-copy.md",
+      "folder": "publish",
+      "size": 8246
+    },
+    {
+      "path": "shared/fonts/README.md",
+      "folder": "shared",
+      "size": 1892
     },
     {
       "path": "shared/fonts/alegreya-cyrillic-wght-italic.woff2",
@@ -2114,11 +2194,6 @@
       "size": 19224
     },
     {
-      "path": "shared/fonts/README.md",
-      "folder": "shared",
-      "size": 1892
-    },
-    {
       "path": "shared/fonts/spectral-cyrillic-400-italic.woff2",
       "folder": "shared",
       "size": 16284
@@ -2152,6 +2227,11 @@
       "path": "shared/photos/README.md",
       "folder": "shared",
       "size": 1064
+    },
+    {
+      "path": "shared/photos/per-f01/marina.webp",
+      "folder": "shared",
+      "size": 132504
     },
     {
       "path": "shared/photos/unsorted/watermarked_img_14429097207294533963.webp",
@@ -2197,6 +2277,11 @@
       "path": "shared/photos/unsorted/watermarked_img_8410214683090123132.webp",
       "folder": "shared",
       "size": 153112
+    },
+    {
+      "path": "shared/style-library/README.md",
+      "folder": "shared",
+      "size": 6878
     },
     {
       "path": "shared/style-library/anti-ai-checklist.md",
@@ -2309,11 +2394,6 @@
       "size": 111495
     },
     {
-      "path": "shared/style-library/README.md",
-      "folder": "shared",
-      "size": 6878
-    },
-    {
       "path": "shared/style-library/research-psychologists.md",
       "folder": "shared",
       "size": 49562
@@ -2327,16 +2407,6 @@
       "path": "shared/style-library/typography.md",
       "folder": "shared",
       "size": 8582
-    },
-    {
-      "path": "shared/tools/check_medium_legacy.py",
-      "folder": "shared",
-      "size": 5849
-    },
-    {
-      "path": "shared/tools/check_site.py",
-      "folder": "shared",
-      "size": 8429
     },
     {
       "path": "shared/tools/check-hero.js",
@@ -2354,14 +2424,19 @@
       "size": 1960
     },
     {
+      "path": "shared/tools/check_medium_legacy.py",
+      "folder": "shared",
+      "size": 5849
+    },
+    {
+      "path": "shared/tools/check_site.py",
+      "folder": "shared",
+      "size": 8429
+    },
+    {
       "path": "shared/tools/package.json",
       "folder": "shared",
       "size": 417
-    },
-    {
-      "path": "STATUS.md",
-      "folder": "(корень)",
-      "size": 2092
     }
   ],
   "archetypes": [
@@ -3275,8 +3350,8 @@
       "gender": "f",
       "status": "reserved",
       "concept": "kpt-arhitektura",
-      "photo": "shared/photos/per-f01/",
-      "note": "Закреплена за mini/drafts/kpt-arhitektura/ (замена повторяющейся «Анны Левиной»)"
+      "photo": "shared/photos/per-f01/marina.webp",
+      "note": "Готов в publish/kpt-arhitektura/ (перевести в used_live после публикации на сайте)"
     },
     {
       "id": "per-f02",
@@ -3687,18 +3762,18 @@
     {
       "id": "c-mini-top-05",
       "slug": "kpt-arhitektura",
-      "title": "КПТ-психолог онлайн, строгий ритм (Топ-5 Mini)",
+      "title": "Без лишнего шума — КПТ-психолог онлайн: тревога, паника и сон",
       "tier": "mini",
-      "status": "draft",
+      "status": "ready",
       "archetypeId": "akpt01",
       "personaId": "per-f01",
-      "personaName": "Марина Савина (замена «Левиной»)",
+      "personaName": "Марина Савина",
       "mood": "Строгое · Минималистичное",
-      "specialty": "Тревога и страхи",
-      "stage": "03 · Улучшение дизайна + замена ФИО",
-      "updatedAt": "2026-12-29",
-      "location": "mini/drafts/kpt-arhitektura/",
-      "notes": "Удачная архитектурная композиция (портрет слева), 0 техфлагов. Заменить «Анну Левину» на Марину Савину и сделать нейминг."
+      "specialty": "Тревога и страхи · Стресс и жизненные трудности",
+      "stage": "07 · Готов в publish/kpt-arhitektura/",
+      "updatedAt": "2026-12-30",
+      "location": "publish/kpt-arhitektura/",
+      "notes": "Собран под выкладку на хостинг: kpt-arhitektura.html + раздельные assets/ + cover-1600x1000.webp + page-copy.md. Персонаж обновлён на Марину Савину с монограммой МС."
     },
     {
       "id": "c-mini-exp-04",
