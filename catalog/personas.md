@@ -38,6 +38,7 @@
 | `per-m06` | Виктор Поляков | М | `free (свободен)` | — | `shared/photos/per-m06/` | Свободно · подходит под психоаналитика / экзистенциального (44–56) |
 | `per-m07` | Артём Калинин | М | `free (свободен)` | — | `shared/photos/per-m07/` | Свободно · подходит под СДВГ / ОРКТ / спорт (28–42) |
 | `per-m08` | Олег Соболев | М | `free (свободен)` | — | `shared/photos/per-m08/` | Свободно · подходит под семейного / клинического (38–50) |
+| `per-m09` | Илья Ветров | М | `reserved (в работе)` | shag-v-yasnost | `shared/photos/per-m09/ilya-vetrov.webp` | Готов в publish/shag-v-yasnost/ (перевести в used_live после публикации на сайте) |
 | `used-draft-09` | Лиза Морозова | Ж | `used_draft (в черновике)` | sdvg-liza | `mini/drafts/sdvg-liza/assets/liza.webp` | Топ-5 Mini: СДВГ у взрослых (из mini/experiments/26/) |
 | `used-draft-10` | Ася Вельская | Ж | `used_draft (в черновике)` | krasnaya-nit | `mini/drafts/krasnaya-nit/ (вынести из base64 на этапе 7)` | Топ-5 Mini: Красная нить — пары в кризисе (из mini/experiments/5/5.1/) |
 | `used-draft-11` | Лера Воронцова | Ж | `used_draft (в черновике)` | vybrat-sebya | `mini/drafts/vybrat-sebya/ (вынести из base64 на этапе 7)` | Топ-5 Mini: Выбрать себя — люкс/блогер (из mini/experiments/10/10.1/) |

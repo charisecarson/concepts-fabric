@@ -160,6 +160,22 @@
     "notes": "Собран под выкладку на хостинг: kpt-arhitektura.html + раздельные assets/ + cover-1600x1000.webp + page-copy.md. Персонаж обновлён на Марину Савину с монограммой МС."
   },
   {
+    "id": "c-mini-top-06",
+    "slug": "shag-v-yasnost",
+    "title": "Шаг в ясность — психолог КПТ и ACT онлайн: тревога, стресс и выгорание",
+    "tier": "mini",
+    "status": "ready",
+    "archetypeId": "akpt02",
+    "personaId": "per-m09",
+    "personaName": "Илья Ветров",
+    "mood": "Динамичное · Художественное",
+    "specialty": "Тревога и страхи · Депрессия и выгорание · Стресс и жизненные трудности",
+    "stage": "07 · Готов в publish/shag-v-yasnost/",
+    "updatedAt": "2026-12-30",
+    "location": "publish/shag-v-yasnost/",
+    "notes": "Собран из mini/experiments/2/2.1 (промпт экстра-хай + референс-иллюстрация): shag-v-yasnost.html + раздельные assets/ + cover-1600x1000.webp + page-copy.md."
+  },
+  {
     "id": "c-mini-exp-04",
     "slug": "myagkij-kontur",
     "title": "Мягкий контур — гештальт-психолог о самооценке и отношениях",

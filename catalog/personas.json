@@ -306,6 +306,15 @@
     "note": "Свободно · подходит под семейного / клинического (38–50)"
   },
   {
+    "id": "per-m09",
+    "name": "Илья Ветров",
+    "gender": "m",
+    "status": "reserved",
+    "concept": "shag-v-yasnost",
+    "photo": "shared/photos/per-m09/ilya-vetrov.webp",
+    "note": "Готов в publish/shag-v-yasnost/ (перевести в used_live после публикации на сайте)"
+  },
+  {
     "id": "used-draft-09",
     "name": "Лиза Морозова",
     "gender": "f",
