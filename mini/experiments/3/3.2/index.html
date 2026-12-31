@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анна Вербина — психолог в Санкт-Петербурге и онлайн</title>
+<meta name="description" content="Индивидуальные встречи для взрослых. Самооценка, личные границы, отношения и собственные желания. Петербург и онлайн, 5 000 ₽ за 50 минут.">
+<link rel="icon" type="image/svg+xml" href="assets/monogram.svg">
+<style>
+@font-face{font-family:Book;src:url("assets/cg.woff") format("woff");font-display:swap}
+@font-face{font-family:Book;src:url("assets/cg-it.woff") format("woff");font-display:swap;font-style:italic}
+@font-face{font-family:Manrope;src:url("assets/manrope.woff") format("woff");font-display:swap}
+@font-face{font-family:Manrope;src:url("assets/manrope-b.woff") format("woff");font-display:swap;font-weight:700}
+@font-face{font-family:Pen;src:url("assets/caveat.woff") format("woff");font-display:swap}
+:root {
+  --ivory:#fbf8f1; --ink:#312521; --muted:#64564f; --wine:#802d45;
+  --deep:#581d31; --rose:#f4e6de; --rule:#d6c6ba; --page:clamp(1100px,85%,1224px);
+  --serif:Book,Georgia,serif; --grain:url("assets/paper.svg");
+  --pad:clamp(76px,7.3vw,110px);
+  scroll-behavior:smooth;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,ul,ol,dl,dt,dd{margin:0;padding:0}
+body{background:var(--ivory) var(--grain);color:var(--ink);font:18px/1.56 Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body,button{letter-spacing:-.009em}
+img{display:block;max-width:100%;height:auto}
+button,a,summary{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s,background-color .2s,border-color .2s,box-shadow .2s}
+a{text-decoration:none}
+button{border:0;padding:0;background:none;font:inherit;text-align:left}
+:focus-visible{outline:3px solid #975015;outline-offset:5px;border-radius:3px}
+:target{scroll-margin-top:24px}
+::selection{color:var(--ink);background:#f5cfb9}
+a:active,button:active,summary:active{color:var(--deep)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.042em}
+h2{font-size:clamp(54px,5.4vw,80px)}
+h2 em,h1 em{color:var(--wine);font-weight:400}
+p{text-wrap:pretty}
+.wrap{width:var(--page);margin-inline:auto}
+.icon{width:1.375em;height:1.375em;display:inline-block;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
+.label{font-size:14px;font-weight:700;line-height:1.4;letter-spacing:.115em;text-transform:uppercase;color:var(--wine)}
+.pill{display:inline-flex;justify-content:center;align-items:center;gap:28px;min-height:62px;line-height:1.22;background:var(--wine);color:#fffaf4;border-radius:100px;padding:13px 30px 14px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.pill:focus-visible{border-radius:100px}
+.pill:hover{background-color:#681d36}
+.pill:active{color:white;background-color:#491123}
+.header{display:flex;justify-content:space-between;align-items:center;position:relative;height:98px;z-index:3}
+.mark{display:block;width:81px}
+.mark img{width:100%}
+.main-nav{display:flex;gap:clamp(25px,3.25vw,54px);font-size:16px;margin-left:5%}
+.main-nav a{padding:10px 0;position:relative}
+.main-nav a::after,.text-link::after{content:"";position:absolute;bottom:6px;left:0;right:0;border-bottom:1px solid currentColor;opacity:0;transition:opacity .22s}
+.main-nav a:hover,.main-nav a:focus-visible,.text-link:hover{color:var(--wine)}
+.main-nav a:hover::after,.text-link:hover::after{opacity:1}
+.contact-link{color:var(--wine);background:transparent;border:1px solid var(--wine);gap:20px;padding:11px 23px;min-height:46px;font-size:16px;font-weight:400}
+.contact-link:hover{background-color:var(--wine);color:var(--ivory)}
+.contact-link:active{background-color:var(--deep);color:var(--ivory)}
+.menu{display:none}
+.hero{display:grid;grid-template-columns:47% 53%;align-items:center;position:relative;padding:clamp(34px,3vw,48px) 0 clamp(60px,5vw,84px)}
+.intro{position:relative;z-index:1;grid-area:1/1}
+.portrait{grid-area:1/2;width:100%;position:relative;left:2.5%}
+.portrait>img{width:100%}
+.kicker{display:flex;align-items:center;gap:16px}
+.kicker::before{content:"";display:block;width:40px;height:1px;background:currentColor}
+h1{font-size:clamp(109px,10.4vw,153px);line-height:.79;letter-spacing:-.047em;margin:.15em 0 .305em -.02em;position:relative}
+h1 em{display:block;letter-spacing:-.055em}
+.flight{width:1.77em;height:1em;display:block;position:absolute;bottom:.77em;left:2.12em;pointer-events:none}
+.flight svg{position:absolute;width:87%;left:0;top:25%;fill:none;stroke:#886949;stroke-dasharray:4 6;stroke-linecap:round;stroke-width:1.35}
+.flight img{position:absolute;width:31%;right:0;top:9%;transform:rotate(6deg);animation:flutter 6.8s ease-in-out infinite;transform-origin:45% 60%}
+@keyframes flutter{0%,70%,100%{transform:rotate(6deg)}82%{transform:rotate(1deg)}92%{transform:rotate(8deg)}}
+.lead{font-size:clamp(20px,1.55vw,23px);max-width:min(96%,21.2em);line-height:1.47;letter-spacing:-.018em;text-wrap:balance}
+.facts{display:flex;align-items:center;flex-wrap:wrap;gap:10px 26px;margin:29px 0 32px;font-size:16px;letter-spacing:-.02em}
+.facts span{display:inline-flex;gap:9px;align-items:center}
+.facts .icon{color:var(--wine)}
+.facts strong{font-weight:700}
+.facts i{width:4px;height:4px;background:var(--wine);border-radius:50%}
+.inquiries{position:relative;isolation:isolate;--fill:var(--rose);background:var(--fill) var(--grain);padding:var(--pad) 0 calc(var(--pad) * .78);margin:16px 0}
+.ripped::before,.ripped::after{content:"";position:absolute;left:0;right:0;--tear:clamp(18px,2.05vw,30px);height:var(--tear);top:calc(1px - var(--tear));background:var(--fill) var(--grain);clip-path:url(#edge);pointer-events:none}
+.ripped::after{top:auto;bottom:calc(1px - var(--tear));transform:rotate(180deg)}
+.topics{display:grid;grid-template-columns:45% 47%;justify-content:space-between;grid-template-rows:auto repeat(5,auto);align-content:start;align-items:stretch;position:relative}
+.topics>h2{margin:0 0 37px;align-self:start;grid-column:1}
+.topic{scroll-margin-top:18px;grid-column:1;display:flex;align-items:center;gap:16px;position:relative;min-height:71px;padding:12px 0;border-bottom:1px solid #c8b3ae;font:400 clamp(25px,2.13vw,31px)/1.12 var(--serif);letter-spacing:-.018em}
+.topic:first-of-type{border-top:1px solid #c8b3ae}
+.topic .arrow{width:32px;height:24px;stroke-width:1.25;margin-left:auto;flex:none;opacity:0;transition:opacity .22s}
+.topic[aria-expanded=true],.topic:hover{color:var(--wine)}
+.topic[aria-expanded=true]{font-style:italic;-webkit-text-stroke:.28px}
+.topic[aria-expanded=true] .arrow,.topic:hover .arrow{opacity:1}
+.topic[aria-expanded=true]::before{content:"";width:8px;height:8px;border-radius:100%;background:currentColor;position:absolute;left:-23px}
+.sheet{grid-area:1/2/7/3;margin:-3px 0;position:relative;z-index:-1}
+.sheet::before{content:"";position:absolute;inset:0;background:#fffdf6 var(--grain);transform:rotate(-1.55deg);box-shadow:0 3px 5px #52311a0b,0 10px 25px #5332210d}
+.tape{position:absolute;top:-16px;left:calc(50% - 71px);height:39px;width:142px;display:block;transform:rotate(4deg);background:repeating-linear-gradient(90deg,transparent 0 2px,#a97a3c09 3px 4px),var(--grain),#d7be91a6;clip-path:polygon(0 0,99% 0,100% 13%,98% 21%,99% 30%,98% 46%,100% 52%,99% 65%,100% 85%,98% 100%,1% 100%,2% 93%,0 83%,1% 72%,0 65%,2% 50%,0 44%,1% 22%)}
+.sheet img{position:absolute;width:52%;left:24%;top:35px}
+.answer{grid-area:1/2/7/3;margin:0;padding:clamp(150px,13vw,190px) 10% 42px;align-self:start;visibility:hidden;opacity:0;transition:opacity .12s ease-out,visibility 0s .12s}
+.topic[aria-expanded=true]+.answer{visibility:visible;opacity:1;transition:opacity .2s ease-out .09s,visibility 0s .09s}
+.answer h3{font:700 17px/1.4 Manrope,sans-serif;color:var(--wine);letter-spacing:-.015em;margin-bottom:7px}
+.answer h3:not(:first-child){margin-top:23px}
+.answer p{font-size:17px;line-height:1.52}
+.scope{margin-top:55px;display:flex;align-items:baseline;gap:25px;line-height:1.52}
+.scope h3{font:700 16px/1.5 Manrope,sans-serif;letter-spacing:-.01em;color:var(--wine);white-space:nowrap}
+.scope p{font-size:16px;color:var(--muted);max-width:62ch;text-wrap:balance}
+.about{display:grid;grid-template-columns:43% 48%;justify-content:space-between;padding:calc(var(--pad) * 1.28) 0 var(--pad);align-items:start}
+.about-photo{grid-area:1/1;position:relative;width:94%;margin:24px 0 40px 2%;padding:12px 12px 16px;box-shadow:0 2px 4px #41291517,0 14px 30px #4129150c;background:#fffefb var(--grain);transform:rotate(-3.7deg)}
+.about-photo .office{width:100%;aspect-ratio:1.13;object-fit:cover;object-position:53% center}
+.about-photo .cosmos{position:absolute;width:42%;bottom:-11%;left:-13%;transform:rotate(-11deg)}
+.about-photo .tape{transform:rotate(9deg);top:-11px}
+.bio{grid-area:1/2}
+.bio h2{margin-bottom:26px}
+.bio p+p{margin-top:15px}
+.bio details{margin-block:29px 21px;border-block:1px solid var(--rule)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:19px;font-weight:700;line-height:1.4;padding:20px 0}
+summary::-webkit-details-marker{display:none}
+summary:hover,details[open] summary{color:var(--wine)}
+.plus{position:relative;display:block;flex:none;width:23px;height:23px;color:var(--wine)}
+.plus::before,.plus::after{content:"";position:absolute;left:0;top:calc(50% - .8px);width:100%;height:1.6px;background:currentColor;transition:transform .25s}
+.plus::after{transform:rotate(90deg)}
+details[open] .plus::after{transform:rotate(0)}
+details[open] dl{animation:ink .22s ease-out}
+@keyframes ink{from{opacity:.45}to{opacity:1}}
+.bio dl{margin:5px 0 26px;font-size:16px}
+.bio dt{margin:16px 0 4px;font-weight:700}
+.bio dt:first-child{margin-top:0}
+.verification{display:flex;gap:14px;color:#554740;font-size:16px;line-height:1.53}
+.verification strong{color:var(--wine)}
+.verification .icon{width:26px;height:26px;color:var(--wine);stroke-width:1.35}
+.steps{padding:calc(.75 * var(--pad)) 0 var(--pad);border-top:1px solid var(--rule)}
+.path{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6%;margin-top:45px}
+.path li{position:relative}
+.num{display:grid;place-items:center;font:38px/1 Pen,cursive;color:var(--wine);width:58px;height:56px;position:relative}
+.num svg{position:absolute;width:114%;height:108%;left:-5%;top:0;stroke:currentColor;stroke-width:1.5;fill:none}
+.path li:nth-child(2) .num svg{transform:rotate(80deg)}
+.path li:nth-child(3) .num svg{transform:rotate(195deg)}
+.path .trail{position:absolute;left:73px;top:0;width:calc(120% - 88px);height:57px;fill:none;stroke:#9d615c;stroke-width:1.35;stroke-dasharray:4 6;stroke-linecap:round}
+.path h3{font-size:clamp(31px,2.6vw,40px);margin:24px 0 15px;letter-spacing:-.03em}
+.path p{font-size:17px}
+@media(min-width:801px) and (max-height:795px){
+ .header{height:83px}
+ .hero{padding-top:21px;padding-bottom:40px}
+ .portrait{width:min(100%,610px);justify-self:center}
+ .facts{margin:23px 0 26px}
+}
+.fees{--fill:#68233a;position:relative;background:var(--fill) var(--grain);color:#fff8ee;padding:68px 0 74px;margin:16px 0}
+.fee-line{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;align-items:start}
+.fees h2{font:700 14px/1.5 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.fees .amount{font:clamp(46px,4.3vw,68px)/1.15 var(--serif);letter-spacing:-.04em;white-space:nowrap;margin:9px 0}
+.amount i{font-size:.6em;letter-spacing:-.025em}
+.fees h3{font-size:clamp(29px,2.6vw,39px);color:#ffebda;letter-spacing:-.03em;margin-bottom:17px}
+.fees p{font-size:16px;line-height:1.59}
+.fees .free{color:#ffebda;font-weight:700}
+.contacts{display:grid;grid-template-columns:34% 56%;justify-content:center;gap:8%;padding:var(--pad) 0 calc(var(--pad)*.86);align-items:center}
+.letter{position:relative;width:90%;justify-self:center}
+.letter img{width:100%}
+.reach h2{margin-bottom:20px}
+.reach p{max-width:500px}
+.channels{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:32px 0 18px}
+.channels .pill{gap:13px;min-height:56px;padding-inline:25px;font-size:16px}
+.channels .outlined{color:var(--wine);background:none;border:1px solid currentColor}
+.channels .outlined:hover{background-color:#f1e0da}
+.channels .outlined:active{background-color:#ebd0cc}
+.text-link{position:relative;display:inline-flex;align-items:center;gap:6px;padding-block:7px;font-size:16px;color:var(--wine)}
+.text-link .icon{width:18px;height:18px}
+footer{border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding-block:26px 32px;font-size:14px;color:var(--muted)}
+footer span i{font-style:normal}
+footer a{gap:10px;align-items:center;display:flex;min-height:44px;padding:6px 0 6px 10px}
+footer a:hover{color:var(--wine)}
+@media(max-width:1199px){
+ :root{--page:89%}
+ body{font-size:17px}
+ .hero{grid-template-columns:49% 51%;padding-top:36px}
+ .portrait{left:1.5%}
+ .facts{font-size:15px;gap:12px 18px;margin:22px 0 28px}
+ .facts span{gap:7px}
+ .lead{max-width:96%}
+ .intro h1{margin-top:.18em}
+ .sheet img{width:56%;left:22%}
+ .answer{padding:15vw 9% 32px}
+ .topic{min-height:67px}
+ .about{grid-template-columns:43% 51%}
+ .topics{grid-template-columns:46% 48%}
+ .path,.fee-line{gap:4.3%}
+ .path .trail{width:calc(114% - 88px)}
+ .contacts{grid-template-columns:32% 60%;gap:6%}
+}
+@media(max-width:980px){
+ .header{height:85px}
+ .mark{width:70px}
+ .main-nav{font-size:15px;gap:19px;margin-left:2%}
+ .contact-link{gap:12px;padding-inline:18px;font-size:15px}
+ .hero{grid-template-columns:50% 50%}
+ h1{font-size:10.85vw}
+ .lead{font-size:18px}
+ .facts{font-size:14px;gap:8px 13px}
+ .facts span{gap:5px}
+ .facts .icon{width:19px;height:19px}
+ .portrait{left:2%}
+ .topic{font-size:24px;gap:6px}
+ .topic .arrow{width:26px}
+ .topics{grid-template-columns:45.5% 49%}
+ .topics>h2{font-size:5.35vw}
+ .answer p,.path p,.answer h3{font-size:16px}
+ .topic[aria-expanded=true]::before{left:-16px;width:6px;height:6px}
+ .sheet img{top:32px}
+ .answer{padding:16vw 8% 28px}
+ .about{grid-template-columns:40% 54%}
+ .about-photo .office{aspect-ratio:4/5;object-position:65% center}
+ .fee-line{grid-template-columns:repeat(2,1fr);gap:32px}
+ .rate{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px 20px}
+ .fees .amount{font-size:48px;margin:0}
+ .contacts{grid-template-columns:30% 66%;gap:4%}
+ .channels .pill{padding-inline:18px;gap:9px;font-size:15px}
+ .letter{width:97%}
+}
+@media(max-width:800px){
+ :root{--page:min(89%,550px);--pad:66px}
+ body{font-size:17px}
+ .header{height:74px;gap:14px}
+ .mark{width:65px;margin-right:auto}
+ .contact-link{min-height:42px;padding:9px 17px;gap:12px}
+ .menu{order:3;display:flex;width:45px;height:45px;justify-content:center;align-items:center;gap:7px;flex-direction:column;color:var(--wine);margin-right:-7px}
+ .menu::before,.menu::after{content:"";width:27px;height:1.6px;background:currentColor;transition:transform .25s}
+ .menu[aria-expanded=true]::before{transform:translateY(4.3px) rotate(45deg)}
+ .menu[aria-expanded=true]::after{transform:translateY(-4.3px) rotate(-45deg)}
+ .main-nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;background:var(--ivory) var(--grain);box-shadow:0 16px 23px -7px #56432930;gap:0;flex-direction:column;padding:6px 24px 15px;font-size:18px}
+ .main-nav a{border-top:1px solid var(--rule);padding:14px 0}
+ .main-nav.open{display:flex;animation:ink .22s ease-out}
+ .hero{display:flex;flex-direction:column;padding:14px 0 44px}
+ .intro{width:100%;text-align:center}
+ .portrait{order:-1;max-width:360px;left:0;width:92%;margin:0 auto 26px}
+ .kicker{justify-content:center;font-size:14px;letter-spacing:.085em;gap:12px}
+ .kicker::before,.kicker::after{content:"";background:currentColor;width:24px;height:1px}
+ .intro h1{font-size:min(15.4vw,88px);margin:.16em auto .35em;line-height:1;letter-spacing:-.05em;white-space:nowrap}
+ .intro h1 em{display:inline}
+ .flight{display:none}
+ .lead{margin:auto;line-height:1.45;max-width:435px;font-size:clamp(17px,4.55vw,20px)}
+ .facts{margin:20px auto 23px;gap:9px 18px;justify-content:center;font-size:15px}
+ .hero .pill{min-height:56px;font-size:16px}
+ h2,.topics>h2{font-size:clamp(45px,10.8vw,60px)}
+ .inquiries{padding:54px 0 48px}
+ .topics{display:block}
+ .topics>h2{margin-bottom:26px}
+ .topic{width:100%;font-size:clamp(23px,5.9vw,30px);padding:15px 0;min-height:64px;line-height:1.15;gap:14px}
+ .topic .arrow{display:none}
+ .topic::after{content:"";display:block;flex:none;width:18px;height:18px;margin-left:auto;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;transition:transform .24s;color:var(--wine)}
+ .topic[aria-expanded=true]::after{transform:rotate(45deg)}
+ .topic[aria-expanded=true]{border-color:transparent}
+ .topic[aria-expanded=true]::before{display:none}
+ .sheet{display:none}
+ .answer{display:none;padding:0 21px 24px;background:var(--ivory) var(--grain);margin:13px 0 16px;box-shadow:0 2px 5px #38292310;position:relative}
+ .answer::before{content:"";display:block;width:65%;max-width:245px;aspect-ratio:2.15;margin:0 auto 18px;background:url("assets/thread.webp") no-repeat center/contain}
+ .topic[aria-expanded=true]+.answer{display:block;animation:ink .28s ease-out;padding-top:24px}
+ .answer p{font-size:16px}
+ .answer h3:not(:first-child){margin-top:16px}
+ .answer::after{content:"";position:absolute;top:-9px;left:calc(50% - 42px);height:21px;width:84px;background:var(--grain),#d7be9190;transform:rotate(-3deg)}
+
+ .scope{display:block;margin-top:34px}
+ .scope h3{margin-bottom:7px}
+ .scope p{font-size:16px;text-wrap:pretty}
+ .about{display:flex;flex-direction:column;padding:var(--pad) 0}
+ .about-photo{margin:12px auto 54px;width:88%;padding:9px 9px 12px;max-width:420px}
+ .about-photo .office{aspect-ratio:1.2;object-position:center}
+ .about-photo .cosmos{width:39%;left:-10%}
+ .tape{width:112px;left:calc(50% - 56px);height:30px}
+ .bio h2{margin-bottom:21px}
+ .bio details{margin:24px 0 20px}
+ summary{font-size:17px;padding:17px 0}
+ .verification{font-size:15px;gap:10px}
+ .verification .icon{width:22px;height:22px}
+ .steps{padding:54px 0 60px}
+ .path{display:flex;flex-direction:column;gap:32px;margin-top:33px}
+ .path li{padding-left:62px}
+ .path h3{font-size:31px;margin:0 0 11px}
+ .path .num{position:absolute;left:0;top:-3px;font-size:30px;width:41px;height:40px}
+ .path .trail{display:none}
+ .path li:not(:last-child)::after{content:"";position:absolute;left:20px;top:50px;bottom:-18px;background:repeating-linear-gradient(#a37170 0 3px,transparent 3px 9px);width:1px}
+ .fees{padding:54px 0}
+ .fee-line{display:block}
+ .rate{display:block}
+ .fees .amount{font-size:clamp(48px,12vw,57px);margin:9px 0}
+ .fees h3{margin-bottom:10px;font-size:32px}
+ .fee-line>div+div{margin-top:27px;padding-top:24px;border-top:1px solid #fff4eb52}
+ .contacts{display:block;text-align:center;padding:48px 0 42px}
+ .letter{margin:0 auto 26px;width:56%;max-width:220px}
+ .reach h2{margin-bottom:16px}
+ .reach p{margin:auto;max-width:400px}
+ .channels{margin:26px auto 10px;justify-content:center;max-width:375px;gap:13px}
+ .channels .pill{font-size:16px;width:100%;min-height:53px;gap:15px}
+ .text-link{min-height:44px}
+ footer{padding:18px 0;font-size:14px}
+}
+@media(max-width:480px){
+ .intro h1{font-size:16.25vw}
+ .hero{padding-top:12px}
+ .portrait{width:min(90%,330px);margin-bottom:21px}
+ .hero .pill{width:100%}
+ .facts{font-size:14px;gap:8px 13px;letter-spacing:-.025em}
+ .facts span{gap:4px}
+ .facts .icon{width:17px;height:17px}
+ .path li{padding-left:55px}
+ footer span{max-width:190px}
+ footer span i{display:none}
+}
+@media(max-width:380px){
+ :root{--page:90%}
+ .facts .icon{display:none}
+ .facts{gap:3px 8px}
+ .facts span+span::before{content:"·";padding-right:4px}
+ .topics>h2,h2{font-size:42px}
+ .topic{font-size:22px}
+ .path li{padding-left:48px}
+ .path h3{font-size:28px}
+ .path .num{width:34px;height:34px}
+ .path li:not(:last-child)::after{left:17px}
+}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <defs>
+  <clipPath id="edge" clipPathUnits="objectBoundingBox"><path transform="scale(.00083333334 .033333334)" d="M0 30V15L2 19.1 4 14.9 5 15.7 6 16.0 7 20.5 8 15.7 9 16.7 10 15.9 11 14.8 12 20.2 13 16.2 15 18.4 16 21.7 17 18.0 19 20.2 21 20.0 22 17.2 23 15.3 25 17.0 26 15.2 27 19.3 30 19.2 32 19.5 33 17.1 35 14.5 36 14.6 37 19.1 38 16.7 39 18.5 40 20.1 41 16.6 42 19.7 44 20.0 45 17.6 46 25.5 48 18.4 49 16.3 50 20.8 52 20.4 53 16.4 54 20.9 55 17.1 56 17.3 57 16.3 59 16.2 60 19.5 62 17.5 66 19.7 68 19.5 69 16.0 72 17.1 73 15.4 74 18.5 76 18.9 78 15.5 79 17.0 81 19.4 83 19.1 84 14.6 85 14.2 88 12.6 89 12.5 90 14.1 91 15.3 92 13.4 93 11.8 94 12.1 95 16.4 96 14.6 98 14.7 100 10.8 101 11.9 102 11.6 103 9.5 104 14.1 105 11.0 106 10.5 109 9.6 110 8.1 111 9.7 113 11.8 114 8.8 115 10.5 116 15.8 117 11.0 119 9.2 120 9.4 122 18.8 123 9.5 125 9.8 126 9.2 127 15.0 129 14.9 130 12.4 131 13.8 132 15.5 134 15.4 135 15.5 136 13.6 137 11.6 138 11.7 139 13.8 140 14.2 142 15.5 143 15.8 144 17.8 145 17.5 146 14.7 147 14.6 148 14.5 150 14.8 151 18.3 154 18.4 156 18.5 157 17.1 158 15.0 159 19.8 160 14.9 162 14.4 163 14.6 164 13.8 165 13.7 166 14.6 167 15.8 168 16.7 170 14.1 172 14.0 174 18.0 175 13.9 176 12.7 178 14.2 179 15.1 183 14.0 184 11.9 185 14.7 186 12.6 187 9.6 188 11.9 190 12.5 191 10.1 192 10.9 193 13.2 196 9.4 197 13.7 198 11.4 199 11.0 200 9.4 201 11.9 202 9.1 203 12.1 204 13.8 205 8.3 206 8.4 208 10.9 211 12.5 212 11.7 213 13.1 214 14.0 215 11.2 216 11.7 217 12.9 219 12.0 220 10.0 221 15.1 222 10.4 223 9.0 224 9.6 226 13.7 227 9.6 228 12.0 229 12.9 230 12.8 231 10.4 232 9.3 233 10.3 234 11.1 235 9.6 236 12.6 237 14.3 238 7.9 239 11.6 240 9.4 241 10.9 242 9.9 243 7.3 244 8.7 246 10.1 247 11.1 248 12.3 249 11.4 251 10.8 252 7.0 254 11.4 255 8.9 256 9.4 257 10.5 258 9.4 260 12.1 261 8.8 262 9.5 263 7.9 264 10.1 265 12.0 267 10.0 268 10.1 269 9.8 270 10.3 271 11.8 272 12.5 273 11.8 274 10.7 275 16.2 276 14.3 277 14.0 278 15.5 279 13.5 280 22.8 281 12.8 282 14.1 284 19.3 285 18.2 286 20.0 287 18.6 288 15.3 289 19.4 290 17.7 291 21.2 292 19.8 293 18.2 294 21.0 295 22.2 300 21.5 301 21.6 302 23.0 303 23.1 304 23.4 305 23.8 306 23.1 309 25.7 310 20.0 311 20.0 312 18.7 313 19.2 314 20.4 315 20.0 316 22.9 317 20.4 318 20.6 319 17.4 320 20.2 321 17.5 323 18.5 324 19.1 327 18.0 329 20.3 330 18.2 331 18.8 333 17.7 334 18.9 336 18.0 339 15.2 341 14.8 345 16.5 346 14.8 347 17.6 348 15.2 350 17.2 351 14.0 352 12.2 353 17.5 354 17.3 355 12.0 356 12.0 357 12.4 358 12.5 359 17.0 360 16.2 363 11.9 364 15.0 365 13.7 366 17.3 367 14.0 368 14.4 369 11.9 370 14.0 371 14.7 372 14.2 373 17.5 375 14.9 376 13.2 377 17.1 380 17.8 381 17.2 382 14.5 383 11.5 384 10.7 385 13.2 387 11.4 388 12.4 390 12.4 391 10.1 392 10.8 393 19.9 394 11.6 395 11.9 397 14.1 398 8.6 399 13.7 400 11.6 402 10.0 403 12.9 404 13.0 405 10.2 406 8.4 407 11.3 409 11.6 412 10.7 413 10.9 414 9.8 415 12.7 416 17.5 419 9.4 422 11.4 424 14.8 425 14.1 426 13.2 427 9.5 430 13.9 431 15.8 432 15.8 433 16.2 434 15.5 435 15.0 436 16.5 437 12.3 438 14.3 439 13.1 443 18.0 444 18.9 445 17.8 446 18.5 447 17.6 448 13.2 450 16.5 451 13.3 452 13.8 453 14.1 454 20.6 455 16.3 457 13.8 458 17.8 459 14.3 460 17.1 461 16.4 462 17.5 463 15.8 465 13.3 466 15.3 467 14.0 468 13.8 469 13.3 470 13.6 471 10.4 472 15.1 476 13.9 477 13.2 478 12.0 479 10.6 482 12.8 483 12.3 484 8.9 486 8.8 487 11.3 488 7.9 489 7.8 490 9.3 491 11.2 492 8.4 493 7.5 494 11.8 495 6.5 496 13.4 497 9.3 498 7.8 502 9.8 503 7.2 504 7.2 505 9.3 506 12.0 507 14.5 508 12.6 509 8.7 510 9.5 511 7.4 512 9.8 513 8.5 514 13.2 515 8.4 516 12.0 518 11.2 520 14.9 521 16.8 522 11.0 523 11.0 524 11.5 525 11.0 526 13.3 528 11.6 530 15.0 531 16.5 532 11.2 533 15.2 535 11.1 536 11.1 537 16.6 538 12.1 539 17.1 541 14.6 542 20.2 543 13.2 544 17.1 545 16.2 547 13.4 548 12.6 550 17.2 551 14.1 552 13.6 554 13.8 555 13.8 556 16.2 557 16.9 558 14.7 560 17.2 562 13.8 563 19.1 565 16.0 567 17.2 568 17.1 570 15.8 573 19.9 574 19.5 575 19.4 576 19.4 577 20.5 578 19.8 579 21.7 580 20.3 581 17.9 582 19.6 583 18.7 584 21.2 585 22.4 587 21.3 588 18.0 590 23.2 591 18.8 592 27.0 593 24.0 594 20.6 595 20.2 597 23.2 599 22.4 600 20.3 601 22.4 603 20.7 605 23.4 606 18.0 607 22.5 608 22.3 609 22.1 611 24.1 612 18.9 613 19.7 614 17.6 615 21.4 617 15.8 618 19.5 620 18.7 622 15.9 623 22.1 624 16.1 625 17.5 626 16.5 627 13.9 629 15.4 630 18.9 631 12.3 632 12.3 633 15.1 634 12.4 637 12.1 638 9.1 639 13.4 642 12.2 644 11.8 645 11.7 646 12.0 647 9.9 648 8.9 649 9.0 650 10.5 651 11.1 653 10.1 654 10.8 655 12.0 656 10.8 661 14.3 662 11.8 663 10.0 665 12.0 667 13.2 668 11.2 670 9.7 671 9.7 672 15.4 674 14.9 676 10.6 677 13.2 678 12.0 682 12.6 685 14.8 686 12.7 687 14.7 688 11.9 689 13.7 690 10.6 691 14.8 693 14.0 695 14.6 696 12.7 698 11.0 699 10.3 701 12.9 704 14.4 705 9.9 706 11.1 708 14.7 710 10.5 711 12.6 712 10.6 713 11.6 715 15.4 718 13.1 719 12.8 720 12.2 723 15.0 724 11.6 725 10.3 726 11.9 729 12.9 730 12.3 731 10.9 732 12.8 735 15.1 736 12.2 737 16.1 738 15.6 739 20.7 743 11.7 750 15.2 751 13.2 752 13.0 753 15.3 756 15.4 757 13.5 759 12.1 762 12.6 767 11.6 768 9.8 769 14.9 772 12.0 773 13.4 774 14.2 775 8.5 776 18.1 778 8.2 779 12.6 780 8.8 781 8.6 785 8.6 786 8.7 787 8.9 789 7.9 790 9.6 792 11.0 793 7.8 794 9.9 797 10.1 798 6.8 800 10.1 801 11.9 802 10.6 803 8.0 804 12.4 805 11.2 806 12.5 807 10.3 808 13.8 810 10.5 811 11.9 812 16.3 813 15.9 814 14.5 815 15.3 817 13.3 818 20.0 819 16.5 822 18.1 823 19.7 824 18.3 825 24.2 826 18.0 828 16.8 829 15.8 830 19.6 831 16.1 832 20.0 833 20.4 834 26.3 835 17.8 836 19.7 838 16.3 839 21.3 841 17.3 842 19.3 843 21.4 844 20.9 845 19.4 847 19.0 848 16.8 849 21.1 850 19.1 851 20.7 852 16.8 853 20.1 854 16.0 855 21.4 856 21.2 857 21.2 858 15.7 859 20.3 860 20.1 861 17.1 862 19.8 863 16.6 866 18.8 868 17.0 869 18.6 870 16.2 872 20.7 873 18.0 874 18.4 875 15.8 876 17.3 877 15.0 878 20.1 879 15.6 880 17.6 882 18.3 884 22.9 887 19.8 890 19.5 891 17.0 893 19.9 894 19.8 895 17.1 896 17.7 897 17.6 898 15.2 900 22.3 901 14.6 902 16.8 904 15.0 905 13.6 906 17.0 908 14.9 909 16.2 910 12.8 911 12.7 912 13.3 913 16.4 914 14.5 915 12.2 917 15.7 918 15.2 919 9.7 920 10.9 921 9.6 922 10.6 924 11.4 925 7.9 926 12.2 927 10.0 928 7.2 930 8.9 933 8.4 934 9.4 935 6.2 936 7.3 937 10.0 938 11.0 939 5.3 940 10.8 941 10.9 942 9.6 943 9.9 944 12.8 945 5.0 946 9.0 947 8.7 948 11.2 949 7.8 950 7.7 952 6.8 953 9.8 954 11.2 955 11.3 956 8.3 957 7.2 960 12.1 961 10.6 963 9.6 965 14.6 967 11.3 968 10.2 970 12.1 972 14.2 973 15.1 974 11.6 975 15.0 979 11.9 980 13.9 981 17.4 982 14.8 984 14.2 986 15.0 987 15.5 988 14.1 989 15.1 990 15.7 991 14.3 994 14.2 995 15.1 997 12.3 998 11.5 1000 16.5 1001 15.3 1002 16.8 1003 11.5 1005 12.0 1007 10.9 1008 11.6 1009 11.2 1012 15.0 1013 13.0 1014 11.3 1015 11.0 1017 12.9 1018 13.6 1019 14.5 1021 14.4 1023 15.1 1024 11.5 1027 16.1 1028 9.0 1029 10.4 1030 14.9 1032 11.2 1033 10.7 1034 13.9 1037 12.8 1038 10.0 1039 13.3 1040 10.5 1041 10.6 1042 15.1 1043 11.0 1044 13.5 1046 13.1 1047 13.4 1048 12.9 1049 16.1 1050 17.8 1051 11.4 1052 14.4 1055 13.0 1056 14.8 1058 10.7 1059 13.1 1060 12.7 1061 11.6 1063 14.5 1064 15.9 1065 10.9 1066 10.6 1067 14.1 1068 13.7 1070 14.3 1071 9.9 1072 15.2 1073 12.7 1074 9.7 1075 13.0 1076 12.0 1077 14.8 1078 14.0 1079 11.5 1080 10.1 1081 10.1 1082 11.4 1084 13.4 1085 9.9 1086 14.6 1087 18.0 1088 14.2 1089 14.9 1090 12.1 1092 9.6 1093 15.5 1097 13.7 1098 13.2 1099 14.7 1100 14.6 1101 12.8 1102 13.9 1103 12.8 1104 13.7 1106 17.1 1107 19.1 1109 18.5 1110 15.1 1111 17.6 1112 17.1 1113 20.7 1114 18.4 1115 22.8 1116 19.6 1117 22.1 1118 17.9 1121 22.6 1122 20.7 1123 17.7 1124 19.8 1125 18.6 1126 19.5 1127 22.9 1129 24.2 1130 19.6 1131 22.5 1132 19.6 1134 21.8 1135 24.3 1137 19.8 1139 19.1 1140 19.5 1142 21.0 1143 21.3 1144 20.7 1145 21.0 1147 18.3 1148 22.2 1149 16.4 1150 17.0 1152 21.3 1153 17.0 1154 16.7 1156 17.4 1158 22.8 1159 16.8 1160 15.9 1161 13.0 1162 14.1 1164 17.9 1166 12.3 1167 16.9 1168 13.0 1169 16.7 1170 12.5 1171 15.0 1172 11.4 1173 13.7 1174 15.4 1175 15.4 1176 13.9 1177 13.0 1178 15.2 1179 13.3 1180 12.7 1181 10.3 1184 14.2 1185 14.9 1186 12.0 1190 13.9 1192 9.7 1195 15.1 1196 12.2 1197 14.1 1198 10.8 1200 15V30Z"/></clipPath>
+  <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="right" viewBox="0 0 32 24"><path d="M1 12H30M21 4l9 8-9 8"/></symbol>
+  <symbol id="circle" viewBox="0 0 67 59"><path d="M41 3C17-1-5 19 4 40S46 61 59 43C75 21 51-4 24 8"/></symbol>
+ </defs>
+</svg>
+<header class="wrap header">
+ <a class="mark" href="#top" aria-label="Анна Вербина, в начало страницы"><img src="assets/monogram.svg" width="93" height="65" alt=""></a>
+ <button type="button" class="menu" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"></button>
+ <nav class="main-nav" id="main-nav" aria-label="Разделы страницы">
+  <a href="#topics">С чем приходят</a>
+  <a href="#about">Обо мне</a>
+  <a href="#process">Как я работаю</a>
+  <a href="#fees">Стоимость</a>
+ </nav>
+ <a class="pill contact-link" href="#contacts">Связаться <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+</header>
+<main>
+ <section class="hero wrap" aria-labelledby="name">
+  <div class="intro">
+   <p class="label kicker">Психолог для взрослых</p>
+   <h1 id="name">Анна <em>Вербина</em><span class="flight" aria-hidden="true">
+    <svg viewBox="0 0 240 110"><path d="M6 83C64 118 146 46 112 33C67 16 67 123 203 22"/></svg>
+    <img src="assets/monarch.webp" width="566" height="520" alt="">
+   </span></h1>
+   <p class="lead">Если вы устали быть «удобной», я помогу разобраться, чего хочется вам и как сказать об этом близким.</p>
+   <div class="facts">
+    <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></svg>Санкт-Петербург и онлайн</span>
+    <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.75"/><path d="M12 6.5v6l4 2"/></svg>50 мин <i aria-hidden="true"></i> <strong>5 000 ₽</strong></span>
+   </div>
+   <a class="pill" href="#contacts">Записаться на встречу <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+  </div>
+  <figure class="portrait">
+   <img src="assets/anna-verbina.webp" width="1254" height="1254" alt="Психолог Анна Вербина" fetchpriority="high">
+  </figure>
+ </section>
+ <section class="inquiries ripped" id="topics" aria-labelledby="topics-heading">
+  <div class="wrap">
+   <div class="topics">
+    <h2 id="topics-heading">С чем <em>приходят</em></h2>
+    <div class="sheet" aria-hidden="true"><span class="tape"></span><img src="assets/thread.webp" alt="" width="660" height="307"></div>
+    <button class="topic" type="button" aria-expanded="true" aria-controls="reply-1" id="ask-1">Устала быть «удобной»<svg class="icon arrow" aria-hidden="true"><use href="#right"/></svg></button>
+    <div class="answer" id="reply-1" role="region" aria-labelledby="ask-1">
+     <h3>Почему так повторяется</h3>
+     <p>Вы говорите «конечно» и только потом замечаете, как устали. В момент просьбы проще согласиться, чем столкнуться с чужим недовольством.</p>
+     <h3>Что попробуем на встрече</h3>
+     <p>Вернёмся к секунде перед вашим «да». Я повторю просьбу, а вы попробуете взять паузу со словами «Я подумаю и отвечу вечером».</p>
+    </div>
+    <button class="topic" type="button" aria-expanded="false" aria-controls="reply-2" id="ask-2">Чувствую вину, когда отказываю<svg class="icon arrow" aria-hidden="true"><use href="#right"/></svg></button>
+    <div class="answer" id="reply-2" role="region" aria-labelledby="ask-2">
+     <h3>Почему так повторяется</h3>
+     <p>Стоит маме расстроиться, и вы меняете планы, чтобы её утешить. Вина стихает. В следующий раз чужое огорчение снова кажется поводом уступить.</p>
+     <h3>Что попробуем на встрече</h3>
+     <p>Поищем слова, в которых останется место и для тепла, и для ваших планов. Скажем их вслух и заметим, что труднее всего выдержать после отказа.</p>
+    </div>
+    <button class="topic" type="button" aria-expanded="false" aria-controls="reply-3" id="ask-3">Сравниваю себя с другими<svg class="icon arrow" aria-hidden="true"><use href="#right"/></svg></button>
+    <div class="answer" id="reply-3" role="region" aria-labelledby="ask-3">
+     <h3>Почему так повторяется</h3>
+     <p>Коллегу повысили за способности, а вам «просто повезло». Если каждый свой успех списывать на удачу, в вашу пользу мало что остаётся.</p>
+     <h3>Что попробуем на встрече</h3>
+     <p>Возьмём один такой «случайный» успех. Разберём, что зависело от вас. А если бы на вашем месте была подруга, как бы вы оценили её вклад?</p>
+    </div>
+    <button class="topic" type="button" aria-expanded="false" aria-controls="reply-4" id="ask-4">Ссоримся по одному сценарию<svg class="icon arrow" aria-hidden="true"><use href="#right"/></svg></button>
+    <div class="answer" id="reply-4" role="region" aria-labelledby="ask-4">
+     <h3>Почему так повторяется</h3>
+     <p>Хочется, чтобы партнёр сам заметил, как вам одиноко. Вы молчите. Он решает, что вам нужно побыть одной, и отходит ещё дальше.</p>
+     <h3>Что попробуем на встрече</h3>
+     <p>Восстановим последние минуты перед ссорой. Найдём момент, когда ещё можно попросить о близости, и подберём фразу, которая прозвучит по-вашему.</p>
+    </div>
+    <button class="topic" type="button" aria-expanded="false" aria-controls="reply-5" id="ask-5">Не знаю, чего хочу<svg class="icon arrow" aria-hidden="true"><use href="#right"/></svg></button>
+    <div class="answer" id="reply-5" role="region" aria-labelledby="ask-5">
+     <h3>Почему так повторяется</h3>
+     <p>Даже выбирая, как провести выходной, вы сначала думаете, что понравится остальным. Пока все договорятся, для вашего желания уже нет места.</p>
+     <h3>Что попробуем на встрече</h3>
+     <p>Представим два варианта субботы. Что вы чувствуете, когда мысленно проживаете каждый? Заметим, где появляется интерес, а где звучит знакомое «надо».</p>
+    </div>
+   </div>
+   <div class="scope">
+    <h3>С чем не работаю</h3>
+    <p>Не веду пары и не работаю с зависимостями. Я психолог, не врач. Не ставлю диагнозы и не назначаю лечение.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="about wrap" id="about" aria-labelledby="about-title">
+  <figure class="about-photo">
+   <img class="office" src="assets/office.webp" alt="Анна в кресле у окна петербургского кабинета" width="1402" height="1122">
+   <span class="tape" aria-hidden="true"></span>
+   <img class="cosmos" src="assets/cosmos.webp" width="574" height="714" alt="">
+  </figure>
+  <div class="bio">
+   <h2 id="about-title">Обо <em>мне</em></h2>
+   <p>Мне 38 лет. Семь лет консультирую взрослых. За основу я взяла гештальт-подход, а из нарративной практики — письма. Иногда проще написать близкому то, что трудно сказать вслух. Отправлять письмо необязательно.</p>
+   <p>Мне важно, чтобы со мной можно было не соглашаться. Если я что‑то поняла не так, поправьте меня. Иногда с этого начинается разговор о том, как трудно возражать людям, которые вам дороги.</p>
+   <details>
+    <summary>Образование и опыт<span class="plus" aria-hidden="true"></span></summary>
+    <dl>
+     <dt>Базовый диплом · 2011</dt>
+     <dd>Санкт-Петербургский государственный университет, факультет психологии. Специальность «Психология».</dd>
+     <dt>Гештальт-подход · 2016–2020</dt>
+     <dd>Программа «Московский Гештальт Институт». Обе ступени базового курса, в том числе «Теория и практика гештальт-терапии».</dd>
+     <dt>Частная практика · с 2019 года</dt>
+     <dd>Начинала работать под супервизией во время второй ступени. Сейчас дважды в месяц разбираю свою работу на супервизии без имён и узнаваемых деталей. Продолжаю личную терапию.</dd>
+    </dl>
+   </details>
+   <aside class="verification">
+    <svg class="icon" viewBox="0 0 26 26" aria-hidden="true"><path d="M14 23H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v6M7 8h11M7 12h6M7 16h3"/><circle cx="19" cy="18" r="5.5"/><path d="m16.5 18 1.8 1.8 3.4-3.5"/></svg>
+    <p><strong>Проверить диплом можно в ФИС ФРДО</strong> на сайте Рособрнадзора. Укажите вуз и фамилию. Серию, номер бланка и дату выдачи пришлю по запросу.</p>
+   </aside>
+  </div>
+ </section>
+
+ <section class="steps wrap" id="process" aria-labelledby="process-heading">
+  <h2 id="process-heading">Как я <em>работаю</em></h2>
+  <ol class="path">
+   <li>
+    <span class="num" aria-hidden="true">1<svg><use href="#circle"/></svg></span>
+    <svg class="trail" viewBox="0 0 330 57" preserveAspectRatio="none" aria-hidden="true"><path d="M0 31C81 9 142 58 180 30C203 12 179-5 166 14C144 48 270 12 327 26"/></svg>
+    <h3>Знакомимся</h3>
+    <p>Можно начать с одного случая, который до сих пор вспоминается. Обсудим конфиденциальность, договоримся о частоте встреч и о том, что вы хотите изменить.</p>
+   </li>
+   <li>
+    <span class="num" aria-hidden="true">2<svg><use href="#circle"/></svg></span>
+    <svg class="trail" viewBox="0 0 330 57" preserveAspectRatio="none" aria-hidden="true"><path d="M1 27C100 59 188-1 327 35"/></svg>
+    <h3>Пробуем иначе</h3>
+    <p>Если вы извиняетесь за каждую просьбу, попробуем одну произнести без извинений. Обсудим, как вам это далось. От любого упражнения можно отказаться.</p>
+   </li>
+   <li>
+    <span class="num" aria-hidden="true">3<svg><use href="#circle"/></svg></span>
+    <h3>Сверяемся</h3>
+    <p>Каждые четыре встречи обсуждаем, что меняется в жизни. Удалось ли попросить о помощи дома? Что ещё трудно? Вместе решаем, как работать дальше и когда закончить.</p>
+   </li>
+  </ol>
+ </section>
+ <section class="fees ripped" id="fees" aria-labelledby="fee-title">
+  <div class="wrap fee-line">
+   <div class="rate">
+    <h2 id="fee-title">Стоимость встречи</h2>
+    <p class="amount">5 000 ₽ <i>/ 50 минут</i></p>
+    <p>В кабинете у метро «Петроградская» или онлайн по видеосвязи.</p>
+   </div>
+   <div>
+    <h3>Короткий звонок</h3>
+    <p><span class="free">15 минут бесплатно.</span> Можем познакомиться и обсудить ваши вопросы о методе. Это не терапия, на звонке мы не разбираем личную ситуацию.</p>
+   </div>
+   <div>
+    <h3>Перенос и отмена</h3>
+    <p>Предупредите меня за 24 часа или раньше — платить не придётся. При более поздней отмене или переносе встреча оплачивается полностью.</p>
+   </div>
+  </div>
+ </section>
+ <section class="contacts wrap" id="contacts" aria-labelledby="write">
+  <figure class="letter"><img src="assets/letter.webp" width="628" height="666" alt=""></figure>
+  <div class="reach">
+   <h2 id="write">Напишите <em>мне</em></h2>
+   <p>Можно написать без звонка. Расскажите, как к вам обращаться и когда удобно встретиться. Я отвечу в течение рабочего дня.</p>
+   <div class="channels">
+    <a role="link" tabindex="0" class="pill" aria-label="Написать в Telegram">
+     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M21.9 4.1c.3-1.3-.9-1.8-1.8-1.4L2 9.7c-1.6.6-1.6 1.5-.3 1.9l4.9 1.6L18 6c.6-.4 1.1-.2.6.3l-9.2 8.3-.3 4.8c.5 0 .8-.2 1.1-.5l2.4-2.4 4.9 3.6c.9.5 1.6.3 1.8-.9Z"/></svg>Telegram
+    </a>
+    <a role="link" tabindex="0" class="pill outlined" aria-label="Написать на почту anna@verbina.ru">
+     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>anna@verbina.ru
+    </a>
+   </div>
+   <a role="link" tabindex="0" class="text-link">Мой профиль на b17.ru <svg aria-hidden="true" class="icon"><use href="#up-right"/></svg></a>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><span>© Анна Вербина, 2026<i>  · </i> Самозанятая</span>
+ <a href="#top">Наверх <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3M5 10l7-7 7 7"/></svg></a>
+</footer>
+<script>
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('.main-nav');
+const small = matchMedia('(max-width: 800px)');
+function setMenu(isOpen) {
+  menu.setAttribute('aria-expanded', String(isOpen));
+  nav.classList.toggle('open', isOpen);
+}
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+document.querySelector('header').addEventListener('focusout', event => {
+  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
+});
+const topics = Array.from(document.querySelectorAll('.topic'));
+const isOpen = item => item.getAttribute('aria-expanded') === 'true';
+function pick(item) {
+  const collapse = small.matches && isOpen(item);
+  const top = item.getBoundingClientRect().top;
+  topics.forEach(topic => {
+    topic.setAttribute('aria-expanded', String(topic === item && !collapse));
+  });
+  if (small.matches) {
+    const shift = item.getBoundingClientRect().top - top;
+    if (Math.abs(shift) > 1) window.scrollBy({top:shift, behavior:'instant'});
+    if (!collapse && top > window.innerHeight * .39) {
+      item.scrollIntoView({block:'start',behavior:'smooth'});
+    }
+  }
+}
+topics.forEach(item => item.addEventListener('click', () => pick(item)));
+small.addEventListener('change', () => {
+  setMenu(false);
+  if (!small.matches && !topics.some(isOpen)) pick(topics[0]);
+});
+</script>
+</body>
+</html>
