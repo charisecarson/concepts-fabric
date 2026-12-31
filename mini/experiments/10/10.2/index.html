@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вера Ланская — частный психолог в Москве и онлайн</title>
+<meta name="description" content="Индивидуальные встречи с психологом Верой Ланской. Самоценность, отношения, личные границы и статус. Москва, Патриаршие пруды, и онлайн.">
+<link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Cormorant;src:url("assets/CormorantGaramond_400Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Cormorant;src:url("assets/CormorantGaramond_400Regular_Italic.woff2") format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:Manrope;src:url("assets/Manrope_400Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Manrope;src:url("assets/Manrope_700Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --green:#172f27;--paper:#f8f6ef;--ink:#182e26;--type:#2b352f;--quiet:#4f5d53;
+  --light:#fbf9f0;--muted:#d3dacd;--gold:#dbcea8;--line:#b8c0b4;
+  --serif:Cormorant,Georgia,serif;--sans:Manrope,system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.62,.38,1);--speed:220ms;
+  --space:clamp(74px,7.1vw,106px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-block-start:18px}
+body,h1,h2,h3,h4,p,ol,figure,dl,dd{margin:0}
+body{font:400 1.0625rem/1.56 var(--sans);background:var(--paper);color:var(--type);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.02;color:var(--ink);text-wrap:balance}
+h2{font-size:clamp(3.5rem,5.1vw,4.8rem);letter-spacing:-.044em}
+p{max-width:64ch;text-wrap:pretty}
+a,button,summary{color:inherit;font:inherit;cursor:pointer;text-underline-offset:.28em;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:color var(--speed) var(--ease),background-color var(--speed) var(--ease),border-color var(--speed) var(--ease),opacity var(--speed) var(--ease)}
+a{text-decoration:none}
+button{border:0;padding:0;background:none;text-align:left}
+a:active,button:active,summary:active{opacity:.7}
+:focus-visible{outline:2px solid #89532b;outline-offset:5px}
+.dark :focus-visible{outline-color:var(--gold)}
+img,svg{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+::selection{color:#11251d;background:#dacba7}
+.wrap{width:min(86%,1200px);margin-inline:auto}
+.dark{background:var(--green);color:var(--light)}
+.dark :is(h1,h2,h3){color:inherit}
+.cover{position:relative;isolation:isolate;overflow:clip;background:radial-gradient(ellipse at 47% 48%,#223f32 0,#192f26 62%,#13271f 100%)}
+.cover::before,.end::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.06;pointer-events:none;background-image:url("assets/paper.svg")}
+.mast{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:94px;border-bottom:1px solid #ffffff3b;z-index:3}
+.brand{display:grid;place-items:center;width:59px;min-height:46px}
+.brand img{width:100%}
+.links{display:flex;align-items:center;gap:clamp(25px,3.4vw,55px)}
+.links a,.write{display:flex;align-items:center;gap:12px;font-size:.9375rem;min-height:44px}
+.write{border:1px solid #dfe3d59c;padding:0 22px}
+.write svg{width:18px;height:18px}
+.burger,.links .nav-contact{display:none}
+.intro{display:grid;grid-template-columns:51% 43%;gap:3%;align-items:center;padding-block:clamp(32px,3.35vw,52px) clamp(42px,4.5vw,72px);position:relative}
+.intro-info{position:relative;z-index:1}
+.eyebrow{font-size:.875rem;line-height:1.5;letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;gap:1.05em;color:var(--gold)}
+.eyebrow::before{content:"";height:1px;width:44px;background:currentColor}
+.eyebrow span{width:4px;height:4px;transform:rotate(45deg);background:currentColor}
+h1{font-size:clamp(7rem,11.45vw,10.35rem);line-height:.82;letter-spacing:-.046em;margin:.16em 0 .205em -.041em}
+h1 span{display:block}
+.lead{font-size:clamp(1.115rem,1.4vw,1.265rem);max-width:24.6em;line-height:1.54;color:#f5f6ef;letter-spacing:-.012em}
+.booking{display:flex;gap:clamp(20px,2.1vw,32px);align-items:center;margin-top:clamp(28px,2.65vw,42px)}
+.cta,.channel.primary{display:inline-flex;justify-content:center;align-items:center;min-height:62px;padding:0 32px;background:#f5f1e6;color:#192e24;font-size:1.025rem;font-weight:700;letter-spacing:-.015em}
+.quick-cost{display:flex;align-items:baseline;gap:.53em;font-size:1.0625rem;white-space:nowrap;line-height:1.45}
+.quick-cost i,.legal i{font-style:normal}
+.quick-cost span{color:#bfcabf;font-size:1rem}
+.hero-art{position:relative;align-self:center}
+.portrait{width:100%;background:#565b54}
+.autograph,.bloom{position:absolute;pointer-events:none;user-select:none}
+.autograph{bottom:5%;left:-15%;width:52%;filter:drop-shadow(0 1px 3px #0003)}
+.bloom{width:66%;max-width:none;right:-37%;bottom:-14%;transform:rotate(-9deg);filter:drop-shadow(2px 7px 11px #080a0836)}
+@keyframes appear{from{opacity:.48;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.intro-info{animation:appear .45s var(--ease)}
+.autograph{animation:ink .86s var(--ease) .14s backwards}
+.topics{padding-block:var(--space) calc(var(--space) * .82)}
+.topics-row,.profile-grid,.contact-grid{display:grid;grid-template-columns:42% 46%;justify-content:space-between;align-items:start}
+.topic-nav h2{margin-bottom:39px}
+.topic{border-top:1px solid var(--line)}
+.topic:last-child{border-bottom:1px solid var(--line)}
+.topic-btn{width:100%;display:flex;align-items:center;gap:22px;min-height:88px;padding:14px 10px 14px 0;font:400 clamp(1.7rem,2.4vw,2.2rem)/1.12 var(--serif);letter-spacing:-.022em;color:#435349}
+.topic-btn[aria-expanded=true]{color:#132e23}
+.topic-btn[aria-expanded=true] .topic-name{font-style:italic}
+@media(min-width:741px){
+  .topic-btn[aria-disabled=true]{cursor:default}
+  .topic-btn .toggle{transform:rotate(45deg);height:12px;width:12px;margin-right:5px;border:1px solid #69796c;transition:background-color .24s var(--ease)}
+  .topic-btn .toggle::before,.topic-btn .toggle::after{display:none}
+  .topic-btn[aria-expanded=true] .toggle{background:#284835;border-color:#284835}
+}
+.topic-btn img{width:49px}
+.toggle{position:relative;flex-shrink:0;width:20px;height:20px;display:block;margin-left:auto}
+.toggle::before,.toggle::after{content:"";height:1.4px;background:currentColor;position:absolute;left:0;right:0;top:calc(50% - .7px);transition:transform .26s var(--ease)}
+.toggle::after{transform:rotate(90deg)}
+[aria-expanded=true] .toggle::after,details[open] .toggle::after{transform:rotate(0)}
+[aria-expanded=true] .toggle{color:#294e38}
+.panel{animation:appear .29s var(--ease)}
+.panel h3{font-size:clamp(2rem,2.7vw,2.6rem);letter-spacing:-.025em;line-height:1.12;max-width:26ch;text-wrap:pretty}
+.track{position:relative;margin-top:32px;display:grid;gap:26px;border-left:1px solid #9ea897;margin-left:5px}
+.track div{position:relative;padding:0 0 0 30px}
+.track div::before{content:"";position:absolute;width:9px;height:9px;left:-6px;top:6px;transform:rotate(45deg);border:1px solid #365541;background:var(--paper);box-shadow:0 0 0 5px var(--paper)}
+.track div:last-child::before{background:#365541;z-index:1}
+.track div:last-child::after{content:"";position:absolute;background:var(--paper);width:3px;top:13px;left:-2px;bottom:0}
+.track dt{color:var(--ink);font-weight:700;margin-bottom:7px}
+.track dd{color:#37463d}
+.scope{margin-top:42px;display:grid;grid-template-columns:42% 46%;align-items:baseline;justify-content:space-between;color:var(--quiet)}
+.scope h3{font-size:1.78rem;letter-spacing:-.01em;font-style:italic}
+.scope p{font-size:1rem}
+.profile{background:#e8e9df;padding-block:var(--space)}
+.profile-grid{align-items:center}
+.study{position:relative;padding:0 5% 7% 0}
+.office{width:100%}
+.book{position:absolute;right:-8%;width:36%;bottom:0;transform:rotate(8deg);filter:drop-shadow(5px 14px 12px #20251442)}
+.bio h2{margin-bottom:24px}
+.voice{font:italic clamp(1.8rem,2.22vw,2.1rem)/1.16 var(--serif);letter-spacing:-.018em;color:var(--ink)}
+.bio>p+p{margin-top:18px}
+details{margin-top:30px;border-block:1px solid #a4afa0}
+summary{display:flex;align-items:center;gap:18px;justify-content:space-between;min-height:74px;padding:12px 4px 12px 0;list-style:none;color:var(--ink);font:400 clamp(1.625rem,2.1vw,2rem)/1.1 var(--serif);letter-spacing:-.03em}
+summary::-webkit-details-marker{display:none}
+.credentials{font-size:1rem;display:grid;gap:19px;padding:6px 0 26px;animation:appear .28s var(--ease)}
+.credentials dt{font-weight:700;margin-bottom:4px}
+.check{display:flex;align-items:flex-start;gap:14px;color:#324b3c;margin-top:22px;font-size:1rem;line-height:1.5}
+.check svg{width:28px;flex-shrink:0;margin-top:2px}
+.check strong{display:block;margin-bottom:3px}
+.process{padding-block:var(--space)}
+.process ol{list-style:none;display:grid;padding:0;grid-template-columns:repeat(3,1fr);margin-top:44px}
+.process li{position:relative;border-top:1px solid #9ba797;padding:36px 12% 0 0}
+.process li:last-child{padding-right:0}
+.process li::before{content:"";position:absolute;left:3px;top:-7px;width:11px;height:11px;background:var(--paper);border:1px solid #304d3c;transform:rotate(45deg);box-shadow:0 0 0 5px var(--paper)}
+.process li:nth-child(2)::before{background:linear-gradient(90deg,#304d3c 50%,var(--paper) 50%)}
+.process li:last-child::before{background:#304d3c}
+.process h3{font-size:clamp(1.9rem,2.4vw,2.35rem);letter-spacing:-.03em;margin-bottom:15px}
+.process p{color:#3e4c43;max-width:36ch}
+.end{position:relative;isolation:isolate;overflow:clip;background:#192f26}
+.contact-grid{padding-block:calc(var(--space) * .93)}
+.end h2{font-size:clamp(3rem,4.65vw,4.4rem);margin:0 0 28px}
+.price{font:400 clamp(2.25rem,3.1vw,3.15rem)/1.14 var(--serif);letter-spacing:-.02em}
+.price span{display:inline-block;font:italic .68em/1.15 var(--serif);letter-spacing:0;color:#e4dfcf;padding-left:.3em}
+.where{margin-block:17px 24px;max-width:37ch}
+.policy{max-width:41ch;color:var(--muted);font-size:1rem}
+.contact-text{max-width:41ch}
+.channels{display:grid;grid-template-columns:1fr 1fr .82fr;gap:13px;margin:27px 0 15px;max-width:520px}
+.channel,.channel.primary{display:flex;justify-content:center;gap:10px;align-items:center;font-size:1rem;min-height:58px;line-height:1;padding:0 10px}
+.channel:not(.primary){border:1px solid #c8d1c3a8}
+.channel svg{width:21px}
+.note{color:var(--muted);font-size:.9375rem}
+.colophon{border-top:1px solid #ffffff3b;display:flex;justify-content:space-between;align-items:center;padding-block:24px;color:var(--muted);gap:20px;font-size:.875rem}
+.footer-name{display:flex;align-items:center;gap:22px}
+.footer-name img{width:44px}
+.colophon>a{text-decoration:underline;text-decoration-thickness:1px}
+@media(hover:hover){
+  .brand:hover{opacity:.78}
+  .links a:hover,.colophon>a:hover{color:var(--gold)}
+  .write:hover,.channel:not(.primary):hover{border-color:var(--light);background:#ffffff12}
+  .cta:hover,.channel.primary:hover{background:#ddcfaf}
+  summary:hover,.topic-btn:not([aria-disabled]):hover{color:#74532b}
+  .topic-btn:not([aria-disabled]):hover{background-color:#33472b09}
+}
+@media(min-width:1500px){
+  .intro{grid-template-columns:51% 45%;gap:3%}
+  .bloom{right:-34%;width:67%;bottom:-15%;transform:rotate(2deg)}
+}
+@media(max-width:1220px){
+  .wrap{width:88%}
+  .intro{grid-template-columns:51% 45%}
+  .cta{padding-inline:23px;min-height:58px}
+  .eyebrow{letter-spacing:.085em;gap:12px}
+  .eyebrow::before{width:32px}
+  .topics-row,.profile-grid,.contact-grid,.scope{grid-template-columns:43% 48%}
+  .topic-btn{min-height:82px}
+  .channels{gap:10px}
+  .channel,.channel.primary{gap:8px}
+}
+@media(max-width:1030px){
+  .wrap{width:90%}
+  .intro{padding-block:44px 54px;gap:3%;grid-template-columns:52% 45%}
+  .mast{min-height:80px}
+  .brand{width:53px}
+  .write{padding:0 15px}
+  .links{gap:22px}
+  h1{font-size:11.9vw}
+  .eyebrow{letter-spacing:.06em;gap:10px}
+  .eyebrow::before{width:25px}
+  .lead{font-size:1.0625rem;max-width:23em}
+  .booking{gap:17px}
+  .cta{padding:0 18px;font-size:1rem}
+  .quick-cost,.quick-cost span{font-size:.945rem}
+  .autograph{left:-11%}
+  .bloom{width:61%;right:-30%}
+  .topics-row,.profile-grid,.contact-grid,.scope{grid-template-columns:42% 50%}
+  .topic-btn{gap:14px}
+  .topic-btn img{width:42px}
+  .study{align-self:start}
+  .channels{grid-template-columns:1fr 1fr .75fr}
+  .channel,.channel.primary{font-size:.9375rem;gap:6px}
+  .process li{padding-right:8%}
+}
+@media(max-width:880px){
+  body{font-size:1rem}
+  .mast{gap:24px;min-height:74px}
+  .links{position:absolute;top:100%;left:-6%;right:-6%;padding:15px 6% 26px;background:var(--green);box-shadow:0 16px 25px #0b130f2b;display:none;z-index:5}
+  .links.visible{display:block;animation:appear .26s var(--ease)}
+  .links a{font:400 1.875rem/1.2 var(--serif);padding:12px 0;border-bottom:1px solid #ffffff24}
+  .links .nav-contact{display:flex}
+  .write{margin-left:auto;border:0;padding:0}
+  .burger{display:grid;place-items:center;width:44px;height:44px;margin-right:-7px}
+  .burger span{position:relative;display:block;width:30px;height:11px}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;right:0;top:0;height:1.4px;background:var(--light);transition:transform .26s var(--ease)}
+  .burger span::after{top:auto;bottom:0}
+  .burger[aria-expanded=true] span::after{transform:translateY(-4.8px) rotate(-45deg)}
+  .burger[aria-expanded=true] span::before{transform:translateY(4.8px) rotate(45deg)}
+  .booking{flex-wrap:wrap;gap:15px}
+  .quick-cost{display:block}
+  .quick-cost span{display:block}
+  .quick-cost i{display:none}
+  .eyebrow::before{display:none}
+  .eyebrow{letter-spacing:.036em}
+  .lead{max-width:21em}
+  .autograph{left:-6%;width:54%}
+  .bloom{bottom:-13%}
+  h2{font-size:3rem}
+  .topic-btn{min-height:77px;gap:10px}
+  .topic-btn img{width:38px}
+  .topic-btn .toggle{width:11px;height:11px}
+  .track div{padding-left:20px}
+  .channels{grid-template-columns:1fr 1fr}
+  .channels .primary{grid-column:1/-1}
+  .process h3{font-size:1.75rem}
+  .price span{display:block;padding:0}
+  .voice{font-size:1.65rem}
+  .bio h2{margin-bottom:18px}
+  .profile-grid{grid-template-columns:41% 52%}
+}
+@media(max-width:740px){
+  :root{--space:62px}
+  .wrap{width:min(calc(100% - 44px),530px)}
+  .mast{min-height:67px;gap:21px}
+  .write{font-size:.9rem;gap:9px}
+  .write svg{width:17px}
+  .brand{width:45px}
+  .intro{display:flex;flex-direction:column;gap:0;padding-block:24px 40px;text-align:center}
+  .hero-art{order:-1;width:min(82%,325px)}
+  .autograph{bottom:5.5%;left:-10%;width:54%}
+  .bloom{bottom:-4%;right:-26%;width:58%}
+  .intro-info{margin-top:29px;width:100%}
+  .eyebrow{justify-content:center;font-size:.875rem;letter-spacing:.035em;gap:11px;line-height:1.35}
+  h1{font-size:clamp(3rem,16.2vw,5.7rem);letter-spacing:-.046em;line-height:.94;margin:.16em 0 .27em}
+  h1 span{display:inline}
+  .lead{font-size:1rem;line-height:1.48;max-width:27em;margin:auto;text-wrap:balance}
+  .booking{margin-top:21px;gap:0;flex-direction:column-reverse}
+  .quick-cost,.quick-cost span{font-size:1rem;display:inline;color:var(--light)}
+  .quick-cost i{display:inline;font-style:normal;color:#bac6b9;margin-inline:5px}
+  .cta{margin-top:18px;width:100%;max-width:380px;min-height:55px}
+  h2{font-size:clamp(2.8rem,11.9vw,3.65rem)}
+  .topics-row,.profile-grid,.contact-grid,.scope{display:block}
+  .topic-nav h2{margin-bottom:28px}
+  .topic-btn{min-height:77px;gap:16px;font-size:clamp(1.65rem,7.4vw,2rem);padding-right:3px}
+  .topic-btn img{width:42px}
+  .topic-btn .toggle{width:18px;height:18px}
+  .panel{padding:3px 0 29px}
+  .panel h3{font-size:1.835rem;line-height:1.09;max-width:30ch}
+  .track{gap:17px;margin-top:23px}
+  .track div{padding-left:22px}
+  .track dt{margin-bottom:5px}
+  .scope{margin-top:26px}
+  .scope h3{margin-bottom:10px}
+  .profile-grid{display:flex;flex-direction:column;gap:32px}
+  .study{padding:0 10% 6.5% 0;width:97%;max-width:400px;margin-inline:auto}
+  .book{right:0;width:34%}
+  .voice{font-size:1.75rem}
+  .bio>p+p{margin-top:15px}
+  summary{min-height:68px}
+  .check{font-size:1rem}
+  .process ol{grid-template-columns:1fr;margin-top:34px}
+  .process li{padding:0 0 30px 25px;border:0;border-left:1px solid #9ba797;margin-left:6px}
+  .process li:last-child{padding-bottom:0;border:0}
+  .process li::before{left:-7px;top:8px}
+  .process h3{font-size:1.9rem;margin-bottom:9px}
+  .process p{max-width:46ch}
+  .contact-grid{padding-block:54px 42px}
+  .end h2{font-size:clamp(2.8rem,11.9vw,3.6rem);margin-bottom:19px}
+  .price{font-size:2.23rem}
+  .price span{display:inline-block;padding:0 0 0 .25em}
+  .where{margin-block:14px 18px}
+  #contacts{margin-top:34px;padding-top:35px;border-top:1px solid #ffffff3b}
+  .channels{max-width:none;margin-block:24px 14px}
+  .channel,.channel.primary{min-height:54px;font-size:1rem;gap:10px}
+  .colophon{gap:8px;align-items:center;padding-block:20px}
+  .footer-name{gap:13px;line-height:1.55}
+  .footer-name img{width:38px}
+  .footer-name .legal{display:block}
+  .legal i{display:none}
+}
+@media(max-width:740px) and (max-height:775px){
+  .mast{min-height:60px}
+  .intro{padding-block:16px 25px}
+  .hero-art{width:min(76%,max(205px,32vh),275px)}
+  .intro-info{margin-top:20px}
+  .booking{margin-top:14px}
+  .cta{margin-top:13px;min-height:52px}
+}
+@media(max-width:370px){
+  .wrap{width:calc(100% - 36px)}
+  .eyebrow{letter-spacing:0;gap:7px;text-transform:none}
+  .topic-btn{gap:10px}
+  .topic-btn img{width:34px}
+  .price span{display:block;padding:4px 0 0}
+}
+@media(min-width:741px) and (max-width:795px){
+  .eyebrow{letter-spacing:0}
+  .cta{padding-inline:13px}
+  .booking{gap:12px}
+  .topic-btn{font-size:1.58rem}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="plane" viewBox="0 0 24 24">
+    <path d="M21.6 3.7 18 20c-.18.9-.65 1-1.34.52L11 16.3l-3.14 2.88.1-5.4 9.64-6.97-12 6.2-3.33-1.15c-.81-.28-.8-.78.1-1.15L20.6 3.1c.63-.25 1.15-.02 1 .6Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" fill="none"/>
+  </symbol>
+</svg>
+<main>
+  <section class="cover dark" id="top" aria-labelledby="name">
+    <header class="mast wrap">
+      <a class="brand" href="#top" aria-label="Вера Ланская, в начало"><img src="assets/monogram.svg" width="78" height="67" alt=""></a>
+      <nav id="menu" class="links" aria-label="Навигация по странице">
+        <a href="#practice">С чем приходят</a>
+        <a href="#about">Обо мне</a>
+        <a href="#process">Как я работаю</a>
+        <a href="#price">Стоимость</a>
+        <a href="#contacts" class="nav-contact">Контакты</a>
+      </nav>
+      <a class="write" href="#contacts"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#plane"/></svg>Написать мне</a>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span></span></button>
+    </header>
+    <div class="wrap intro">
+      <div class="intro-info">
+        <p class="eyebrow">Частный психолог <span aria-hidden="true"></span> Москва и&nbsp;онлайн</p>
+        <h1 id="name">Вера <span>Ланская</span></h1>
+        <p class="lead">Помогаю женщинам, которые привыкли всё решать сами, просить о&nbsp;поддержке и&nbsp;говорить «нет» без&nbsp;чувства вины.</p>
+        <div class="booking">
+          <a class="cta" href="#contacts">Записаться на&nbsp;встречу</a>
+          <p class="quick-cost">20&nbsp;000&nbsp;₽ <span><i>/&nbsp;</i> 60&nbsp;минут</span></p>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img class="portrait" src="assets/vera.webp" width="1122" height="1402" fetchpriority="high" alt="Вера Ланская">
+        <img class="bloom" src="assets/magnolia.webp" alt="" width="860" height="834">
+        <img class="autograph" src="assets/signature.svg" alt="" width="383" height="145">
+      </figure>
+    </div>
+  </section>
+
+  <section class="topics wrap" id="practice" aria-labelledby="topics-title">
+    <div class="topics-row">
+      <div class="topic-nav">
+        <h2 id="topics-title">С чем приходят</h2>
+        <div id="topics-list">
+          <div class="topic">
+            <button type="button" class="topic-btn" aria-expanded="true" aria-controls="worth" id="open-worth">
+              <img src="assets/worth.svg" alt="" width="50" height="50"><span class="topic-name">Самоценность</span><span class="toggle"></span>
+            </button>
+            <div class="panel" id="worth" role="region" aria-labelledby="open-worth">
+              <h3>Похвалы хватает на&nbsp;вечер. Одно замечание вы&nbsp;помните неделями.</h3>
+              <dl class="track">
+                <div><dt>Почему так происходит</dt>
+                  <dd>Успех вы&nbsp;приписываете сильной команде, а&nbsp;за&nbsp;ошибку отвечаете одна. При таком подсчёте вы&nbsp;всегда остаётесь перед собой в&nbsp;долгу.</dd></div>
+                <div><dt>Что делаем на&nbsp;встречах</dt>
+                  <dd>Берём последний проект. Отделяем ваш вклад от&nbsp;чужого и&nbsp;выясняем, по&nbsp;каким признакам вы&nbsp;сами готовы признать работу хорошей.</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="topic">
+            <button type="button" class="topic-btn" aria-expanded="true" aria-controls="couple" id="open-couple">
+              <img src="assets/together.svg" alt="" width="50" height="50"><span class="topic-name">Отношения</span><span class="toggle"></span>
+            </button>
+            <div class="panel" id="couple" role="region" aria-labelledby="open-couple">
+              <h3>Вы&nbsp;устали решать за&nbsp;двоих. И&nbsp;всё же отпуск снова организовали сами.</h3>
+              <dl class="track">
+                <div><dt>Почему так происходит</dt>
+                  <dd>Договориться дольше, чем сделать самой. Каждый раз вы&nbsp;экономите время, а&nbsp;партнёр привыкает, что решение уже принято.</dd></div>
+                <div><dt>Что делаем на&nbsp;встречах</dt>
+                  <dd>Разбираем, в&nbsp;какой момент вы&nbsp;берёте дело на&nbsp;себя. Репетируем разговор о&nbsp;том, кто и&nbsp;за&nbsp;что отвечает от&nbsp;начала до&nbsp;конца.</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="topic">
+            <button type="button" class="topic-btn" aria-expanded="true" aria-controls="bounds" id="open-bounds">
+              <img src="assets/bounds.svg" alt="" width="50" height="50"><span class="topic-name">Личные границы</span><span class="toggle"></span>
+            </button>
+            <div class="panel" id="bounds" role="region" aria-labelledby="open-bounds">
+              <h3>Вы&nbsp;уже согласились помочь, хотя хотели оставить субботу себе.</h3>
+              <dl class="track">
+                <div><dt>Почему так происходит</dt>
+                  <dd>Согласиться&nbsp;— быстрый способ избежать чужого недовольства. Злость приходит позже, когда приходится отменять свои планы.</dd></div>
+                <div><dt>Что делаем на&nbsp;встречах</dt>
+                  <dd>Учимся брать паузу перед ответом. Подбираем слова для отказа и&nbsp;пробуем выдержать чужое разочарование, не&nbsp;меняя решения из&nbsp;чувства вины.</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="topic">
+            <button type="button" class="topic-btn" aria-expanded="true" aria-controls="status" id="open-status">
+              <img src="assets/status.svg" alt="" width="50" height="50"><span class="topic-name">Успех и&nbsp;статус</span><span class="toggle"></span>
+            </button>
+            <div class="panel" id="status" role="region" aria-labelledby="open-status">
+              <h3>Вы&nbsp;давно хотите уйти с&nbsp;этой должности. Как объяснить это тем, кто вами гордится?</h3>
+              <dl class="track">
+                <div><dt>Почему так происходит</dt>
+                  <dd>За&nbsp;годы работы должность стала частью вашего имени. Вместе с&nbsp;ней страшно потерять привычный круг общения и&nbsp;уважение близких.</dd></div>
+                <div><dt>Что делаем на&nbsp;встречах</dt>
+                  <dd>Отделяем финансовые последствия от&nbsp;предположений о&nbsp;чужой реакции. Ищем способ проверить, подойдёт ли&nbsp;вам другой ритм, пока решение ещё можно изменить.</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="topic-view" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <div class="scope">
+      <h3>С чем не&nbsp;работаю</h3>
+      <p>Не&nbsp;веду парные и&nbsp;детские консультации. Я&nbsp;психолог. Не&nbsp;ставлю медицинских диагнозов и&nbsp;не&nbsp;назначаю препараты.</p>
+    </div>
+  </section>
+
+  <section class="profile" id="about" aria-labelledby="about-title">
+    <div class="wrap profile-grid">
+      <figure class="study">
+        <img src="assets/study.webp" width="1000" height="1250" loading="lazy" class="office" alt="Вера за рабочим столом в московском кабинете">
+        <img src="assets/book.webp" width="540" height="767" loading="lazy" class="book" alt="Книга Веры Ланской «Право передумать»">
+      </figure>
+      <div class="bio">
+        <h2 id="about-title">Обо мне</h2>
+        <p class="voice">Я&nbsp;часто встречаю женщин, которые точно знают, что нужно их&nbsp;компании, партнёру, детям. О&nbsp;себе им&nbsp;приходится подумать.</p>
+        <p>С&nbsp;2011&nbsp;года я&nbsp;веду частную практику в&nbsp;Москве. Работаю в&nbsp;гештальт-подходе. На&nbsp;встречах я&nbsp;обращаю внимание даже на&nbsp;то, как вы&nbsp;со&nbsp;мной соглашаетесь. Иногда именно здесь проще всего впервые возразить.</p>
+        <p>Моя книга «Право передумать»&nbsp;— о&nbsp;том, как пересмотреть решение, которым так гордятся ваши близкие. В&nbsp;деловой прессе пишу о&nbsp;том, почему бывает неловко за&nbsp;свой высокий доход. В&nbsp;бизнес-клубах читаю лекцию «Деньги и&nbsp;власть в&nbsp;паре».</p>
+        <details>
+          <summary>Образование и&nbsp;опыт<span class="toggle" aria-hidden="true"></span></summary>
+          <dl class="credentials">
+            <div><dt>Высшее образование · 2007</dt>
+              <dd>Окончила факультет психологии МГУ имени М.&nbsp;В.&nbsp;Ломоносова по&nbsp;специальности «Психология».</dd></div>
+            <div><dt>Подготовка в&nbsp;методе · 2008–2012</dt>
+              <dd>Прошла две ступени программы Московского гештальт-института, включая курс «Теория и&nbsp;практика гештальт-терапии». Первых клиентов принимала под супервизией.</dd></div>
+            <div><dt>Супервизия и&nbsp;личная терапия</dt>
+              <dd>Дважды в&nbsp;месяц разбираю свою работу с&nbsp;супервизором, без имён и&nbsp;узнаваемых деталей. Сама регулярно прохожу личную терапию.</dd></div>
+          </dl>
+        </details>
+        <aside class="check">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 28H4V3h16l6 6v5m-7-11v7h7M9 10h5m-5 5h9M9 20h5"/><circle cx="23" cy="23" r="7.5"/><path d="m19.8 23 2.2 2 4-4.2"/>
+          </svg>
+          <p><strong>Как проверить диплом в&nbsp;ФИС&nbsp;ФРДО</strong>На&nbsp;сайте Рособрнадзора выберите «Высшее образование» и&nbsp;введите данные диплома. Пришлю их&nbsp;по&nbsp;запросу до&nbsp;первой встречи.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="process wrap" id="process" aria-labelledby="process-title">
+    <h2 id="process-title">Как я работаю</h2>
+    <ol>
+      <li>
+        <h3>Первая встреча</h3>
+        <p>Начинаем с&nbsp;диагностической встречи. Я&nbsp;расспрошу о&nbsp;недавней ситуации и&nbsp;помогу определить, что именно вы&nbsp;хотите изменить. Потом вы&nbsp;решите, продолжать&nbsp;ли.</p>
+      </li>
+      <li>
+        <h3>Раз в&nbsp;неделю</h3>
+        <p>Находим момент, когда вы&nbsp;по&nbsp;привычке уступаете. Пробуем другой ответ в&nbsp;кабинете. Вы&nbsp;выбираете, в&nbsp;каком разговоре за&nbsp;неделю хотите его проверить.</p>
+      </li>
+      <li>
+        <h3>Каждая пятая встреча</h3>
+        <p>Сверяемся с&nbsp;целью. Удалось&nbsp;ли отказать? Долго&nbsp;ли вы&nbsp;потом мысленно оправдывались? По&nbsp;вашим примерам решаем, что менять в&nbsp;работе и&nbsp;когда её&nbsp;завершить.</p>
+      </li>
+    </ol>
+  </section>
+</main>
+<footer class="dark end">
+  <div class="wrap contact-grid">
+    <section id="price" aria-labelledby="price-title">
+      <h2 id="price-title">Стоимость</h2>
+      <p class="price">20&nbsp;000&nbsp;₽ <span>за&nbsp;60&nbsp;минут</span></p>
+      <p class="where">В&nbsp;кабинете на&nbsp;Патриарших прудах в&nbsp;центре Москвы или онлайн. Первая и&nbsp;последующие встречи стоят одинаково.</p>
+      <p class="policy">Бесплатная отмена или перенос&nbsp;— не&nbsp;позднее чем за&nbsp;24&nbsp;часа до&nbsp;начала. Если осталось меньше суток, встреча оплачивается полностью.</p>
+    </section>
+    <section id="contacts" aria-labelledby="contact-title">
+      <h2 id="contact-title">Запись на&nbsp;встречу</h2>
+      <p class="contact-text">Сейчас я&nbsp;записываю в&nbsp;лист ожидания. Напишите, когда вам удобно встречаться и&nbsp;что вы&nbsp;предпочитаете&nbsp;— кабинет или онлайн. Я&nbsp;свяжусь с&nbsp;вами, как только освободится время.</p>
+      <div class="channels">
+        <a class="channel primary" role="link" tabindex="0"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#plane"/></svg>Telegram</a>
+        <a class="channel" role="link" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.45" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg>Почта</a>
+        <a class="channel" role="link" tabindex="0">b17.ru</a>
+      </div>
+      <p class="note">Можно написать без&nbsp;звонка</p>
+    </section>
+  </div>
+  <div class="wrap colophon">
+    <div class="footer-name">
+      <img width="78" height="67" src="assets/monogram.svg" alt="">
+      <p>© Вера Ланская <span class="legal"><i>·&nbsp;</i> Самозанятая</span></p>
+    </div>
+    <a href="#top">Наверх</a>
+  </div>
+</footer>
+<script>
+(() => {
+  const mast = document.querySelector('.mast');
+  const menu = document.getElementById('menu');
+  const trigger = mast.querySelector('.burger');
+  function showMenu(open) {
+    trigger.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('visible', open);
+  }
+  trigger.addEventListener('click', () => {
+    const open = !menu.classList.contains('visible');
+    showMenu(open);
+    if (open && trigger.matches(':focus-visible')) menu.querySelector('a').focus({preventScroll:true});
+  });
+  document.addEventListener('click', event => {
+    if (menu.classList.contains('visible') && !trigger.contains(event.target)) showMenu(false);
+  });
+  mast.addEventListener('focusout', event => {
+    if (event.relatedTarget && !mast.contains(event.relatedTarget)) showMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.classList.contains('visible')) {
+      showMenu(false);
+      trigger.focus();
+    }
+  });
+  window.matchMedia('(max-width:880px)').addEventListener('change', () => showMenu(false));
+
+  const desktop = window.matchMedia('(min-width:741px)');
+  const view = document.getElementById('topic-view');
+  const topics = Array.from(document.querySelectorAll('.topic'), row => ({
+    row, button: row.querySelector('.topic-btn'), panel: row.querySelector('.panel')
+  }));
+  let selection = 0;
+  function selectTopic(index) {
+    selection = index;
+    topics.forEach(({button, panel}, i) => {
+      const selected = i === index;
+      button.setAttribute('aria-expanded', String(selected));
+      if (desktop.matches && selected) button.setAttribute('aria-disabled', 'true');
+      else button.removeAttribute('aria-disabled');
+      panel.hidden = !selected;
+    });
+  }
+  function layoutTopics() {
+    topics.forEach(({row, panel}) => (desktop.matches ? view : row).append(panel));
+    selectTopic(Math.max(0, selection));
+  }
+  topics.forEach(({button}, i) => {
+    button.addEventListener('click', () => {
+      if (desktop.matches && i === selection) return;
+      selectTopic(i === selection ? -1 : i);
+      if (!desktop.matches && button.getBoundingClientRect().top < 0) {
+        button.scrollIntoView({block:'start', behavior:'smooth'});
+      }
+    });
+  });
+  layoutTopics();
+  desktop.addEventListener('change', layoutTopics);
+})();
+</script>
+</body>
+</html>
