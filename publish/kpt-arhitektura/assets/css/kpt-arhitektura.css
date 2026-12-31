@@ -197,15 +197,14 @@ header {
 }
 
 header nav.wrap {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  justify-content: center;
   align-items: center;
-  min-height: 96px;
+  min-height: 80px;
 }
 
 .nav-group,
 .nav-group a,
-.brand,
 .quick,
 .menu {
   align-items: center;
@@ -213,11 +212,7 @@ header nav.wrap {
 }
 
 .nav-group {
-  gap: clamp(22px, 2.35vw, 38px);
-}
-
-.nav-group:last-of-type {
-  justify-content: flex-end;
+  gap: clamp(32px, 4vw, 64px);
 }
 
 header a,
@@ -239,7 +234,7 @@ header button {
   width: 1px;
   height: 14px;
   position: absolute;
-  left: clamp(-19px, -1.18vw, -11px);
+  left: clamp(-32px, -2vw, -16px);
   background: var(--line);
 }
 
@@ -247,16 +242,6 @@ header .ico {
   width: 16px;
   height: 16px;
   stroke-width: 1.8;
-}
-
-.brand {
-  justify-content: center;
-  width: 104px;
-}
-
-.brand img {
-  width: 91px;
-  height: auto;
 }
 
 .quick,
@@ -504,18 +489,30 @@ h1 {
   gap: 7%;
 }
 
+.stories {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 16px 0 36px;
+}
+
 .case {
+  --inset: clamp(24px, 3vw, 44px);
+  gap: 0;
   align-items: center;
-  padding: 46px 0;
+  background: #fff;
+  padding: var(--inset);
   animation: appear 0.23s ease-out;
 }
 
-.case + .case {
-  border-top: 1px solid var(--line);
-}
-
-.tabs:not([hidden]) + .stories .case {
-  border-top: none;
+@media (min-width: 761px) {
+  .case > :first-child {
+    padding-right: var(--inset);
+  }
+  .explain {
+    padding-left: var(--inset);
+    border-left: 1px solid var(--line);
+  }
 }
 
 .case-title {
@@ -735,7 +732,8 @@ dd,
 
 .bio blockquote {
   margin-top: 23px;
-  font: 400 var(--size-note)/1.18 var(--hand);
+  font: 400 calc(var(--size-note) - 2px)/1.18 var(--hand);
+  letter-spacing: -0.018em;
 }
 
 .bio blockquote span {
@@ -884,11 +882,6 @@ dt {
   margin: 22px 0;
 }
 
-#contacts .demo-note {
-  font-size: var(--size-small);
-  color: #f1d9b7;
-}
-
 .links {
   list-style: none;
   margin-top: 12px;
@@ -928,7 +921,7 @@ dt {
 
 .bottom {
   border-top: 1px solid #73798a;
-  padding-block: 22px 10px;
+  padding-block: 18px;
   gap: 22px;
   color: #e4e6ee;
   font-size: var(--size-small);
@@ -939,19 +932,6 @@ dt {
   margin-left: auto;
   gap: 10px;
   min-height: 44px;
-}
-
-.bottom-demo {
-  max-width: none;
-  padding-bottom: 24px;
-  font-size: var(--size-small);
-  color: #c7cbd8;
-}
-
-.bottom-demo a {
-  color: #f1d9b7;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 @keyframes appear {
@@ -976,8 +956,7 @@ dt {
     background: #ffffff;
     border-color: var(--navy);
   }
-  .bottom a:hover,
-  .bottom-demo a:hover {
+  .bottom a:hover {
     color: #f5ddbd;
   }
 }
@@ -991,9 +970,6 @@ dt {
   }
   header nav.wrap {
     min-height: 74px;
-  }
-  .brand img {
-    width: 78px;
   }
   .opening {
     padding-bottom: 36px;
@@ -1050,9 +1026,6 @@ dt {
     width: 26px;
     height: 26px;
   }
-  .case {
-    gap: 5%;
-  }
   .steps {
     gap: 3%;
   }
@@ -1070,12 +1043,6 @@ dt {
     --size-note: 28px;
     --size-section: 35px;
     --size-display: 6vw;
-  }
-  header nav.wrap {
-    min-height: 80px;
-  }
-  .brand img {
-    width: 75px;
   }
   header a {
     font-size: var(--size-small);
@@ -1155,18 +1122,10 @@ dt {
   }
   header nav.wrap {
     min-height: 68px;
-    grid-template-columns: 1fr auto 1fr;
+    justify-content: space-between;
   }
   .nav-group {
     display: none;
-  }
-  .brand {
-    width: 80px;
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .brand img {
-    width: 67px;
   }
   .menu,
   .quick {
@@ -1175,14 +1134,8 @@ dt {
     font-size: var(--size-small);
     letter-spacing: 0.07em;
   }
-  .menu {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: start;
-  }
   .quick {
-    grid-column: 3;
-    justify-self: end;
+    margin-left: auto;
   }
   .menu i {
     display: block;
@@ -1305,9 +1258,18 @@ dt {
   .contact {
     grid-template-columns: minmax(0, 1fr);
   }
+  .stories {
+    gap: 12px;
+    margin: 12px 0 24px;
+  }
   .case {
-    gap: 26px;
-    padding: 28px 0;
+    --inset: clamp(16px, 5vw, 28px);
+    gap: 24px;
+    padding-block: 26px 18px;
+  }
+  .explain {
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
   }
 
   .label {
@@ -1399,7 +1361,7 @@ dt {
   .bottom {
     display: grid;
     grid-template-columns: 1fr auto;
-    padding: 18px 0 10px;
+    padding: 18px 0;
     gap: 5px;
   }
   .bottom a {
@@ -1436,7 +1398,7 @@ dt {
   }
 }
 
-@media (min-width: 761px) and (max-width: 960px), (max-width: 520px) {
+@media (min-width: 761px) and (max-width: 1024px), (max-width: 560px) {
   .loop {
     grid-template-columns: minmax(0, 1fr);
     margin-top: 22px;
