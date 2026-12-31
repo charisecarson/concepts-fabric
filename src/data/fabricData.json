@@ -1906,7 +1906,7 @@
     {
       "path": "publish/kpt-arhitektura/assets/css/kpt-arhitektura.css",
       "folder": "publish",
-      "size": 20312
+      "size": 24059
     },
     {
       "path": "publish/kpt-arhitektura/assets/fonts/Caveat-Regular.woff",
@@ -1934,14 +1934,14 @@
       "size": 43888
     },
     {
-      "path": "publish/kpt-arhitektura/assets/img/initials.svg",
-      "folder": "publish",
-      "size": 445
-    },
-    {
       "path": "publish/kpt-arhitektura/assets/img/marina.webp",
       "folder": "publish",
       "size": 132504
+    },
+    {
+      "path": "publish/kpt-arhitektura/assets/img/notes.webp",
+      "folder": "publish",
+      "size": 119824
     },
     {
       "path": "publish/kpt-arhitektura/assets/img/return.svg",
@@ -1956,22 +1956,22 @@
     {
       "path": "publish/kpt-arhitektura/assets/js/kpt-arhitektura.js",
       "folder": "publish",
-      "size": 3103
+      "size": 3885
     },
     {
       "path": "publish/kpt-arhitektura/cover-1600x1000.webp",
       "folder": "publish",
-      "size": 92944
+      "size": 98188
     },
     {
       "path": "publish/kpt-arhitektura/kpt-arhitektura.html",
       "folder": "publish",
-      "size": 20275
+      "size": 30259
     },
     {
       "path": "publish/kpt-arhitektura/page-copy.md",
       "folder": "publish",
-      "size": 8246
+      "size": 8587
     },
     {
       "path": "shared/fonts/README.md",
@@ -3782,7 +3782,7 @@
       "stage": "07 · Готов в publish/kpt-arhitektura/",
       "updatedAt": "2026-12-30",
       "location": "publish/kpt-arhitektura/",
-      "notes": "Собран под выкладку на хостинг: kpt-arhitektura.html + раздельные assets/ + cover-1600x1000.webp + page-copy.md. Персонаж обновлён на Марину Савину с монограммой МС."
+      "notes": "Пересобран под выкладку на хостинг: kpt-arhitektura.html + раздельные assets/ (включая notes.webp) + cover-1600x1000.webp + page-copy.md. Без логотипа в шапке, с живой связкой 4 ситуаций и планов."
     },
     {
       "id": "c-mini-top-06",

@@ -588,17 +588,6 @@ h1::after {
   aspect-ratio: 1/1.07;
 }
 
-.about-image::after {
-  content: "";
-  position: absolute;
-  width: 6.5rem;
-  aspect-ratio: 1;
-  right: -2.55rem;
-  top: 8%;
-  background: url("../img/sun.svg") center/contain;
-  transform: rotate(15deg);
-}
-
 .bio-text h2 {
   margin-bottom: 1.5rem;
 }
@@ -988,10 +977,6 @@ nav a:active, .brand:active, .text-link:active, button:active, summary:active {
   .about-image img {
     aspect-ratio: 4/5;
   }
-  .about-image::after {
-    width: 5rem;
-    right: -2rem;
-  }
   .final {
     grid-template-columns: 34% 26% 34%;
     gap: 3%;
@@ -1130,10 +1115,6 @@ nav a:active, .brand:active, .text-link:active, button:active, summary:active {
   .about-image img {
     aspect-ratio: 3/4;
     object-position: 40% center;
-  }
-  .about-image::after {
-    width: 4rem;
-    right: -1.6rem;
   }
   .steps h3 {
     font-size: 1.23rem;
@@ -1358,11 +1339,6 @@ nav a:active, .brand:active, .text-link:active, button:active, summary:active {
   .about-image img {
     aspect-ratio: 1.21;
     object-position: center 43%;
-  }
-  .about-image::after {
-    right: -1.15rem;
-    width: 4.25rem;
-    top: 12%;
   }
   .bio-text > p + p {
     margin-top: -.64rem;
