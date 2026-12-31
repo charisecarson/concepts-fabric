@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<title>Андрей Воронцов — бизнес-психолог и коуч | Москва и онлайн</title>
+<meta name="description" content="Индивидуальные встречи для руководителей и основателей компаний. Выгорание, сложные решения, конфликты партнёров, рост команды. Москва и онлайн.">
+<style>
+@font-face{font-family:Cormorant;src:url("assets/serif.woff") format("woff");font-display:swap}
+@font-face{font-family:Manrope;src:url("assets/sans.woff") format("woff");font-display:swap}
+@font-face{font-family:Manrope;src:url("assets/bold.woff") format("woff");font-weight:700;font-display:swap}
+:root{
+  --paper:#f7f4ee;
+  --ink:#1d1c19;
+  --copy:#383733;
+  --soft:#5d5a54;
+  --red:#c82f12;
+  --hot:#db3618;
+  --tint:#ebe8e0;
+  --rule:#c5c1b9;
+  --display:Cormorant,"Times New Roman",serif;
+  --ease:210ms cubic-bezier(.24,.73,.31,1);
+  --space:clamp(3.5rem,5.1vw,4.75rem);
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,figure,ol,ul,dl,dd{margin:0}
+body{
+  background:var(--paper) url("assets/paper.svg");color:var(--ink);
+  font:1.0625rem/1.55 Manrope,sans-serif;letter-spacing:-.017em;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:#efc3b2;color:#231b14}
+button,a,summary{
+  font:inherit;color:inherit;letter-spacing:inherit;
+  -webkit-tap-highlight-color:transparent;cursor:pointer;
+  transition:color var(--ease),background-color var(--ease),border-color var(--ease),outline-color var(--ease),opacity var(--ease)
+}
+button{border:0;background:none;padding:0;text-align:left}
+a{text-decoration:none}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+a:active,summary:active,button:active{color:#98301a}
+img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+section,footer{scroll-margin-top:1rem}
+.wrap{width:88%;max-width:76rem;margin-inline:auto}
+h1,h2,.serif{font-family:var(--display);font-weight:400;line-height:.98;letter-spacing:-.029em;-webkit-text-stroke:.009em}
+h2{font-size:clamp(3.5rem,4.65vw,4.15rem);text-wrap:balance}
+h3,h4{font-weight:700;line-height:1.25;letter-spacing:-.035em}
+h3{font-size:1.4rem}
+p{max-width:67ch;color:var(--copy);text-wrap:pretty}
+.band{padding-block:var(--space)}
+.ico{width:1.18em;flex:none}
+.rule{border-top:1px solid var(--rule)}
+@keyframes appear{from{opacity:.4}to{opacity:1}}
+
+/* Навигация */
+.mast{display:flex;align-items:center;justify-content:space-between;min-height:5.6rem;border-bottom:1px solid var(--rule);position:relative;z-index:2}
+.monogram{display:inline-flex;align-items:baseline;white-space:nowrap;font:2.8rem/1 var(--display);letter-spacing:-.12em;-webkit-text-stroke:.026em;padding:.04em .13em .09em 0}
+.monogram::after{content:"";width:.153em;height:.153em;border-radius:50%;margin-left:.216em;background:var(--hot)}
+.mast nav{display:flex;align-items:center;gap:clamp(1.6rem,3.1vw,2.95rem);font-size:1rem;margin-left:3.3rem}
+.mast nav a{padding:.75rem 0}
+.city{order:1;display:flex;gap:.45rem;align-items:center;font-size:.975rem;white-space:nowrap}
+.city .ico{width:1.18rem}
+.menu{order:2;display:none}
+
+/* Первая полоса */
+.hero{position:relative;display:grid;grid-template-columns:48% 52%;grid-template-rows:auto auto;align-content:center;padding-block:clamp(3.3rem,4.2vw,4rem);border-bottom:1px solid var(--ink)}
+.hero-intro,.hero-copy{position:relative;z-index:1;grid-column:1}
+.hero-intro{align-self:end}
+.hero-copy{align-self:start}
+.eyebrow{font-weight:700;font-size:.875rem;letter-spacing:.135em;text-transform:uppercase;display:flex;align-items:center;gap:1rem;color:var(--ink)}
+.eyebrow::before{content:"";width:2.75rem;height:2px;background:var(--hot)}
+h1{margin:.223em 0 .244em -.035em;font-size:clamp(5.2rem,9.15vw,8rem);line-height:.91;letter-spacing:-.027em}
+h1 span{display:block}
+.lead{font-size:clamp(1.12rem,1.4vw,1.25rem);max-width:26.3em;line-height:1.48;letter-spacing:-.021em}
+.hero-copy{animation:appear .34s ease-out}
+.hero-action{display:flex;align-items:center;gap:clamp(1.3rem,2.2vw,2.1rem);margin-top:2.1rem}
+.cta{
+  display:inline-flex;flex-shrink:0;min-height:3.72rem;justify-content:center;align-items:center;gap:.75rem;
+  padding:.85rem 1.9rem;border-radius:3px;
+  background:var(--red);color:#fff;font-weight:700;font-size:1.0625rem;letter-spacing:-.01em
+}
+.cta:active{background:#8e1d0d;color:white}
+.rate{font-size:1rem;display:flex;align-items:baseline;gap:.62rem;white-space:nowrap}
+.rate strong{font-size:1.25rem;letter-spacing:-.035em}
+.sep{color:var(--soft)}
+.privacy{margin-top:1.43rem;display:flex;align-items:center;gap:.52rem;font-size:.925rem;color:var(--soft)}
+.privacy .ico{width:1.045rem}
+.portrait{
+  position:absolute;right:-1.3%;bottom:0;width:54.1%;aspect-ratio:1254/1226;
+  overflow:hidden;mix-blend-mode:multiply;pointer-events:none
+}
+.portrait img{position:absolute;inset:0 auto auto 0;width:100%;height:auto}
+
+/* Запросы */
+.issues{padding-block:calc(var(--space) * .78) var(--space)}
+.issue-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.issue-heading p{color:var(--soft);font-size:.9375rem}
+.issue-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:2.55rem}
+.issue-toggle{
+  position:relative;display:grid;justify-items:start;align-items:center;grid-template-columns:1fr auto;gap:1.2rem .75rem;
+  padding:0 1.8rem 1.7rem;grid-row:1;align-content:space-between;
+}
+.issue-toggle:first-child{padding-left:0}
+.issue-toggle:nth-of-type(4){padding-right:0}
+.issue-toggle:not(:first-child)::before{content:"";position:absolute;width:1px;left:0;top:3px;bottom:1.8rem;background:var(--rule)}
+.issue-toggle::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--rule);transition:background-color var(--ease)}
+.issue-toggle[aria-expanded="true"]::after{height:2px;background:var(--red)}
+.plot{width:9.7rem;grid-column:1/-1;mix-blend-mode:multiply}
+.topic{font-size:clamp(1.15rem,1.55vw,1.375rem);font-weight:700;letter-spacing:-.035em;line-height:1.26}
+.plus{display:block;position:relative;width:1.28rem;height:1.28rem;flex:none}
+.plus::after,.plus::before{content:"";position:absolute;inset:calc(50% - 1px) 0 auto;background:currentColor;height:2px;transition:transform var(--ease)}
+.plus::after{transform:rotate(90deg)}
+[open] .plus::after,[aria-expanded=true] .plus::after{transform:rotate(0)}
+[aria-expanded=true] .plus,[open] .plus{color:var(--red)}
+.issue-panel{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4%;padding:2rem 0 0;animation:appear var(--ease)}
+.issue-panel h3{font-size:1rem;margin-bottom:.55rem;letter-spacing:-.01em}
+.issue-panel p{font-size:1.03125rem}
+.issue-panel div:last-child h3{color:#ae2a12}
+
+/* Формат и границы работы */
+.choice{background:var(--tint) url("assets/paper.svg")}
+.choice-grid{display:grid;grid-template-columns:5fr 7fr;gap:5%;align-items:start}
+.choice h2{line-height:.98}
+.choice-title p:first-of-type{margin-top:1.25rem;font-size:1.15rem;max-width:21rem}
+.fork{margin-top:2rem;width:9rem}
+.steady{max-width:25em;margin-top:1.65rem;font-size:1rem}
+.option{display:grid;grid-template-columns:30% 1fr;gap:1.25rem}
+.option h3{font-size:1.2rem}
+.option+.option{margin-top:1.55rem;padding-top:1.55rem;border-top:1px solid #bcb8ae}
+.option:last-child h3{color:#a72c15}
+.timeline{list-style:none;display:grid;grid-template-columns:repeat(3, 1fr);padding:0;margin-top:2.7rem}
+.timeline li{display:flex;flex-direction:column}
+.timeline li:not(:last-child) p{padding-right:11%}
+.timeline .step{position:relative;display:flex;align-items:center;gap:1.2rem;font:2.05rem/1 var(--display);font-variant-numeric:lining-nums;letter-spacing:-.012em;color:var(--red);-webkit-text-stroke:.018em}
+.step::after{content:"";flex:1;border-top:1px solid #adaaa2;margin-right:1.2rem}
+li:last-child .step::after{margin-right:0}
+.timeline h3{margin:1.38rem 0 .7rem}
+
+/* Опыт */
+.about{display:grid;grid-template-columns:46% 1fr;gap:7%;align-items:start}
+.cabinet{position:relative;isolation:isolate;margin:1rem 0 1rem 1rem}
+.cabinet::before{content:"";position:absolute;inset:-1rem 1rem 1rem -1rem;background:#d7d4cb;z-index:-1}
+.cabinet::after{content:"";position:absolute;bottom:-1.2rem;right:-1.2rem;width:5.2rem;height:5.2rem;border-radius:50%;border:1px solid var(--hot);background:radial-gradient(circle,var(--hot) 0 .52rem,transparent .55rem)}
+.cabinet img{width:100%;aspect-ratio:1.19;object-fit:cover;object-position:38% center}
+.bio>p{margin-top:1.35rem}
+.cv{margin-top:1.85rem;border-block:1px solid var(--rule)}
+.cv summary{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 0;font-weight:700;gap:1.3rem;font-size:1.13rem}
+.cv dl{padding:0 .5rem 1.45rem 0;animation:appear var(--ease)}
+.cv dt{font-weight:700;font-size:1rem}
+.cv dd{margin-top:.24rem;font-size:1rem;color:var(--copy)}
+.cv dd+dt{margin-top:1.1rem}
+.check{display:flex;align-items:flex-start;gap:.95rem;margin-top:1.65rem}
+.check .ico{width:1.7rem;margin-top:.12rem}
+.check strong{display:block;font-size:1rem;margin-bottom:.25rem}
+.check p{color:var(--soft);font-size:.97rem;max-width:49ch}
+
+/* Условия и связь */
+.prices{display:grid;grid-template-columns:1fr 1fr;margin-top:2.6rem}
+.prices article{padding:0 10% 0 0}
+.prices article+article{border-left:1px solid var(--rule);padding:0 0 0 10%}
+.prices h3{font-size:1.22rem}
+.fee{display:flex;gap:1.1rem;align-items:baseline;flex-wrap:wrap;margin:1.3rem 0 1.2rem;line-height:1.2}
+.fee .serif{font-size:clamp(2.8rem,4vw,3.55rem);font-variant-numeric:lining-nums;letter-spacing:-.043em;white-space:nowrap}
+.fee span:last-child{color:var(--soft);font-size:1rem}
+.cancel{display:flex;align-items:center;gap:.75rem;border-top:1px solid var(--rule);margin-top:2.15rem;padding-top:1.4rem}
+.cancel p{font-size:1rem;max-width:73ch}
+  .prices article p+p{margin-top:.7rem}
+.connect{background:var(--tint) url("assets/paper.svg")}
+.reach{display:grid;grid-template-columns:47% 25% 28%;align-items:center}
+.reach h2{margin-bottom:1.3rem}
+.reach p{max-width:26em}
+.reach-art{width:93%;margin-left:-8%;mix-blend-mode:multiply}
+.links{display:grid;gap:.4rem;justify-items:start;justify-self:end;width:100%;max-width:19rem}
+.links a:not(.cta){display:inline-flex;align-items:center;gap:.7rem;padding:.65rem 0;font-size:1.0625rem}
+.links a span{border-bottom:1px solid #858177;transition:border-color var(--ease)}
+.links .cta{margin-bottom:.5rem;width:100%}
+.links .cta img{width:1.28rem}
+.colophon{border-top:1px solid #bcb8ae;display:flex;align-items:center;justify-content:space-between;gap:1.4rem;padding:1.5rem 0;color:var(--soft);font-size:.875rem}
+.colophon .monogram{font-size:2.25rem;color:var(--ink)}
+.colophon span:last-child{margin-left:auto}
+@media (hover:hover){
+  a:hover,summary:hover,.issue-toggle:hover{color:#af2c16}
+  .links a:hover span{border-color:var(--red)}
+  .cta:hover{background:#a6250e;color:white}
+  .cta:active{background:#881f0c}
+}
+@media (max-width:1240px){
+  .wrap{width:90%}
+  .hero{padding-block:3.35rem}
+  h1{font-size:9.15vw}
+  .lead{font-size:1.11rem;max-width:25em}
+  .hero-action .cta{padding-inline:1.45rem}
+  .issue-toggle{padding-inline:1.25rem}
+  .issue-panel{gap:3%}
+  .option{display:block}
+  .option h3{margin-bottom:.48rem}
+}
+@media (max-width:1050px){
+  .wrap{width:92%}
+  .mast nav{margin-left:0;gap:2vw;font-size:.94rem}
+  .hero{grid-template-columns:50% 50%;padding-block:2.45rem}
+  .hero-action{margin-top:1.65rem;gap:1.2rem}
+  .hero-action .cta{font-size:1rem;min-height:3.5rem;padding:.8rem 1.15rem}
+  .lead{font-size:1.0625rem}
+  .privacy{font-size:.875rem;margin-top:1.1rem}
+  .portrait{width:52.4%}
+  .rate{font-size:.94rem;gap:.42rem}
+  .rate strong{font-size:1.1rem}
+  .choice-grid{grid-template-columns:40% 1fr;gap:4%}
+  .issue-toggle{padding-inline:.95rem;gap:.9rem .35rem}
+  .issue-toggle .plus{width:1rem}
+  .topic{font-size:1.08rem}
+  .about{grid-template-columns:42% 1fr;gap:6%}
+  .cabinet img{aspect-ratio:.84}
+  .reach{grid-template-columns:48% 20% 32%}
+  .reach-art{width:90%;margin:auto}
+}
+@media (max-width:900px){
+  :root{--space:3.3rem}
+  body{font-size:1rem}
+  h2{font-size:clamp(2.75rem,5.9vw,3.25rem)}
+  .menu{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;width:44px;height:44px;margin-right:-.45rem;color:var(--ink)}
+  .menu::before,.menu::after{content:"";width:28px;height:1.5px;background:currentColor;transition:transform var(--ease)}
+  .menu[aria-expanded=true]::before{transform:translateY(4.25px) rotate(45deg)}
+  .menu[aria-expanded=true]::after{transform:translateY(-4.25px) rotate(-45deg)}
+  .mast{min-height:4.6rem}
+  .mast nav{display:none;position:absolute;top:100%;left:0;right:0;padding:.5rem 0 1.05rem;background:var(--paper) url("assets/paper.svg");border-block:1px solid var(--ink);font-size:1.06rem}
+  .mast nav.is-open{display:grid;gap:0;animation:appear var(--ease)}
+  .mast nav a+a{border-top:1px solid var(--rule)}
+  .monogram{font-size:2.35rem}
+  .city{font-size:.915rem}
+  .hero{padding-block:2rem}
+  .lead{font-size:1rem}
+  .rate{flex-direction:column;line-height:1.22;gap:.2rem}
+  .rate .sep{display:none}
+  .eyebrow{gap:.65rem;letter-spacing:.1em}
+  .eyebrow::before{width:2rem}
+  .privacy{letter-spacing:-.03em}
+  .issue-grid{display:block;margin-top:1.7rem;border-top:1px solid var(--rule)}
+  .issue-toggle,.issue-toggle:nth-of-type(n){width:100%;padding:.8rem 0;display:grid;grid-template-columns:6.3rem 1fr auto;gap:1.6rem}
+  .issue-toggle:not(:first-child)::before{display:none}
+  .issue-toggle[aria-expanded=true]::after{height:1px}
+  .issue-toggle .plus{width:1.25rem}
+  .plot{grid-column:auto;width:100%}
+  .topic{font-size:1.2rem}
+  .issue-panel{padding:1.5rem 0;border-bottom:1px solid var(--rule)}
+  .issue-panel p{font-size:1rem}
+  .choice-grid{grid-template-columns:1fr 1.25fr;gap:5%}
+  .choice-title p{font-size:1rem}
+  .timeline h3{font-size:1.23rem}
+  .about{gap:5%}
+  .cabinet img{aspect-ratio:.72}
+  .bio>p{margin-top:1rem}
+  .cv summary{font-size:1rem}
+  .check{gap:.75rem}
+  .prices article{padding-right:7%}
+  .prices article+article{padding-left:7%}
+  .fee{gap:.85rem}
+  .reach{grid-template-columns:55% 40%;gap:5%}
+  .reach-art{display:none}
+}
+@media (max-width:740px){
+  :root{--space:2.8rem}
+  .wrap{width:89.6%}
+  .mast{min-height:4.05rem}
+  .mast nav{left:-5.78%;right:-5.78%;padding-inline:5.78%}
+  .monogram{font-size:2.15rem}
+  .city{font-size:.875rem;gap:.34rem}
+  .city .ico{width:1.02rem}
+  h2{font-size:clamp(2.45rem,11.3vw,3.4rem);line-height:.99}
+  h3{font-size:1.2rem}
+  .hero{display:flex;flex-direction:column;padding:1.8rem 0 1.9rem}
+  .hero-intro,.hero-copy{align-self:stretch}
+  .eyebrow{font-size:.875rem;gap:.72rem}
+  .eyebrow::before{width:1.8rem}
+  h1{font-size:min(12.2vw,4.6rem);margin:.29em 0 .22em -.025em;line-height:1.02}
+  h1 span{display:inline}
+  .portrait{position:relative;right:auto;width:min(93%,22.5rem);margin:.15rem auto 1.23rem}
+  .hero-copy{margin-inline:auto;width:100%;max-width:33rem}
+  .lead{max-width:none;font-size:1.025rem;line-height:1.48}
+  .hero-action{gap:1.4rem;margin-top:1.35rem}
+  .hero-action .cta{flex:1;max-width:14.5rem;min-height:3.38rem;padding:.6rem .7rem}
+  .rate{align-items:flex-start;gap:.14rem;font-size:.89rem;min-width:5.9rem}
+  .rate strong{font-size:1.22rem}
+  .privacy{font-size:.875rem;gap:.43rem;line-height:1.4;letter-spacing:-.02em}
+  .privacy .ico{width:1rem}
+  .issues{padding-top:2.4rem}
+  .issue-heading{display:block}
+  .issue-heading p{margin-top:.68rem;font-size:.875rem}
+  .issue-grid{margin-top:1.4rem}
+  .issue-toggle:nth-of-type(n){grid-template-columns:4.6rem 1fr 1.25rem;gap:1rem;padding:.98rem 0}
+  .topic{font-size:1.1rem}
+  .issue-panel{display:block;padding:1.28rem 0 1.55rem}
+  .issue-panel>div+div{margin-top:1.05rem}
+  .issue-panel h3{margin-bottom:.3rem}
+  .choice-grid,.about,.prices,.reach{display:block}
+  .choice-title{position:relative}
+  .choice-title p:first-of-type{margin-top:.9rem;max-width:fit-content}
+  .fork{width:4.8rem;position:absolute;top:0;right:0}
+  .steady{margin-top:1.1rem}
+  .options{margin-top:1.6rem}
+  .option+.option{margin-top:1.3rem;padding-top:1.3rem}
+  .option h3{font-size:1.15rem}
+  .timeline{display:block;margin-top:2rem}
+  .timeline li{position:relative;display:block;padding:0 0 1.85rem 3.8rem}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li:not(:last-child) p{padding:0}
+  .timeline li:not(:last-child)::before{content:"";position:absolute;top:2.65rem;bottom:.6rem;left:1.04rem;border-left:1px solid var(--rule)}
+  .timeline .step{position:absolute;top:-.33rem;left:0;font-size:2.1rem}
+  .step::after{display:none}
+  .timeline h3{margin:0 0 .42rem;font-size:1.15rem}
+  .cabinet{margin:.75rem 0 2.3rem .75rem}
+  .cabinet::before{inset:-.75rem .75rem .75rem -.75rem}
+  .cabinet::after{bottom:-.8rem;right:-.62rem;width:3.6rem;height:3.6rem}
+  .cabinet img{aspect-ratio:1.45;object-position:center}
+  .cv{margin-top:1.4rem}
+  .cv summary{padding:1rem 0;gap:.5rem}
+  .check{margin-top:1.3rem}
+  .check p{font-size:.94rem}
+  .prices{margin-top:1.8rem}
+  .prices h3{font-size:1.15rem}
+  .prices article{padding:0}
+  .prices article+article{border-left:0;border-top:1px solid var(--rule);margin-top:1.6rem;padding:1.6rem 0 0}
+  .fee{margin:.82rem 0;gap:.85rem}
+  .fee .serif{font-size:2.45rem}
+  .fee span:last-child{font-size:.955rem}
+  .cancel{align-items:flex-start;margin-top:1.7rem;gap:.65rem}
+  .cancel .ico{margin-top:.2rem}
+  .cancel p{font-size:.94rem}
+  .reach{position:relative}
+  .reach h2{margin-bottom:.85rem}
+  .reach-art{display:block;position:absolute;right:0;top:calc(var(--space) - .35rem);width:4.75rem}
+  .links{margin-top:1.4rem;max-width:100%;gap:0}
+  .links .cta{max-width:23rem;min-height:3.35rem;font-size:1rem}
+  .links a:not(.cta){font-size:1rem}
+  .colophon{display:grid;gap:.25rem 1rem;grid-template-columns:auto 1fr;padding:1.2rem 0;font-size:.875rem}
+  .colophon .monogram{grid-row:span 2;font-size:2rem}
+  .colophon span:last-child{margin-left:0}
+}
+@media (max-width:365px){
+  .eyebrow{letter-spacing:.05em}
+  .eyebrow::before{width:1.45rem}
+  .hero-action{gap:.85rem}
+  .hero-action .cta{font-size:.94rem;min-height:3.12rem}
+  .rate{min-width:auto}
+  .rate strong{font-size:1.12rem}
+  .issue-toggle:nth-of-type(n){grid-template-columns:3.6rem 1fr 1.1rem;gap:.65rem}
+  .topic{font-size:1rem}
+  .fork{width:3.75rem}
+  .reach-art{width:3.7rem}
+}
+</style>
+</head>
+<body id="start">
+<header class="mast wrap">
+  <a class="monogram" aria-label="Андрей Воронцов, в начало" href="#start">АВ</a>
+  <div class="city"><img class="ico" src="assets/pin.svg" alt="">Москва и&nbsp;онлайн</div>
+  <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Меню"></button>
+  <nav id="navigation" aria-label="Разделы сайта">
+    <a href="#requests">С чем приходят</a>
+    <a href="#approach">Подход</a>
+    <a href="#about">Обо мне</a>
+    <a href="#fees">Стоимость</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+</header>
+<main>
+  <section class="hero wrap" aria-labelledby="name">
+    <div class="hero-intro">
+      <p class="eyebrow">Бизнес-психолог и&nbsp;коуч</p>
+      <h1 id="name">Андрей <span>Воронцов</span></h1>
+    </div>
+    <figure class="portrait">
+      <img width="1254" height="1254" fetchpriority="high" src="assets/vorontsov.webp" alt="Андрей Воронцов в московском кабинете">
+    </figure>
+    <div class="hero-copy">
+      <p class="lead">Помогаю руководителям и&nbsp;основателям бизнеса принимать сложные решения, договариваться с&nbsp;партнёрами и&nbsp;справляться с&nbsp;выгоранием.</p>
+      <div class="hero-action">
+        <a class="cta" href="#contact">Обсудить задачу</a>
+        <span class="rate"><strong>14&nbsp;000&nbsp;₽</strong><span class="sep">/</span> 60&nbsp;минут</span>
+      </div>
+      <p class="privacy"><img class="ico" src="assets/lock.svg" alt="">Конфиденциально. По&nbsp;запросу подпишу NDA.</p>
+    </div>
+  </section>
+
+  <section class="issues wrap" id="requests" aria-labelledby="issues-title">
+    <div class="issue-heading">
+      <h2 id="issues-title">С чем приходят</h2>
+      <p>Выберите ситуацию для&nbsp;разбора</p>
+    </div>
+    <div class="issue-grid">
+      <button class="issue-toggle" id="load" aria-expanded="true" aria-controls="load-case">
+        <img class="plot" width="172" height="112" src="assets/load.svg" alt="">
+        <span class="topic">Управленческое<br>выгорание</span><span class="plus" aria-hidden="true"></span>
+      </button>
+      <div class="issue-panel" id="load-case" role="region" aria-labelledby="load">
+        <div><h3>Задача</h3><p>Директор хочет вернуть себе вечера. Даже в&nbsp;отпуске он&nbsp;проверяет рабочие чаты перед сном.</p></div>
+        <div><h3>Почему так происходит</h3><p>Ответить самому быстрее, чем объяснить. Команда привыкает ждать решения сверху. К&nbsp;вечеру вопросов всё больше.</p></div>
+        <div><h3>Что делаем</h3><p>Берём три последних обращения. Для каждого решаем, кто в&nbsp;команде может ответить и&nbsp;когда без директора не&nbsp;обойтись.</p></div>
+      </div>
+
+      <button class="issue-toggle" id="decision" aria-expanded="false" aria-controls="decision-case">
+        <img class="plot" width="172" height="112" src="assets/decision.svg" alt="">
+        <span class="topic">Одиночество<br>в&nbsp;решениях</span><span class="plus" aria-hidden="true"></span>
+      </button>
+      <div class="issue-panel" id="decision-case" role="region" aria-labelledby="decision" hidden>
+        <div><h3>Задача</h3><p>Закрыть направление или дать ему ещё полгода? Последнее слово за&nbsp;основателем, а&nbsp;обсудить сомнения не&nbsp;с&nbsp;кем.</p></div>
+        <div><h3>Что мешает решить</h3><p>Каждый из&nbsp;директоров защищает свой бюджет. Основатель снова просит пересчитать прогноз, хотя цифр уже достаточно.</p></div>
+        <div><h3>Что делаем</h3><p>Отделяем риск для бизнеса от&nbsp;страха подвести людей. Сравниваем цену обоих решений и&nbsp;готовим разговор с&nbsp;командой.</p></div>
+      </div>
+
+      <button class="issue-toggle" id="partners" aria-expanded="false" aria-controls="partners-case">
+        <img class="plot" width="172" height="112" src="assets/partners.svg" alt="">
+        <span class="topic">Конфликты<br>партнёров</span><span class="plus" aria-hidden="true"></span>
+      </button>
+      <div class="issue-panel" id="partners-case" role="region" aria-labelledby="partners" hidden>
+        <div><h3>Задача</h3><p>Совладелец хочет обсудить дивиденды. Последние две встречи с&nbsp;партнёром закончились спором о&nbsp;том, кто больше работает.</p></div>
+        <div><h3>Почему спор повторяется</h3><p>За&nbsp;вопросом о&nbsp;деньгах стоит другой. Партнёры по-разному понимают, кто вправе решать, сколько оставить в&nbsp;бизнесе.</p></div>
+        <div><h3>Что делаем</h3><p>Разделяем разговоры о&nbsp;вкладе и&nbsp;полномочиях. Репетируем, как предложить правило выплат и&nbsp;услышать возражения партнёра.</p></div>
+      </div>
+
+      <button class="issue-toggle" id="scale" aria-expanded="false" aria-controls="scale-case">
+        <img class="plot" width="172" height="112" src="assets/scale.svg" alt="">
+        <span class="topic">Смена<br>масштаба</span><span class="plus" aria-hidden="true"></span>
+      </button>
+      <div class="issue-panel" id="scale-case" role="region" aria-labelledby="scale" hidden>
+        <div><h3>Задача</h3><p>Штат вырос с&nbsp;20 до&nbsp;120 человек. У&nbsp;основателя появились директора, но&nbsp;он по-прежнему согласует каждый найм.</p></div>
+        <div><h3>Что мешает делегировать</h3><p>Раньше личное участие помогало держать планку. Теперь передать право выбора другому человеку кажется слишком рискованным.</p></div>
+        <div><h3>Что делаем</h3><p>Выбираем одну вакансию. Определяем критерии найма, оставляем выбор директору и&nbsp;договариваемся, когда обсудить результат.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="choice band" id="approach" aria-labelledby="approach-title">
+    <div class="choice-grid wrap">
+      <div class="choice-title">
+        <h2 id="approach-title">Коучинг или<br>психотерапия?</h2>
+        <p>Что подойдёт под&nbsp;вашу задачу сейчас?</p>
+        <img class="fork" src="assets/fork.svg" width="172" height="84" alt="">
+        <p class="steady">При&nbsp;сильном истощении коучинг отложим. Сначала решим, как снизить нагрузку и&nbsp;вернуть время на&nbsp;сон и&nbsp;отдых.</p>
+      </div>
+      <div class="options">
+        <div class="option">
+          <h3>Коучинг</h3>
+          <p>Есть цель и&nbsp;силы действовать. Допустим, за&nbsp;месяц нужно передать отдел новому директору. Составим план передачи дел и&nbsp;проверим его на&nbsp;практике.</p>
+        </div>
+        <div class="option">
+          <h3>Психотерапия</h3>
+          <p>Отдел уже передан, а&nbsp;вы&nbsp;по-прежнему всё перепроверяете и&nbsp;боитесь потерять контроль. Если тревога мешает и&nbsp;дома, и&nbsp;на&nbsp;работе, помогу подобрать психотерапевта.</p>
+        </div>
+        <div class="option">
+          <h3>С чем не&nbsp;работаю</h3>
+          <p>Я&nbsp;психолог без медицинской лицензии. Диагнозов не&nbsp;ставлю, лекарства не&nbsp;назначаю. Если замечу клинические симптомы, направлю к&nbsp;врачу.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap band" aria-labelledby="work-title">
+    <h2 id="work-title">Как мы работаем</h2>
+    <ol class="timeline">
+      <li><span class="step" aria-hidden="true">01</span><h3>Определяем цель</h3><p>Выбираем конкретный признак перемен. Например, сейчас у&nbsp;вас один свободный вечер в&nbsp;неделю, а&nbsp;хотелось&nbsp;бы три.</p></li>
+      <li><span class="step" aria-hidden="true">02</span><h3>Проверяем на&nbsp;деле</h3><p>Встречаемся раз в&nbsp;неделю на&nbsp;час. Разбираем, где застряли, и&nbsp;решаем, что сделать иначе. Например, кому передать вечернюю сводку.</p></li>
+      <li><span class="step" aria-hidden="true">03</span><h3>Сверяем результат</h3><p>На&nbsp;каждой четвёртой встрече сверяемся с&nbsp;целью. Сколько вечеров удалось освободить? Что помогло? Решаем, продолжать работу или завершить.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap about band rule" id="about" aria-labelledby="bio-title">
+    <figure class="cabinet">
+      <img src="assets/cabinet.webp" width="1536" height="1024" loading="lazy" alt="Андрей с блокнотом за работой в кабинете">
+    </figure>
+    <div class="bio">
+      <h2 id="bio-title">Обо мне</h2>
+      <p>Десять лет я&nbsp;руководил командами в&nbsp;ИТ. В&nbsp;последней роли отвечал за&nbsp;продукт, бюджет и&nbsp;найм. Знаю, каково это&nbsp;— объявить команде решение, в&nbsp;котором сам ещё сомневаешься.</p>
+      <p>С&nbsp;2020 года веду частную практику в&nbsp;Москве и&nbsp;онлайн. На&nbsp;встрече со&nbsp;мной можно спокойно обсудить то, что пока рано выносить на&nbsp;совет директоров.</p>
+      <details class="cv">
+        <summary>Образование и&nbsp;опыт<span class="plus" aria-hidden="true"></span></summary>
+        <dl>
+          <dt>Базовый диплом</dt>
+          <dd>НИУ ВШЭ, 2020 год. Магистр психологии, программа «Психоанализ и&nbsp;психоаналитическое бизнес-консультирование».</dd>
+          <dt>Подготовка в&nbsp;методе</dt>
+          <dd>Профессиональная переподготовка в&nbsp;НИУ ВШЭ по&nbsp;программе «Коучинг в&nbsp;организации».</dd>
+          <dt>Супервизия и&nbsp;личная терапия</dt>
+          <dd>Дважды в&nbsp;месяц прохожу супервизию. Обсуждаю свою работу без&nbsp;имён и&nbsp;узнаваемых деталей. Продолжаю личную терапию.</dd>
+          <dt>Управленческий опыт</dt>
+          <dd>С&nbsp;2009 по&nbsp;2019 год прошёл путь от&nbsp;руководителя проектной команды до&nbsp;директора по&nbsp;продукту в&nbsp;компании, которая разрабатывает ПО для бизнеса.</dd>
+        </dl>
+      </details>
+      <div class="check">
+        <img class="ico" src="assets/diploma.svg" alt="">
+        <div><strong>Как проверить диплом в&nbsp;ФИС ФРДО</strong>
+          <p>По&nbsp;запросу пришлю реквизиты диплома. Введите их&nbsp;в&nbsp;сервисе поиска документов об&nbsp;образовании на&nbsp;сайте Рособрнадзора.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap band rule" id="fees" aria-labelledby="price-title">
+    <h2 id="price-title">Стоимость</h2>
+    <div class="prices">
+      <article>
+        <h3>Личная сессия</h3>
+        <div class="fee"><span class="serif">14&nbsp;000&nbsp;₽</span><span>60&nbsp;минут</span></div>
+        <p>Очно в&nbsp;Москве или по&nbsp;видеосвязи. Можно начать с&nbsp;одной встречи. В&nbsp;конце решим, есть ли смысл продолжать.</p>
+        <p>Содержание разговора остаётся между нами, даже если за&nbsp;встречи платит компания. Готов подписать NDA до&nbsp;первой сессии.</p>
+      </article>
+      <article>
+        <h3>Для компаний</h3>
+        <div class="fee"><span class="serif">72&nbsp;000&nbsp;₽</span><span>4&nbsp;встречи по&nbsp;60&nbsp;минут</span></div>
+        <p>Помимо личных сессий, в&nbsp;стоимость входят две встречи с&nbsp;HR и&nbsp;руководителем. На&nbsp;старте определяем цель, в&nbsp;конце сверяем результаты. HR получит только согласованные с&nbsp;вами показатели.</p>
+        <p>Принимаю оплату от&nbsp;юрлица по&nbsp;договору. Выставлю счёт и&nbsp;предоставлю закрывающие документы.</p>
+      </article>
+    </div>
+    <div class="cancel"><img class="ico" src="assets/clock.svg" alt=""><p>Отмена и&nbsp;перенос за&nbsp;24&nbsp;часа и&nbsp;раньше&nbsp;— бесплатно, позже&nbsp;— полная оплата.</p></div>
+  </section>
+</main>
+<footer class="connect" id="contact" aria-labelledby="contact-title">
+  <div class="reach wrap band">
+    <div>
+      <h2 id="contact-title">Связаться</h2>
+      <p>Можно написать без&nbsp;звонка. Достаточно пары строк о&nbsp;том, что хотите обсудить. Имена и&nbsp;название компании можно опустить.</p>
+    </div>
+    <img class="reach-art" width="350" height="236" src="assets/orbits.svg" alt="">
+    <div class="links">
+      <a role="link" tabindex="0" class="cta" aria-disabled="true"><img src="assets/send.svg" alt="">Написать в&nbsp;Telegram</a>
+      <a role="link" tabindex="0" aria-disabled="true"><img class="ico" src="assets/mail.svg" alt=""><span>andrey@vorontsov.ru</span></a>
+      <a role="link" tabindex="0" aria-disabled="true"><img class="ico" src="assets/profile.svg" alt=""><span>Профиль на&nbsp;b17.ru</span></a>
+    </div>
+  </div>
+  <div class="colophon wrap">
+    <a class="monogram" aria-label="В начало страницы" href="#start">АВ</a>
+    <span>© Андрей Воронцов</span>
+    <span>ИП Воронцов Андрей Сергеевич</span>
+  </div>
+</footer>
+<script>
+  const menu = document.querySelector('.menu');
+  const navigation = document.querySelector('#navigation');
+
+  function setMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    navigation.classList.toggle('is-open', open);
+  }
+  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navigation.classList.contains('is-open')) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  document.querySelector('.mast').addEventListener('focusout', event => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
+  });
+  const topics = document.querySelectorAll('.issue-toggle');
+  topics.forEach(topic => {
+    topic.addEventListener('click', () => {
+      const shouldOpen = topic.getAttribute('aria-expanded') !== 'true';
+      const top = topic.getBoundingClientRect().top;
+      topics.forEach(button => {
+        const active = shouldOpen && button === topic;
+        button.setAttribute('aria-expanded', String(active));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+      });
+      const newTop = topic.getBoundingClientRect().top;
+      if (shouldOpen && newTop !== top && (newTop < 0 || newTop > window.innerHeight * .45)) {
+        topic.scrollIntoView({block:'start'});
+      }
+    });
+  });
+</script>
+</body>
+</html>
