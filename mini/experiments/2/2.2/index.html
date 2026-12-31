@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Антон Серов, психолог. Работаю со взрослыми онлайн по всей России. Тревога, хронический стресс, выгорание, прокрастинация, подавленность. 6 000 ₽ за 50 минут.">
+<title>Антон Серов — психолог в Санкт-Петербурге · КПТ и ACT онлайн</title>
+<link rel="icon" href="assets/sign.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="assets/inter-700.woff" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url("assets/inter-400.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url("assets/inter-700.woff") format("woff");font-style:normal;font-weight:700;font-display:swap}
+:root{
+  --paper:#f8f7f3;
+  --ink:#171715;
+  --text:#383733;
+  --gray:#54534f;
+  --rule:#bcbab3;
+  --red:#cc2324;
+  --red-text:#bc2020;
+  --ease:180ms ease;
+  --gap:clamp(3.75rem,5.55vw,5rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body,h1,h2,h3,p,figure,ol{margin:0}
+body{
+  background:var(--paper);color:var(--ink);
+  font:400 1.0625rem/1.5 Inter,Arial,sans-serif;
+  letter-spacing:-.022em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:12;
+  background:url("assets/paper.svg");opacity:.056;mix-blend-mode:multiply;
+}
+body::selection,::selection{background:#ffc6bf;color:#161513}
+img,svg{display:block;max-width:100%}
+a,button,summary{color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{text-decoration:none}
+button,summary{cursor:pointer;font:inherit;letter-spacing:inherit}
+button{border:0;padding:0;background:none}
+a,button,summary{transition:color var(--ease),background-color var(--ease),border-color var(--ease),box-shadow var(--ease)}
+:focus-visible{outline:3px solid var(--red);outline-offset:5px}
+.wrapper{width:min(86%,76.5rem);margin-inline:auto;container-type:inline-size}
+.top{display:flex;justify-content:space-between;align-items:center;gap:2rem;min-height:6.375rem}
+.brand{display:inline-flex;align-items:center;gap:.75rem;letter-spacing:-.035em;font-size:1.0625rem;font-weight:700;white-space:nowrap}
+.brand img{width:3.8rem;height:auto}
+.links{display:flex;align-items:center;gap:clamp(1.7rem,3.1vw,3.5rem);font-size:1rem;letter-spacing:-.025em}
+.links a{padding:.75rem 0;white-space:nowrap}
+.links .nav-cta{display:none}
+.action{
+  display:inline-flex;align-items:center;justify-content:center;gap:.8rem;
+  font-size:1.0625rem;font-weight:700;line-height:1.2;letter-spacing:-.025em;
+  border-radius:999px;min-height:3.875rem;padding:1rem 1.9rem;
+  background:var(--red);color:white;cursor:pointer;border:1px solid transparent
+}
+.action svg{width:1.35rem;height:1.35rem;flex:none}
+.top-cta{
+  font-size:1rem;min-height:2.875rem;padding:.6rem 1.65rem;
+  color:var(--ink);background:transparent;border-color:var(--ink);font-weight:400
+}
+.menu{display:none}
+.hero{
+  display:grid;grid-template-columns:48% 52%;position:relative;
+  align-items:center;min-height:clamp(37rem,53cqw,43rem);
+  padding-block:3.8cqw 5.4cqw;
+  border-bottom:1.2px solid var(--ink)
+}
+.hero-copy{position:relative;z-index:1}
+.specialty{font-size:.9375rem;line-height:1.25;letter-spacing:.065em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:.85rem}
+.specialty::before{content:"";display:inline-block;background:var(--red);border-radius:50%;width:.77rem;height:.77rem}
+.specialty span{color:#75746e;font-weight:400}
+h1,h2{font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(5.45rem,10.9cqw,8.45rem);line-height:.878;letter-spacing:-.054em;margin:2.45cqw 0 2.15cqw -.046em}
+h1 span{display:block}
+.intro{font-size:clamp(1.2rem,1.88cqw,1.47rem);letter-spacing:-.033em;line-height:1.36;max-width:20.65em;text-wrap:pretty}
+.location{display:flex;align-items:center;gap:1.35rem;margin-top:1.75cqw;color:var(--gray);font-size:1rem;letter-spacing:-.025em}
+.location span{display:flex;align-items:center;gap:.42rem}
+.location svg{width:1.17rem;height:1.17rem;stroke:var(--ink);stroke-linejoin:round;stroke-linecap:round;stroke-width:1.75;fill:none;flex:none}
+.hero-book{display:flex;align-items:center;gap:2.15cqw;margin-top:3cqw}
+.rate{white-space:nowrap;font-size:1.0625rem;letter-spacing:-.035em;display:flex;align-items:baseline;gap:.47rem}
+.rate strong{font-size:1.32rem;font-variant-numeric:lining-nums}
+.rate .slash{color:#85847e}
+.cover{position:absolute;inset:0 -1.45% 0 auto;width:54.5%;pointer-events:none}
+.cover .portrait{position:absolute;bottom:0;right:0;width:97%;height:auto}
+.cover .sun{position:absolute;top:9%;right:3.7%;width:52%;aspect-ratio:1;border-radius:50%;background:#d72725}
+.cover .ink{position:absolute;width:118%;max-width:none;height:auto;right:-5.1%;bottom:0}
+
+.section{padding-block:var(--gap);border-bottom:1px solid var(--ink)}
+h2{font-size:clamp(2.625rem,4.77cqw,3.7rem);letter-spacing:-.049em;line-height:1.045;margin-left:-.04em;text-wrap:balance}
+h3{font-size:1.4375rem;line-height:1.24;letter-spacing:-.04em}
+p{text-wrap:pretty}
+.section p{max-width:60ch}
+.topics-head{display:flex;align-items:center;justify-content:space-between;position:relative;margin-bottom:3.8cqw}
+.topics-art{width:20.2%;height:auto;position:absolute;right:1%;top:33%;transform:translateY(-50%);mix-blend-mode:multiply}
+.topics{padding-top:calc(var(--gap) + .25rem);padding-bottom:3.25rem}
+.topics-body{display:grid;grid-template-columns:.88fr 1.12fr;gap:7.8cqw;align-items:start}
+.topics-list{border-block:1px solid var(--rule);align-self:stretch;display:flex;flex-direction:column}
+.topic-entry{flex:1;display:flex;flex-direction:column}
+.topic-entry+.topic-entry{border-top:1px solid var(--rule)}
+.topic{
+  width:100%;text-align:left;display:flex;align-items:center;gap:2cqw;flex:1;min-height:5rem;
+  font-size:clamp(1.2rem,1.95cqw,1.52rem);font-weight:700;letter-spacing:-.045em;line-height:1.18
+}
+.topic img{width:5.95cqw;flex:none;height:auto}
+.topic[aria-expanded=true]{color:var(--red-text)}
+.topic[aria-disabled=true]{cursor:default}
+.topic[aria-disabled=true] .indicator::before{left:auto;width:2.85rem}
+.topic[aria-disabled=true] .indicator::after{height:.64rem;width:.64rem;top:calc(50% - .32rem);border-radius:50%;left:auto;right:-.2rem}
+.indicator{width:1.12rem;height:1.12rem;display:inline-block;position:relative;margin-left:auto;flex:none;margin-right:.42rem}
+.indicator::before,.indicator::after{content:"";position:absolute;height:1.6px;top:calc(50% - .8px);background:currentColor;left:0;right:0;transition:transform var(--ease)}
+.indicator::after{transform:rotate(90deg)}
+[aria-expanded=true] .indicator::after,[open] .indicator::after{transform:rotate(0)}
+.reading{display:flex;flex-direction:column;justify-content:center;min-height:25.4rem}
+.example{animation:appear .24s ease}
+@keyframes appear{from{opacity:.45}to{opacity:1}}
+.example h3{font-size:clamp(1.475rem,2.36cqw,1.86rem);letter-spacing:-.042em;line-height:1.21;max-width:32ch;text-wrap:balance}
+.example p{font-size:1.0625rem;color:var(--text);line-height:1.48;max-width:60ch}
+.example p+p{margin-top:1.25rem}
+.example p strong{display:block;margin-bottom:.28rem;font-size:1.0625rem;letter-spacing:-.022em;color:var(--ink)}
+.cycle{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;grid-template-rows:auto;
+ background:url('assets/loop.svg') no-repeat 0 100% / 100% 1.85rem;
+ padding-bottom:2.25rem;margin:1.65rem 0 1.3rem;
+ color:var(--red-text);font-weight:700;line-height:1.25;font-size:1rem;letter-spacing:-.025em;text-align:center
+}
+.cycle span{position:relative;display:grid;align-items:center;justify-items:center;height:100%;text-wrap:balance;padding:0 1rem}
+.cycle span+span::before{content:"";position:absolute;top:50%;left:-.73rem;width:1.46rem;height:1px;background:var(--ink)}
+.cycle span+span::after{content:"";position:absolute;top:calc(50% - .22rem);left:.24rem;width:.42rem;height:.42rem;border:solid var(--ink);border-width:1px 1px 0 0;transform:rotate(45deg)}
+.limits{display:grid;grid-template-columns:.88fr 1.12fr;gap:7.8cqw;border-top:1px solid var(--rule);margin-top:3.05rem;padding-top:2.25rem}
+.limits h3{font-size:1.35rem;display:flex;align-items:flex-start;gap:2cqw}
+.limits h3::before{
+ content:"";width:5.95cqw;height:1.72rem;
+ background:linear-gradient(var(--red),var(--red)) center/2.4rem 2px no-repeat;flex:none
+}
+.limits p{font-size:1rem;line-height:1.52;color:var(--gray)}
+.about{display:grid;grid-template-columns:.88fr 1.12fr;gap:7.8cqw;align-items:start}
+.about-art{width:100%;height:auto;margin-top:3.45rem;mix-blend-mode:multiply}
+.about-copy>p:first-child{font-size:clamp(1.32rem,2.04cqw,1.59rem);line-height:1.4;letter-spacing:-.038em;margin-top:.12rem;margin-bottom:1.9rem}
+details{border-block:1px solid var(--ink)}
+summary{display:flex;align-items:center;gap:1rem;min-height:4.75rem;font-size:1.23rem;line-height:1.2;font-weight:700;letter-spacing:-.033em;list-style:none}
+summary::-webkit-details-marker{display:none}
+.training{padding-bottom:1.85rem;animation:appear .24s ease}
+.training p{font-size:1rem;margin-top:1rem;color:var(--text)}
+.training strong{display:block;color:var(--ink);margin-bottom:.25rem}
+.check{display:flex;gap:1rem;align-items:flex-start;margin-block:1.75rem 2.3rem}
+.check strong,.ethics strong{display:block;font-size:1.125rem;line-height:1.4;letter-spacing:-.03em;color:var(--ink);margin-bottom:.3rem}
+.check p,.ethics{font-size:1rem;color:var(--text)}
+.check svg{color:var(--red);width:1.9rem;flex:none;margin-top:.05rem}
+.check strong{color:var(--red-text)}
+.process-head{display:grid;grid-template-columns:.88fr 1.12fr;gap:7.8cqw;align-items:start}
+.process-head p{color:var(--text);line-height:1.55}
+.steps{
+  margin-top:2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2.1cqw;list-style:none;
+  padding:0;background:url(assets/steps.svg) left top/100% 5.5rem no-repeat
+}
+.steps li{position:relative;padding-top:6.55rem;padding-right:1.15rem}
+.steps li::before{
+  content:"";width:1.25rem;height:1.25rem;background:var(--red);border-radius:50%;position:absolute;top:2.5rem;left:0
+}
+.steps h3{margin-bottom:.72rem}
+.steps p{color:var(--text);font-size:1.0625rem;max-width:39ch}
+.booking{background:#1d1d1b;color:var(--paper)}
+.process{border-bottom:0}
+.booking .section{display:grid;grid-template-columns:.88fr 1.12fr;gap:7.8cqw;border-bottom:1px solid #5e5d58}
+.booking h2{font-size:clamp(2.5rem,4.6cqw,3.6rem)}
+.price{font-weight:700;font-size:clamp(2rem,3.05cqw,2.4rem);line-height:1.2;letter-spacing:-.05em;margin-block:2.1rem .45rem}
+.price span{font-size:1.34rem;font-weight:400;letter-spacing:-.03em;white-space:nowrap}
+.duration{font-size:1.0625rem}
+p.cancel{font-size:1rem;line-height:1.5;max-width:42ch;color:#d0cfca;margin-top:1.55rem}
+p.reach{margin-top:2.1rem;max-width:47ch;font-size:1.2rem;letter-spacing:-.03em;line-height:1.42}
+.contacts{display:flex;gap:.875rem;align-items:center;margin-block:1.85rem 1.4rem;flex-wrap:wrap}
+.contacts .action{padding:.9rem 1.72rem;min-height:3.55rem}
+.email{background:transparent;border-color:#a7a7a4;color:var(--paper)}
+.b17{display:inline-block;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px;cursor:pointer;font-size:1rem;padding-bottom:.4rem}
+footer{display:flex;justify-content:space-between;align-items:center;gap:.75rem;min-height:5.5rem;color:#d0cfca;font-size:.9375rem;letter-spacing:-.02em}
+footer a{padding-block:.6rem}
+.booking :focus-visible{outline-color:var(--paper)}
+@media(hover:hover){
+ .links a:hover,.topic:hover,summary:hover{color:var(--red-text)}
+ .action:hover{background-color:#ae181a}
+ .top-cta:hover{color:white;background-color:var(--ink)}
+ .email:hover{color:var(--ink);background:var(--paper);border-color:var(--paper)}
+ .booking a:not(.action):hover{color:#ffaaa2}
+ .brand:hover{color:var(--red-text)}
+}
+a:active,button:active,summary:active{color:#9a1b1b}
+.action:active{background:#941718;color:white}
+.top-cta:active{background:#343432}
+.menu:active{color:var(--red-text)}
+.booking a:not(.action):active{color:white}
+@media(min-width:821px) and (max-width:945px){
+ .topic[aria-disabled=true] .indicator::before{width:1.25rem}
+}
+@media(max-width:1190px){
+ .wrapper{width:89%}
+ .top{min-height:5.625rem}
+ .brand{font-size:1rem;gap:.5rem}
+ .links{gap:2.6vw}
+ .hero{min-height:0;padding-top:4cqw}
+ .intro{font-size:1.25rem}
+ .rate{font-size:1rem}
+ .rate strong{font-size:1.17rem}
+ .hero-book .action{padding:1rem 1.5rem;min-height:3.5rem;font-size:1rem}
+ .topics-body,.limits,.about,.process-head,.booking .section{gap:6cqw}
+ .cover .ink{width:109%}
+ .hero-book{margin-top:2rem}
+}
+@media(max-width:1000px){
+ .wrapper{width:91.5%}
+ .top{gap:1rem}
+ .links{font-size:.9375rem;gap:2vw}
+ .top-cta{padding:.55rem 1.22rem}
+ .brand img{width:3.25rem}
+ .brand{font-size:.9375rem}
+ .hero{grid-template-columns:50% 50%}
+ .specialty{font-size:.875rem}
+ .hero .intro{font-size:1.125rem;max-width:96%}
+ .location{gap:.88rem;font-size:.9375rem;margin-top:1.3rem}
+ .rate{flex-direction:column;gap:0;line-height:1.35;font-size:.9375rem}
+ .rate .slash{display:none}
+ .cover{width:54.5%;right:-1%}
+ .cover .sun{top:auto;bottom:36.5%}
+ .cover .ink{right:-3%;width:102.5%}
+ .steps h3{font-size:1.2rem}
+ .booking h2{font-size:4.82cqw}
+ .hero-book{gap:1.35rem}
+ .topics-body,.about,.limits,.process-head,.booking .section{grid-template-columns:40% 1fr;gap:5cqw}
+ .topic{gap:1rem}
+ .cycle{font-size:.9375rem}
+ .example p,.steps p,.process-head p{font-size:1rem}
+ .contacts .action{padding-inline:1.4rem}
+ .process-head h2{max-width:7.5em}
+}
+@media(max-width:820px){
+ :root{--gap:3.2rem}
+ .wrapper{width:89.5%;max-width:38rem}
+ .top{min-height:4.5rem;gap:.8rem;position:relative;flex-wrap:wrap}
+ .brand{font-size:1rem;gap:.57rem}
+ .brand img{width:3.25rem}
+ .top-cta{display:none}
+ .menu{display:flex;align-items:center;justify-content:center;width:2.875rem;height:2.875rem;margin-right:-.5rem;position:relative}
+ .menu::before,.menu::after{content:"";width:1.76rem;height:1.75px;background:currentColor;position:absolute;transition:transform .2s ease}
+ .menu::before{transform:translateY(-4px)}
+ .menu::after{transform:translateY(4px)}
+ .menu[aria-expanded=true]::before{transform:rotate(45deg)}
+ .menu[aria-expanded=true]::after{transform:rotate(-45deg)}
+ .links{display:none;order:3;flex-basis:100%;gap:0;flex-direction:column;align-items:stretch;font-size:1.125rem;padding:0 0 1rem}
+ .links .nav-cta{display:block}
+ .links a{border-top:1px solid var(--rule);padding:.86rem 0}
+ .menu[aria-expanded=true]+.links{display:flex;animation:appear .2s ease}
+ .hero{display:flex;flex-direction:column;align-items:stretch;padding:0 0 2.5rem;gap:1.7rem}
+ .cover{position:relative;inset:auto;width:100%;height:min(83cqw,24rem);margin-inline:auto;border-bottom:1px solid var(--ink);max-width:29rem}
+ .cover .portrait{width:88%;right:1.5%;max-height:100%;object-fit:contain;object-position:bottom}
+ .cover .sun{width:47%;bottom:auto;top:6%;right:1%}
+ .cover .ink{right:-1.5%;width:105%;max-height:100%;height:auto}
+ .hero-copy{order:2}
+ .specialty{font-size:.875rem;gap:.65rem;letter-spacing:.05em}
+ .specialty::before{width:.65rem;height:.65rem}
+ h1{font-size:13.89cqw;margin:1.02rem 0 .88rem -.04em;letter-spacing:-.053em;word-spacing:.06em;line-height:.98;white-space:nowrap}
+ h1 span{display:inline}
+ .hero .intro{font-size:clamp(1.108rem,4.8cqw,1.3rem);max-width:38ch;line-height:1.39;letter-spacing:-.028em}
+ .location{margin-top:1.15rem;font-size:.875rem;gap:1.1rem;flex-wrap:wrap;row-gap:.4rem}
+ .location span{gap:.36rem}
+ .location svg{width:1.02rem;height:1.02rem}
+ .hero-book{margin-top:1.65rem;gap:1.2rem}
+ .hero-book .action{min-height:3.6rem;padding:.87rem 1.45rem}
+ .rate{flex-direction:row;gap:.42rem;font-size:1rem;align-items:baseline}
+ .rate .slash{display:block}
+ .rate strong{font-size:1.23rem}
+ h2,.booking h2{font-size:clamp(1.95rem,8.85cqw,2.8rem);letter-spacing:-.044em}
+ .topics{padding-block:var(--gap) 2.2rem}
+ .topics-head{margin-block:0 1.95rem}
+ .topics-art{display:none}
+ .topics-body,.limits,.about,.process-head,.booking .section{display:flex;flex-direction:column;gap:0}
+ .topics-list{width:100%}
+ .topic-entry{flex:auto}
+ .topic{min-height:4.55rem;gap:1rem;font-size:1.2rem}
+ .topic img{width:3.55rem}
+ .indicator{width:1rem;height:1rem;margin-right:.2rem}
+ .reading{display:none}
+ .example{padding:.57rem 0 1.8rem}
+ .example h3{font-size:1.26rem;max-width:35ch}
+ .example p,.example p strong{font-size:1rem}
+ .example p+p{margin-top:1rem}
+ .cycle{margin:1.25rem -.35rem 1rem;padding-bottom:2rem;font-size:clamp(.875rem,3.8cqw,1rem);background-size:100% 1.6rem}
+ .cycle span{padding:0 .64rem}
+ .cycle span+span::before{width:.95rem;left:-.47rem}
+ .cycle span+span::after{left:.06rem;width:.36rem;height:.36rem;top:calc(50% - .18rem)}
+ .limits{border:0;margin:0;padding-top:1.9rem;gap:.59rem}
+ .limits h3{font-size:1.2rem;gap:.6rem}
+ .limits h3::before{display:none}
+ .about{gap:1.7rem}
+ .about-visual{display:contents}
+ .about-art{margin:0 auto;width:min(85%,20rem)}
+ .about-copy>p:first-child{font-size:1.22rem;letter-spacing:-.027em;line-height:1.4;margin-bottom:1.55rem}
+ summary{min-height:4.25rem;font-size:1.13rem}
+ .check{margin:1.65rem 0 1.55rem;gap:.7rem}
+ .check svg{width:1.5rem}
+ .check p{margin-left:0}
+ .check strong,.ethics strong{font-size:1.0625rem}
+ .process-head{gap:1.6rem}
+ .process-head h2{max-width:none;position:relative;align-self:stretch}
+ .process-head h2::after{content:"";position:absolute;width:clamp(3rem,100% - 7.6em,7.5rem);aspect-ratio:1.5;right:0;top:43%;transform:translateY(-50%);background:url(assets/path.webp) center/contain no-repeat;mix-blend-mode:multiply}
+ .steps{display:flex;flex-direction:column;gap:2rem;background:none;margin-top:2.25rem}
+ .steps li{padding:0 0 0 2rem}
+ .steps li::before{width:.92rem;height:.92rem;top:.38rem;left:0}
+ .steps li:not(:last-child)::after{content:"";position:absolute;top:1.3rem;left:calc(.46rem - .5px);height:calc(100% + 1.1rem);width:1px;background:var(--ink)}
+ .steps h3{font-size:1.22rem;margin-bottom:.52rem}
+ .steps p{max-width:58ch}
+ .booking .section{gap:2.25rem;padding-bottom:2.5rem}
+ .price{margin:1.3rem 0 .34rem}
+ .price span{font-size:1.22rem}
+ p.cancel{margin-top:1.22rem}
+ .contact-block{padding-top:2.25rem;border-top:1px solid #5e5d58}
+ p.reach{font-size:1.12rem;margin-top:1.3rem}
+ .contacts{margin:1.42rem 0 1.35rem;gap:.75rem}
+ .contacts .action{min-height:3.5rem}
+ footer{font-size:.875rem;min-height:5.5rem}
+}
+@media(max-width:490px){
+ .hero-book{justify-content:space-between;gap:.65rem}
+ .hero-book .action{flex:1;max-width:14.3rem;padding:.95rem .6rem;letter-spacing:-.037em}
+ .rate{align-items:flex-start;flex-direction:column;gap:0;min-width:5.92rem;font-size:.9375rem}
+ .rate .slash{display:none}
+ .contacts{flex-wrap:nowrap}
+ .contacts .action{flex:1;padding-inline:.45rem;gap:.55rem;font-size:1rem}
+ .location{justify-content:space-between;gap:.3rem .7rem}
+ .topics-head{margin-bottom:1.65rem}
+}
+@media(max-width:360px){
+ .wrapper{width:91%}
+ .location{letter-spacing:-.042em;column-gap:.5rem}
+ .location span{gap:.25rem}
+ .hero-book .action{font-size:1rem;line-height:1.12}
+ .hero-book{gap:1rem}
+ .rate{min-width:auto}
+ .topic{gap:.65rem;font-size:1.12rem}
+ .topic img{width:3rem}
+ .cycle span{padding:0 .28rem}
+ .cycle{letter-spacing:-.045em}
+ .cycle span+span::before{width:.69rem;left:-.38rem}
+ .cycle span+span::after{left:-.13rem;width:.33rem;height:.33rem}
+ .contacts .action{gap:.39rem}
+ .contacts .action svg{width:1.14rem}
+}
+</style>
+</head>
+<body id="top">
+<div class="wrapper">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Частная практика Антона Серова, в начало">
+      <img src="assets/sign.svg" width="78" height="51" alt="">Частная практика
+    </a>
+    <button class="menu" type="button" aria-label="Меню" aria-controls="navigation" aria-expanded="false"></button>
+    <nav class="links" id="navigation" aria-label="По странице">
+      <a href="#topics">С чем приходят</a>
+      <a href="#about">Обо мне</a>
+      <a href="#process">Как работаю</a>
+      <a href="#price">Стоимость</a>
+      <a href="#contacts" class="nav-cta">Контакты</a>
+    </nav>
+    <a href="#contacts" class="action top-cta">Контакты</a>
+  </header>
+</div>
+<main>
+  <div class="wrapper">
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-copy">
+        <p class="specialty">Психолог <span aria-hidden="true">/</span> КПТ и ACT</p>
+        <h1 id="name">Антон <span>Серов</span></h1>
+        <p class="intro">Помогаю, когда тревога не&nbsp;даёт уснуть, работа забирает все силы, а&nbsp;важные дела всё время откладываются.</p>
+        <p class="location">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></svg>Санкт-Петербург</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.2" ry="9.7"/><path d="M2.5 12h19"/></svg>Онлайн по&nbsp;России</span>
+        </p>
+        <div class="hero-book">
+          <a class="action" href="#contacts">Записаться на&nbsp;встречу</a>
+          <p class="rate"><strong>6&nbsp;000&nbsp;₽</strong> <span class="slash" aria-hidden="true">/</span> 50&nbsp;минут</p>
+        </div>
+      </div>
+      <figure class="cover">
+        <div class="sun"></div>
+        <img class="ink" alt="" width="820" height="690" src="assets/line.svg">
+        <img class="portrait" width="1254" height="1254" alt="Психолог Антон Серов" src="assets/anton.webp" fetchpriority="high">
+      </figure>
+    </section>
+    <section class="section topics" id="topics" aria-labelledby="topics-title">
+      <div class="topics-head">
+        <h2 id="topics-title">С чем приходят</h2>
+        <img class="topics-art" alt="" width="1536" height="1024" src="assets/path.webp">
+      </div>
+      <div class="topics-body">
+        <div class="topics-list">
+          <div class="topic-entry">
+            <button class="topic" type="button" id="t-anxiety" aria-expanded="true" aria-controls="anxiety">
+              <img src="assets/anxiety.svg" width="80" height="50" alt="">Тревога<i class="indicator" aria-hidden="true"></i>
+            </button>
+            <article class="example" id="anxiety" aria-labelledby="t-anxiety">
+              <h3>Письмо уже отправлено, а&nbsp;вы в&nbsp;пятый раз ищете в&nbsp;нём ошибку.</h3>
+              <div class="cycle" aria-label="Цикл тревоги"><span>Сомнение</span><span>Проверка</span><span>Стало легче</span></div>
+              <p><strong>Почему это повторяется</strong>Проверка ненадолго успокаивает. В&nbsp;следующий раз даже небольшое сомнение снова заставляет открыть почту.</p>
+              <p><strong>Что пробуем</strong>Начинаем с&nbsp;письма, где цена ошибки невелика. Учимся замечать желание перепроверить, делаем паузу на&nbsp;десять минут и&nbsp;следим, как меняется тревога.</p>
+            </article>
+          </div>
+          <div class="topic-entry">
+            <button class="topic" type="button" id="t-stress" aria-expanded="false" aria-controls="stress">
+              <img src="assets/stress.svg" width="80" height="50" alt="">Хронический стресс<i class="indicator" aria-hidden="true"></i>
+            </button>
+            <article class="example" id="stress" aria-labelledby="t-stress" hidden>
+              <h3>Рабочий день закончился, а&nbsp;вы за&nbsp;ужином всё ещё отвечаете в&nbsp;чатах.</h3>
+              <div class="cycle" aria-label="Цикл стресса"><span>Перегрузка</span><span>Меньше отдыха</span><span>Меньше сил</span></div>
+              <p><strong>Почему это повторяется</strong>Чтобы всё успеть, вы&nbsp;сокращаете перерывы. К&nbsp;вечеру сил меньше, дела идут медленнее, и&nbsp;приходится задерживаться.</p>
+              <p><strong>Что пробуем</strong>Решаем, какие сообщения могут подождать до&nbsp;утра. Репетируем, как обсудить это с&nbsp;командой. Через неделю смотрим, удалось ли освободить вечера.</p>
+            </article>
+          </div>
+          <div class="topic-entry">
+            <button class="topic" type="button" id="t-burnout" aria-expanded="false" aria-controls="burnout">
+              <img src="assets/burnout.svg" width="80" height="50" alt="">Выгорание<i class="indicator" aria-hidden="true"></i>
+            </button>
+            <article class="example" id="burnout" aria-labelledby="t-burnout" hidden>
+              <h3>Воскресенье только началось, а&nbsp;вы уже устали от&nbsp;мыслей о&nbsp;понедельнике.</h3>
+              <div class="cycle" aria-label="Цикл выгорания"><span>Усталость</span><span>Ошибки</span><span>Работа допоздна</span></div>
+              <p><strong>Почему это повторяется</strong>Из-за усталости труднее сосредоточиться. На&nbsp;исправления уходит всё больше времени, а&nbsp;работа снова забирает выходные.</p>
+              <p><strong>Что пробуем</strong>Разбираем, что именно истощает и&nbsp;на&nbsp;что вы&nbsp;можете повлиять. Готовим разговор о&nbsp;нагрузке и&nbsp;выбираем задачу, которую можно отложить или передать.</p>
+            </article>
+          </div>
+          <div class="topic-entry">
+            <button class="topic" type="button" id="t-delay" aria-expanded="false" aria-controls="delay">
+              <img src="assets/delay.svg" width="80" height="50" alt="">Прокрастинация<i class="indicator" aria-hidden="true"></i>
+            </button>
+            <article class="example" id="delay" aria-labelledby="t-delay" hidden>
+              <h3>Срок сдачи завтра. Вместо черновика вы&nbsp;наводите порядок на&nbsp;столе.</h3>
+              <div class="cycle" aria-label="Цикл прокрастинации"><span>Страх ошибки</span><span>Отсрочка</span><span>Спешка</span></div>
+              <p><strong>Почему это повторяется</strong>Если страшно сделать плохо, любое другое дело приносит облегчение. Но времени остаётся меньше, и&nbsp;начинать становится ещё труднее.</p>
+              <p><strong>Что пробуем</strong>Уже на&nbsp;встрече находим первый шаг на&nbsp;пять минут. Например, пишем три сырых тезиса и&nbsp;оставляем правки на&nbsp;потом. Отмечаем, что помогло начать.</p>
+            </article>
+          </div>
+          <div class="topic-entry">
+            <button class="topic" type="button" id="t-mood" aria-expanded="false" aria-controls="mood">
+              <img src="assets/mood.svg" width="80" height="50" alt="">Подавленность<i class="indicator" aria-hidden="true"></i>
+            </button>
+            <article class="example" id="mood" aria-labelledby="t-mood" hidden>
+              <h3>На встречу с&nbsp;друзьями нет сил, но&nbsp;дома в&nbsp;одиночку ещё тоскливее.</h3>
+              <div class="cycle" aria-label="Цикл подавленности"><span>Мало сил</span><span>Отмена планов</span><span>Меньше радости</span></div>
+              <p><strong>Почему это повторяется</strong>Хочется дождаться, пока вернётся интерес. А&nbsp;пока вы&nbsp;ждёте, в&nbsp;жизни остаётся всё меньше того, что раньше радовало.</p>
+              <p><strong>Что пробуем</strong>Ищем посильный способ вернуться к&nbsp;важному. Например, вместо шумной встречи выбираем короткую прогулку с&nbsp;другом. Сравниваем самочувствие до&nbsp;и&nbsp;после.</p>
+            </article>
+          </div>
+        </div>
+        <div class="reading" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <div class="limits">
+        <h3>С чем не работаю</h3>
+        <p>Не консультирую пары и&nbsp;детей, не&nbsp;оказываю экстренную помощь. Я&nbsp;психолог, не&nbsp;врач. Диагнозов не&nbsp;ставлю, лечение не&nbsp;назначаю. При&nbsp;тяжёлых состояниях работаю вместе с&nbsp;психиатром.</p>
+      </div>
+    </section>
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="about-visual">
+        <h2 id="about-title">Обо мне</h2>
+        <img class="about-art" src="assets/knot.webp" width="1536" height="1024" alt="">
+      </div>
+      <div class="about-copy">
+        <p>Мне 36 лет, я&nbsp;живу в&nbsp;Петербурге. С&nbsp;2018&nbsp;года работаю со&nbsp;взрослыми. На&nbsp;встречах часто прошу разобрать один обычный день. Так проще заметить момент, когда ещё можно поступить иначе.</p>
+        <details>
+          <summary>Образование и&nbsp;опыт<i class="indicator" aria-hidden="true"></i></summary>
+          <div class="training">
+            <p><strong>Базовое образование</strong>Санкт-Петербургский государственный университет. Бакалавриат «Психология» (2012), магистратура «Психология личности» (2014).</p>
+            <p><strong>Подготовка в&nbsp;КПТ и&nbsp;ACT</strong>Ассоциация когнитивно-поведенческой психотерапии. Базовый курс когнитивно-поведенческой терапии и&nbsp;курс «Терапия принятия и&nbsp;ответственности (ACT)».</p>
+            <p><strong>Практика и&nbsp;супервизия</strong>Веду индивидуальные консультации с&nbsp;2018&nbsp;года. Дважды в&nbsp;месяц обсуждаю сложные случаи на&nbsp;супервизии без&nbsp;данных, по&nbsp;которым можно узнать человека. У&nbsp;меня есть опыт личной терапии.</p>
+          </div>
+        </details>
+        <div class="check">
+          <svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 28H5V3h14l6 6v4M18 3v7h7M10 10h3M10 15h5"/><circle cx="21" cy="21" r="6.5"/><path d="m26 26 4.5 4.5"/></svg>
+          <p><strong>Как проверить диплом в&nbsp;ФИС ФРДО</strong>По запросу пришлю реквизиты диплома. На&nbsp;сайте Рособрнадзора в&nbsp;разделе ФИС&nbsp;ФРДО выберите «Высшее образование» и&nbsp;введите данные документа.</p>
+        </div>
+        <p class="ethics"><strong>Почему здесь нет отзывов</strong>Даже просьба об&nbsp;отзыве может поставить клиента в&nbsp;неловкое положение. Поэтому я&nbsp;их не&nbsp;собираю. До&nbsp;записи можно посмотреть документы и&nbsp;спросить меня о&nbsp;методах и&nbsp;конфиденциальности.</p>
+      </div>
+    </section>
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="process-head">
+        <h2 id="process-title">Как работаю</h2>
+        <p>В когнитивно-поведенческой терапии (КПТ) мы&nbsp;проверяем, как мысли влияют на&nbsp;поступки. В&nbsp;терапии принятия и&nbsp;ответственности (ACT) развиваем психологическую гибкость. Учимся делать то, что вам важно, даже если тревога пока остаётся.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Первая встреча</h3>
+          <p>Разбираем недавнюю ситуацию и&nbsp;ставим конкретную цель. Например, три вечера в&nbsp;неделю проводить без&nbsp;рабочих чатов.</p>
+        </li>
+        <li>
+          <h3>Между встречами</h3>
+          <p>Обычно встречаемся раз в&nbsp;неделю. На&nbsp;сессии тренируемся, например, отказывать в&nbsp;срочных просьбах. Вы&nbsp;решаете, где это попробовать.</p>
+        </li>
+        <li>
+          <h3>Проверка прогресса</h3>
+          <p>Раз в&nbsp;четыре встречи считаем свободные вечера и&nbsp;сравниваем напряжение по&nbsp;шкале от&nbsp;0&nbsp;до&nbsp;10. Если сдвигов нет, меняем план.</p>
+        </li>
+      </ol>
+    </section>
+  </div>
+  <div class="booking" id="price">
+    <div class="wrapper">
+      <div class="section">
+        <section aria-labelledby="price-title">
+          <h2 id="price-title">Стоимость</h2>
+          <p class="price">6&nbsp;000&nbsp;₽ <span>за 50&nbsp;минут</span></p>
+          <p class="duration">Индивидуально, по&nbsp;видеосвязи</p>
+          <p class="cancel">Отмена или перенос без&nbsp;оплаты&nbsp;— не&nbsp;позднее чем за&nbsp;24&nbsp;часа до&nbsp;начала. При&nbsp;более поздней отмене или переносе встреча оплачивается полностью.</p>
+        </section>
+        <section class="contact-block" id="contacts" aria-labelledby="contact-title">
+          <h2 id="contact-title">Запись на&nbsp;встречу</h2>
+          <p class="reach">Можно написать без звонка. Укажите удобные дни и&nbsp;ваш часовой пояс. Я&nbsp;предложу время для&nbsp;первой встречи.</p>
+          <div class="contacts">
+            <a role="link" tabindex="0" class="action" aria-label="Написать в Telegram">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.1 11.1 20.76 3.7c1.28-.47 2.12.24 1.87 1.74l-3.05 14.22c-.23 1.04-.96 1.29-1.92.77l-6.11-4.48c-.8-.55-.69-1.07-.18-1.55l6.51-6.24c.38-.39.02-.67-.41-.39l-8.13 5.2c-.79.5-1.6.59-2.47.33l-4.7-1.42c-.62-.2-.65-.54-.07-.78Z"/></svg>
+              Telegram
+            </a>
+            <a role="link" tabindex="0" class="action email" aria-label="Написать на почту">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.8" width="20" height="14.4" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+              Почта
+            </a>
+          </div>
+          <a role="link" tabindex="0" class="b17">Профиль на b17.ru</a>
+        </section>
+      </div>
+      <footer>
+        <span>© Антон Серов · Самозанятый</span>
+        <a href="#top">Наверх</a>
+      </footer>
+    </div>
+  </div>
+</main>
+<script>
+(() => {
+  const menu = document.querySelector('.menu');
+  const nav = document.querySelector('.links');
+  const narrow = window.matchMedia('(max-width: 820px)');
+  const reader = document.querySelector('.reading');
+  const items = [...document.querySelectorAll('.topic')].map(button => ({
+    button, entry: button.parentElement, panel: document.getElementById(button.getAttribute('aria-controls'))
+  }));
+  let current = 0;
+  let collapsed = false;
+
+  function setMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', () => setMenu(false));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+
+  function showTopic() {
+    const inline = narrow.matches;
+    items.forEach(({ button, panel, entry }, index) => {
+      const active = index === current && !(inline && collapsed);
+      button.setAttribute('aria-expanded', String(active));
+      if (inline) button.removeAttribute('aria-disabled');
+      else button.setAttribute('aria-disabled', String(active));
+      panel.hidden = !active;
+      const parent = active && !inline ? reader : entry;
+      if (panel.parentElement !== parent) parent.append(panel);
+    });
+  }
+  items.forEach(({ button }, index) => {
+    button.addEventListener('click', () => {
+      if (!narrow.matches && current === index) return;
+      collapsed = narrow.matches && current === index && !collapsed;
+      current = index;
+      showTopic();
+      if (narrow.matches && !collapsed && button.getBoundingClientRect().top < 0) {
+        button.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+    });
+  });
+  narrow.addEventListener('change', () => {
+    setMenu(false);
+    collapsed = false;
+    showTopic();
+  });
+  showTopic();
+})();
+</script>
+</body>
+</html>

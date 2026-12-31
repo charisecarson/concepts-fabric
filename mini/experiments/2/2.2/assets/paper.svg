@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="210" viewBox="0 0 210 210">
+ <filter id="paper" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".83" numOctaves="3" stitchTiles="stitch" seed="16" result="fine"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".095 .061" numOctaves="4" stitchTiles="stitch" seed="8" result="cloud"/>
+  <feComposite in="fine" in2="cloud" operator="arithmetic" k2=".8" k3=".28"/>
+  <feColorMatrix type="saturate" values="0"/>
+  <feComponentTransfer>
+   <feFuncR type="linear" slope="2.4" intercept="-.84"/>
+   <feFuncG type="linear" slope="2.4" intercept="-.84"/>
+   <feFuncB type="linear" slope="2.4" intercept="-.84"/>
+   <feFuncA type="linear" slope="0" intercept="1"/>
+  </feComponentTransfer>
+ </filter>
+ <rect x="0" width="100%" height="100%" filter="url(#paper)"/>
+</svg>
